@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<!--
+  作者：王欢欢
+  学号：24002120413
+  建立时间：2026-11-18
+  使用大模型：Trae（DeepSeek-V4.1-Flash）
+  功能名称：移动端手势卡片——左右滑动切换中华美食（课堂实践任务二）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>手势卡片 · 中华美食</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0e1116;
+    color: #fff;
+    min-height: 100vh;
+  }
+  .whh_page {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 14px 18px;
+  }
+  /* 顶部标题 */
+  .whh_head { padding: 6px 4px 12px; }
+  .whh_head h1 { font-size: 19px; font-weight: 600; letter-spacing: 1px; }
+  .whh_head p { font-size: 12px; color: #8b95a5; margin-top: 4px; }
+
+  /* 卡片视口 */
+  .whh_viewport {
+    position: relative;
+    flex: 1;
+    min-height: 58vh;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #161b22;
+    box-shadow: 0 12px 40px rgba(0,0,0,.55);
+    touch-action: pan-y; /* 横向手势交给 JS，纵向仍可滚动页面 */
+  }
+  .whh_track {
+    display: flex;
+    height: 100%;
+    will-change: transform;
+  }
+  .whh_card {
+    flex: 0 0 100%;
+    height: 100%;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    user-select: none;
+  }
+  .whh_card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.05) 42%, rgba(0,0,0,.86) 100%);
+  }
+  .whh_card-body {
+    position: relative;
+    z-index: 1;
+    padding: 20px 20px 24px;
+    width: 100%;
+  }
+  .whh_badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.26);
+    backdrop-filter: blur(6px);
+    margin-bottom: 10px;
+  }
+  .whh_card-body h2 { font-size: 26px; letter-spacing: 2px; margin-bottom: 8px; }
+  .whh_card-body p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.82); }
+
+  /* 底部指示器 */
+  .whh_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 6px 0;
+  }
+  .whh_dots { display: flex; gap: 7px; }
+  .whh_dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,.22);
+    transition: all .3s ease;
+  }
+  .whh_dot.is-active { width: 20px; border-radius: 4px; background: #ff7a45; }
+  .whh_counter { font-size: 13px; color: #b7c0cd; font-variant-numeric: tabular-nums; }
+
+  /* 轻提示 */
+  .whh_toast {
+    position: fixed;
+    left: 50%;
+    bottom: 76px;
+    transform: translate(-50%, 14px);
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(20,24,31,.94);
+    border: 1px solid rgba(255,255,255,.14);
+    font-size: 13px;
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .25s ease;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .whh_toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 说明区 */
+  .whh_notes { margin-top: 16px; font-size: 12px; line-height: 1.8; color: #8b95a5; }
+  .whh_notes details {
+    margin-top: 8px;
+    background: #161b22;
+    border: 1px solid #232b36;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .whh_notes summary { cursor: pointer; color: #c9d3e0; font-size: 12.5px; }
+  .whh_notes ul { margin: 8px 0 0 16px; }
+  .whh_notes code { color: #ffb37a; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="whh_page">
+  <div class="whh_head">
+    <h1>中华美食 · 手势卡片</h1>
+    <p>左右滑动切换菜品 · 阈值 40px · 切换冷却 300ms</p>
+  </div>
+
+  <!-- 触摸视口：touch-action: pan-y 保证纵向页面还能滚动 -->
+  <div class="whh_viewport" id="whh_viewport">
+    <div class="whh_track" id="whh_track"></div>
+  </div>
+
+  <div class="whh_footer">
+    <div class="whh_dots" id="whh_dots"></div>
+    <div class="whh_counter" id="whh_counter">第 1 / 4 张</div>
+  </div>
+
+  <div class="whh_notes">
+    <details>
+      <summary>验收要点说明（点开看）</summary>
+      <ul>
+        <li>阈值 <code>40px</code>：短距离误触不会切换，松手回弹。</li>
+        <li>冷却 <code>300ms</code>：快速连滑也只翻一张，不会一次跳两张。</li>
+        <li>边界提示：第一张右滑提示“已经是第一张”，最后一张左滑提示“已经是最后一张”。</li>
+        <li>卡片视口设置 <code>touch-action: pan-y</code>，横向交给 JS，纵向仍能滚动页面。</li>
+        <li>切换动画 <code>0.3s</code>，使用 <code>translate3d</code> 走 GPU 合成。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>提交说明：踩坑记录 + AI 提示词</summary>
+      <ul>
+        <li><b>踩的坑：</b>最初监听 <code>touchmove</code> 时调用 <code>preventDefault()</code>，导致整页无法上下滚动，而且在部分浏览器里监听器是 passive 的，控制台还会报警告。</li>
+        <li><b>解决办法：</b>改为 <code>touch-action: pan-y</code> 交给浏览器判断方向，横向位移只更新 transform，不阻断默认行为；方向判断用 <code>|dx| &gt; |dy|</code> 且 <code>|dx| &gt; 8</code>，避免纵向滚动时卡片乱动。</li>
+        <li><b>AI 提示词：</b>“在移动端页面里做 4 张美食卡片，监听 touchstart/touchend，用 changedTouches[0] 计算横向位移，阈值 40px，左滑下一张、右滑上一张，边界提示，touch-action: pan-y，0.3s 过渡，300ms 冷却防止连滑跳两张，类名和变量用 whh_ 前缀。”</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<div class="whh_toast" id="whh_toast"></div>
+
+<script>
+// 功能：4 道中华美食的数据（菜名 / 简介 / 标签 / 配图）
+const whh_foods = [
+  {
+    name: "麻婆豆腐",
+    tag: "川菜 · 麻辣鲜香",
+    desc: "豆腐嫩滑、牛肉臊子酥香，一勺花椒面激出麻香，红油裹着米饭最下饭。",
+    img: "./mobile-imgs/dish-mapo.jpg"
+  },
+  {
+    name: "北京烤鸭",
+    tag: "京菜 · 皮脆肉嫩",
+    desc: "果木明火烤制，片成薄片配荷叶饼、甜面酱与葱丝，一口下去酥脆多汁。",
+    img: "./mobile-imgs/dish-duck.jpg"
+  },
+  {
+    name: "小笼包",
+    tag: "苏式 · 皮薄汁多",
+    desc: "十八道褶收口，提起来像灯笼，先咬小口吸汤，再配姜丝香醋。",
+    img: "./mobile-imgs/dish-bao.jpg"
+  },
+  {
+    name: "重庆火锅",
+    tag: "渝派 · 牛油沸腾",
+    desc: "牛油与辣椒花椒滚出红汤，毛肚七上八下，香油蒜泥碟一蘸就到位。",
+    img: "./mobile-imgs/dish-hotpot.jpg"
+  }
+];
+
+const WHH_THRESHOLD = 40;   // 横向位移阈值（px）
+const WHH_COOLDOWN = 300;   // 切换冷却（ms）
+
+let whh_index = 0;          // 当前卡片索引
+let whh_startX = 0;         // 手指按下时的 X
+let whh_startY = 0;         // 手指按下时的 Y
+let whh_dragging = false;   // 是否已判定为横向拖动
+let whh_lastSwitch = 0;     // 上次成功切换的时间戳
+
+const whh_viewport = document.getElementById("whh_viewport");
+const whh_track = document.getElementById("whh_track");
+const whh_dotsEl = document.getElementById("whh_dots");
+const whh_counterEl = document.getElementById("whh_counter");
+const whh_toastEl = document.getElementById("whh_toast");
+let whh_toastTimer = null;
+
+// 功能：生成 4 张卡片并插入到轨道容器中
+function whh_renderCards() {
+  whh_track.innerHTML = whh_foods.map(item => `
+    <article class="whh_card" style="background-image:url('${item.img}')">
+      <div class="whh_card-body">
+        <span class="whh_badge">${item.tag}</span>
+        <h2>${item.name}</h2>
+        <p>${item.desc}</p>
+      </div>
+    </article>
+  `).join("");
+
+  whh_dotsEl.innerHTML = whh_foods
+    .map((_, i) => `<span class="whh_dot${i === 0 ? " is-active" : ""}"></span>`)
+    .join("");
+}
+
+// 功能：设置轨道的横向位移，animate 为 true 时启用 0.3s 过渡动画
+function whh_applyOffset(offset, animate) {
+  whh_track.style.transition = animate
+    ? "transform .3s cubic-bezier(.22,.61,.36,1)"
+    : "none";
+  whh_track.style.transform = `translate3d(${offset}px, 0, 0)`;
+}
+
+// 功能：把轨道复位到当前索引对应的位置
+function whh_snapToCurrent(animate) {
+  whh_applyOffset(-whh_index * whh_viewport.clientWidth, animate !== false);
+}
+
+// 功能：刷新底部指示器（第 N/4 张 + 圆点高亮）
+function whh_updateIndicator() {
+  whh_counterEl.textContent = `第 ${whh_index + 1} / ${whh_foods.length} 张`;
+  const dots = whh_dotsEl.querySelectorAll(".whh_dot");
+  dots.forEach((dot, i) => dot.classList.toggle("is-active", i === whh_index));
+}
+
+// 功能：显示底部轻提示（用于边界提示等）
+function whh_showToast(msg) {
+  whh_toastEl.textContent = msg;
+  whh_toastEl.classList.add("is-show");
+  clearTimeout(whh_toastTimer);
+  whh_toastTimer = setTimeout(() => whh_toastEl.classList.remove("is-show"), 1200);
+}
+
+// 功能：切换到目标索引，处理冷却判断与首尾边界提示
+function whh_goTo(next) {
+  const now = Date.now();
+
+  // 冷却期内不响应新的切换，只做回弹
+  if (now - whh_lastSwitch < WHH_COOLDOWN) {
+    whh_snapToCurrent(true);
+    return;
+  }
+  // 左边界
+  if (next < 0) {
+    whh_snapToCurrent(true);
+    whh_showToast("已经是第一张");
+    return;
+  }
+  // 右边界
+  if (next > whh_foods.length - 1) {
+    whh_snapToCurrent(true);
+    whh_showToast("已经是最后一张");
+    return;
+  }
+
+  whh_lastSwitch = now;
+  whh_index = next;
+  whh_snapToCurrent(true);
+  whh_updateIndicator();
+}
+
+// 功能：触摸开始，记录起点坐标
+function whh_onTouchStart(e) {
+  if (e.touches.length !== 1) return;
+  whh_startX = e.touches[0].clientX;
+  whh_startY = e.touches[0].clientY;
+  whh_dragging = false;
+}
+
+// 功能：触摸移动，判断横向拖动并让卡片跟手（边界加阻尼）
+function whh_onTouchMove(e) {
+  if (e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - whh_startX;
+  const dy = e.touches[0].clientY - whh_startY;
+
+  // 方向判定：横向位移明显大于纵向，才算横向拖动
+  if (!whh_dragging) {
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+      whh_dragging = true;
+    } else {
+      return;
+    }
+  }
+
+  // 首尾继续往外拖时降低跟手幅度（阻尼）
+  const atFirst = whh_index === 0 && dx > 0;
+  const atLast = whh_index === whh_foods.length - 1 && dx < 0;
+  const offset = -whh_index * whh_viewport.clientWidth + (atFirst || atLast ? dx * 0.3 : dx);
+  whh_applyOffset(offset, false);
+}
+
+// 功能：触摸结束，用 changedTouches[0] 计算位移并决定是否切换
+function whh_onTouchEnd(e) {
+  if (e.touches.length > 0) return;
+
+  const touch = e.changedTouches[0];
+  const dx = touch.clientX - whh_startX;
+  const dy = touch.clientY - whh_startY;
+  const wasDragging = whh_dragging;
+  whh_dragging = false;
+
+  if (!wasDragging) return;                 // 只是点击，不做切换
+  if (Math.abs(dx) <= Math.abs(dy)) {       // 纵向滑动，回弹
+    whh_snapToCurrent(true);
+    return;
+  }
+
+  if (dx <= -WHH_THRESHOLD) {
+    whh_goTo(whh_index + 1);                // 左滑 → 下一张
+  } else if (dx >= WHH_THRESHOLD) {
+    whh_goTo(whh_index - 1);                // 右滑 → 上一张
+  } else {
+    whh_snapToCurrent(true);                // 未达阈值，回弹
+  }
+}
+
+// 功能：触摸被系统打断（来电等）时安全回弹，避免卡片卡在中间
+function whh_onTouchCancel() {
+  whh_dragging = false;
+  whh_snapToCurrent(true);
+}
+
+// 功能：屏幕尺寸变化时重新对齐当前卡片
+function whh_onResize() {
+  whh_snapToCurrent(false);
+}
+
+// 功能：初始化页面，绑定触摸事件并渲染首屏
+function whh_init() {
+  whh_renderCards();
+  whh_updateIndicator();
+  whh_snapToCurrent(false);
+
+  whh_viewport.addEventListener("touchstart", whh_onTouchStart, { passive: true });
+  whh_viewport.addEventListener("touchmove", whh_onTouchMove, { passive: true });
+  whh_viewport.addEventListener("touchend", whh_onTouchEnd, { passive: true });
+  whh_viewport.addEventListener("touchcancel", whh_onTouchCancel, { passive: true });
+  window.addEventListener("resize", whh_onResize);
+}
+
+whh_init();
+</script>
+</body>
+</html>

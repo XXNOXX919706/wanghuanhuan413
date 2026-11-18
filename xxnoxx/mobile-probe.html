@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<!--
+  作者  ：王欢欢
+  学号：24002120413
+  建立时间：2026-11-18
+  使用大模型：Trae（DeepSeek-V4.1-Flash）
+  功能名称：移动端事件探针——记录 touchstart/touchmove/touchend/touchcancel/click 的触发顺序（课堂实践任务一）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>事件探针 · 一次拖动发生了什么</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0e1116;
+    color: #fff;
+    min-height: 100vh;
+  }
+  .whh_page { max-width: 480px; margin: 0 auto; padding: 14px 14px 24px; }
+  .whh_head { padding: 6px 4px 12px; }
+  .whh_head h1 { font-size: 19px; font-weight: 600; letter-spacing: 1px; }
+  .whh_head p { font-size: 12px; color: #8b95a5; margin-top: 4px; line-height: 1.6; }
+
+  .whh_block {
+    background: #161b22;
+    border: 1px solid #232b36;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .whh_block h2 {
+    font-size: 13px;
+    color: #c9d3e0;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .whh_block h2 span {
+    font-size: 11px;
+    font-weight: 400;
+    color: #6f7d8f;
+  }
+  .whh_ops { font-size: 12.5px; color: #9fb0c3; line-height: 1.9; }
+  .whh_ops b { color: #ffb37a; }
+
+  /* 探针区 */
+  .whh_probe {
+    position: relative;
+    height: 200px;
+    border-radius: 14px;
+    border: 1px dashed rgba(255,122,69,.55);
+    background: repeating-linear-gradient(45deg, #171d26 0 10px, #151a23 10px 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8494a8;
+    font-size: 13px;
+    text-align: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+  .whh_probe.is-active { border-color: #ff7a45; box-shadow: 0 0 0 3px rgba(255,122,69,.12) inset; }
+  .whh_probe canvas { position: absolute; inset: 0; pointer-events: none; }
+
+  /* 汇总 */
+  .whh_metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .whh_metric {
+    background: #10151c;
+    border: 1px solid #212a36;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .whh_metric .whh_num {
+    font-size: 18px;
+    color: #ffb37a;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .whh_metric .whh_lab { font-size: 11px; color: #8494a8; }
+
+  /* 日志 */
+  .whh_log {
+    max-height: 220px;
+    overflow-y: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: #b9c6d6;
+    background: #10151c;
+    border: 1px solid #212a36;
+    border-radius: 10px;
+    padding: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .whh_log .row { display: flex; gap: 8px; white-space: nowrap; }
+  .whh_log .whh_t { color: #6f7d8f; width: 62px; flex: none; text-align: right; }
+  .whh_log .whh_ev { width: 92px; flex: none; }
+  .whh_log .whh_ev.touchstart { color: #81c995; }
+  .whh_log .whh_ev.touchmove { color: #ffb37a; }
+  .whh_log .whh_ev.touchend { color: #8ab4f8; }
+  .whh_log .whh_ev.touchcancel { color: #f28b82; }
+  .whh_log .whh_ev.click { color: #c58af9; }
+  .whh_log .whh_p { color: #8b95a5; }
+  .whh_empty { color: #5d6b7d; }
+
+  .whh_row { display: flex; gap: 8px; margin-top: 10px; }
+  .whh_btn {
+    flex: 1;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #2b3441;
+    background: #161b22;
+    color: #d6dee9;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .whh_btn:active { background: #212a36; }
+  .whh_btn--main { background: linear-gradient(135deg, #ff7a45, #ff5c33); border: none; color: #fff; font-weight: 600; }
+
+  /* 记录表 */
+  .whh_table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .whh_table th, .whh_table td { border: 1px solid #232b36; padding: 7px 8px; text-align: left; }
+  .whh_table th { background: #10151c; color: #9fb0c3; font-weight: 500; }
+  .whh_table td:first-child { width: 38%; color: #c9d3e0; }
+  .whh_table input {
+    width: 100%;
+    background: #0e1319;
+    border: 1px solid #263140;
+    border-radius: 6px;
+    color: #ffd7bd;
+    font-size: 11.5px;
+    padding: 5px 7px;
+    font-family: Consolas, monospace;
+  }
+  .whh_table input:focus { outline: none; border-color: #ff7a45; }
+
+  .whh_notes { margin-top: 14px; font-size: 12px; line-height: 1.8; color: #8b95a5; }
+  .whh_notes details {
+    margin-top: 8px;
+    background: #161b22;
+    border: 1px solid #232b36;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .whh_notes summary { cursor: pointer; color: #c9d3e0; font-size: 12.5px; }
+  .whh_notes ul { margin: 8px 0 0 16px; }
+  .whh_notes code { color: #ffb37a; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="whh_page">
+  <div class="whh_head">
+    <h1>事件探针</h1>
+    <p>在探针区依次做 5 种操作，观察事件触发顺序与 touchmove 次数。</p>
+  </div>
+
+  <div class="whh_block">
+    <h2>① 操作清单 <span>建议每种操作前先点“清空日志”</span></h2>
+    <div class="whh_ops">
+      <b>1</b> 单击（轻点一下抬起）<br>
+      <b>2</b> 向上拖动（慢速，约 3 秒）<br>
+      <b>3</b> 向左快速滑（快速甩出）<br>
+      <b>4</b> 双指触摸（可选，两根手指同时按下再抬起）<br>
+      <b>5</b> 长按后抬起（按住 1 秒以上再松手）
+    </div>
+  </div>
+
+  <div class="whh_block">
+    <h2>② 探针区 <span>触屏双击 / 拖动都会记录，并画出轨迹</span></h2>
+    <div class="whh_probe" id="whh_probe">
+      <span id="whh_probeTip">在这里单击、拖动、双指触摸、长按…</span>
+      <canvas id="whh_canvas"></canvas>
+    </div>
+
+    <div class="whh_metrics" style="margin-top:12px">
+      <div class="whh_metric">
+        <span class="whh_num" id="whh_moveCount">0</span>
+        <span class="whh_lab">touchmove 次数</span>
+      </div>
+      <div class="whh_metric">
+        <span class="whh_num" id="whh_clickOrder">—</span>
+        <span class="whh_lab">click 与 touchend</span>
+      </div>
+      <div class="whh_metric">
+        <span class="whh_num" id="whh_lastXY">0,0</span>
+        <span class="whh_lab">最后坐标</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="whh_block">
+    <h2>③ 事件日志 <span>时间为距首个事件的毫秒数</span></h2>
+    <div class="whh_log" id="whh_log"><span class="whh_empty">等待操作…</span></div>
+    <div class="whh_row">
+      <button class="whh_btn" id="whh_btnClear">清空日志</button>
+      <button class="whh_btn whh_btn--main" id="whh_btnCopy">复制日志</button>
+    </div>
+  </div>
+
+  <div class="whh_block">
+    <h2>④ 事件顺序记录表 <span>自动保存，可随时补填</span></h2>
+    <table class="whh_table">
+      <tr><th>操作</th><th>事件触发顺序（用 → 连接）</th></tr>
+      <tr><td>单击</td><td><input id="whh_op1" placeholder="如：touchstart → touchend → click"></td></tr>
+      <tr><td>向上拖动</td><td><input id="whh_op2" placeholder="如：touchstart → touchmove ×N → touchend"></td></tr>
+      <tr><td>向左快速滑</td><td><input id="whh_op3" placeholder="写下你观察到的事件与次数"></td></tr>
+      <tr><td>双指触摸</td><td><input id="whh_op4" placeholder="注意 touches 数量变化"></td></tr>
+      <tr><td>长按后抬起</td><td><input id="whh_op5" placeholder="长按是否也会触发 click？"></td></tr>
+    </table>
+  </div>
+
+  <div class="whh_notes">
+    <details>
+      <summary>三个验收问题的参考答案（先自己观察再对答案）</summary>
+      <ul>
+        <li><b>① 一次拖动里 touchmove 大约触发多少次？和距离有什么关系？</b>与拖动距离、拖动速度和设备采样率都有关，通常每秒几十次；距离越远、拖得越慢，次数越多。</li>
+        <li><b>② click 出现在 touchend 之前还是之后？</b>之后。手指抬起后先触发 <code>touchend</code>，浏览器再判定这是一次点击，才派发 <code>click</code>；如果中间移动过多则不会派发 click。</li>
+        <li><b>③ 如果把 touchend 换成 touchcancel 会发生什么？</b><code>touchcancel</code> 是系统主动打断（来电、通知、手势被系统接管）时触发的，如果只监听 touchcancel，正常抬手就不会有反应，页面会“状态卡死”；正确做法是两个都监听，做同样的收尾清理。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>提交说明：踩坑记录 + AI 提示词</summary>
+      <ul>
+        <li><b>踩的坑：</b>探针区默认允许滚动，长按拖动会变成页面滚动，日志抖动看不清；另外手机上双击会缩放页面，把探针区顶飞。</li>
+        <li><b>解决办法：</b>探针区加 <code>touch-action: none</code> + <code>user-select: none</code>，拖动只用于记录坐标；用 <code>changedTouches[0]</code> 取“抬起的那根手指”坐标（<code>touches</code> 在 touchend 里已经是空数组）。</li>
+        <li><b>AI 提示词：</b>“做一个移动端事件探针页：监听 touchstart/touchmove/touchend/touchcancel/click，记录时间、事件类型、touches 与 changedTouches 数量、首个触点坐标；显示 touchmove 次数、click 与 touchend 的先后；用 canvas 画出拖动轨迹草图；再给一张可填写的事件顺序记录表并本地保存。”</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<script>
+const whh_probe = document.getElementById("whh_probe");
+const whh_probeTip = document.getElementById("whh_probeTip");
+const whh_canvas = document.getElementById("whh_canvas");
+const whh_ctx = whh_canvas.getContext("2d");
+const whh_logEl = document.getElementById("whh_log");
+const whh_moveCountEl = document.getElementById("whh_moveCount");
+const whh_clickOrderEl = document.getElementById("whh_clickOrder");
+const whh_lastXYEl = document.getElementById("whh_lastXY");
+
+let whh_logs = [];          // 日志数组
+let whh_t0 = 0;             // 首个事件时间戳
+let whh_moveCount = 0;      // touchmove 次数
+let whh_lastMoveTime = 0;   // 最近一次 touchmove 时间
+let whh_clickRecorded = false;
+let whh_drawing = false;    // 是否正在画轨迹
+
+// 功能：取触点相对探针区左上角的坐标
+function whh_pointOf(touch) {
+  const rect = whh_probe.getBoundingClientRect();
+  return {
+    x: Math.round(touch.clientX - rect.left),
+    y: Math.round(touch.clientY - rect.top)
+  };
+}
+
+// 功能：把 canvas 尺寸按设备像素比同步，避免轨迹模糊
+function whh_sizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = whh_probe.clientWidth;
+  const h = whh_probe.clientHeight;
+  whh_canvas.width = w * dpr;
+  whh_canvas.height = h * dpr;
+  whh_canvas.style.width = w + "px";
+  whh_canvas.style.height = h + "px";
+  whh_ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+// 功能：记录一条事件日志并刷新界面
+function whh_log(type, e) {
+  if (!whh_t0) whh_t0 = performance.now();
+  const touch = e.changedTouches && e.changedTouches[0];
+  const point = touch
+    ? whh_pointOf(touch)
+    : (typeof e.clientX === "number" ? whh_pointOf(e) : { x: 0, y: 0 });
+
+  whh_logs.push({
+    t: Math.round(performance.now() - whh_t0),
+    type: type,
+    touches: e.touches ? e.touches.length : 0,
+    changed: e.changedTouches ? e.changedTouches.length : 0,
+    x: point.x,
+    y: point.y
+  });
+
+  if (type === "touchmove") {
+    whh_moveCount++;
+    whh_moveCountEl.textContent = whh_moveCount;
+    whh_lastMoveTime = performance.now();
+  }
+  if (type === "click" && !whh_clickRecorded) {
+    whh_clickRecorded = true;
+    const gap = Math.round(performance.now() - whh_lastMoveTime);
+    whh_clickOrderEl.textContent = "click 在后";
+    whh_clickOrderEl.title = "距最近一次 touchmove " + gap + "ms";
+  }
+  if (touch) whh_lastXYEl.textContent = point.x + "," + point.y;
+
+  whh_renderLog();
+}
+
+// 功能：渲染日志列表，自动滚到底部
+function whh_renderLog() {
+  if (!whh_logs.length) {
+    whh_logEl.innerHTML = '<span class="whh_empty">等待操作…</span>';
+    return;
+  }
+  whh_logEl.innerHTML = whh_logs.map(item => `
+    <div class="row">
+      <span class="whh_t">+${item.t}ms</span>
+      <span class="whh_ev ${item.type}">${item.type}</span>
+      <span class="whh_p">touches:${item.touches} changed:${item.changed} (${item.x},${item.y})</span>
+    </div>
+  `).join("");
+  whh_logEl.scrollTop = whh_logEl.scrollHeight;
+}
+
+// 功能：在 canvas 上画出拖动轨迹（轨迹草图加分项）
+function whh_drawSegment(from, to) {
+  whh_ctx.strokeStyle = "#ff7a45";
+  whh_ctx.lineWidth = 2.5;
+  whh_ctx.lineCap = "round";
+  whh_ctx.beginPath();
+  whh_ctx.moveTo(from.x, from.y);
+  whh_ctx.lineTo(to.x, to.y);
+  whh_ctx.stroke();
+}
+
+// 功能：清空日志、计数与轨迹
+function whh_clear() {
+  whh_logs = [];
+  whh_t0 = 0;
+  whh_moveCount = 0;
+  whh_clickRecorded = false;
+  whh_moveCountEl.textContent = "0";
+  whh_clickOrderEl.textContent = "—";
+  whh_lastXYEl.textContent = "0,0";
+  whh_ctx.clearRect(0, 0, whh_canvas.width, whh_canvas.height);
+  whh_renderLog();
+}
+
+// 功能：处理触摸开始，记录日志并开始画轨迹
+function whh_onStart(e) {
+  whh_probe.classList.add("is-active");
+  whh_probeTip.style.display = "none";
+  whh_drawing = e.touches.length === 1;
+  whh_log("touchstart", e);
+
+  if (whh_drawing) {
+    const p = whh_pointOf(e.touches[0]);
+    whh_ctx.fillStyle = "#81c995";
+    whh_ctx.beginPath();
+    whh_ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+    whh_ctx.fill();
+    whh_probe.dataset.lastX = p.x;
+    whh_probe.dataset.lastY = p.y;
+  }
+}
+
+// 功能：处理触摸移动，记录日志并延伸轨迹
+function whh_onMove(e) {
+  whh_log("touchmove", e);
+
+  if (whh_drawing && e.touches.length === 1) {
+    const p = whh_pointOf(e.touches[0]);
+    const from = {
+      x: Number(whh_probe.dataset.lastX || p.x),
+      y: Number(whh_probe.dataset.lastY || p.y)
+    };
+    whh_drawSegment(from, p);
+    whh_probe.dataset.lastX = p.x;
+    whh_probe.dataset.lastY = p.y;
+  }
+}
+
+// 功能：处理触摸结束，记录日志并结束轨迹绘制
+function whh_onEnd(e) {
+  whh_drawing = false;
+  whh_probe.classList.remove("is-active");
+  whh_log("touchend", e);
+}
+
+// 功能：处理触摸被系统打断的情况（来电、通知等）
+function whh_onCancel(e) {
+  whh_drawing = false;
+  whh_probe.classList.remove("is-active");
+  whh_log("touchcancel", e);
+}
+
+// 功能：复制全部日志文本，便于粘贴到作业文档
+async function whh_copyLog() {
+  const text = whh_logs
+    .map(l => `+${l.t}ms ${l.type} touches:${l.touches} changed:${l.changed} (${l.x},${l.y})`)
+    .join("\n");
+  try {
+    await navigator.clipboard.writeText(text || "（暂无日志）");
+    whh_probeTip.style.display = "";
+    whh_probeTip.textContent = "已复制到剪贴板";
+  } catch (err) {
+    alert("复制失败，请手动长按选择日志内容：" + err.message);
+  }
+}
+
+// 功能：读取本地保存的记录表内容
+function whh_restoreTable() {
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById("whh_op" + i);
+    el.value = localStorage.getItem("whh_probe_op" + i) || "";
+  }
+}
+
+// 功能：初始化，绑定事件、准备画布并恢复记录表
+function whh_init() {
+  whh_sizeCanvas();
+  whh_restoreTable();
+
+  whh_probe.addEventListener("touchstart", whh_onStart, { passive: true });
+  whh_probe.addEventListener("touchmove", whh_onMove, { passive: true });
+  whh_probe.addEventListener("touchend", whh_onEnd, { passive: true });
+  whh_probe.addEventListener("touchcancel", whh_onCancel, { passive: true });
+  whh_probe.addEventListener("click", (e) => whh_log("click", e));
+
+  document.getElementById("whh_btnClear").addEventListener("click", whh_clear);
+  document.getElementById("whh_btnCopy").addEventListener("click", whh_copyLog);
+
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById("whh_op" + i);
+    el.addEventListener("input", () => {
+      localStorage.setItem("whh_probe_op" + i, el.value);
+    });
+  }
+
+  window.addEventListener("resize", whh_sizeCanvas);
+}
+
+whh_init();
+</script>
+</body>
+</html>
