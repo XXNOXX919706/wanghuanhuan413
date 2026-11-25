@@ -1,0 +1,485 @@
+<!--
+  作者：王欢欢
+  建立时间：2026-11-25
+  使用大模型：Trae
+  功能名称：校园二手书籍平台 AI 功能演示页（聊天 / 知识库问答 / 图像识别 / 语音识别）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园二手书籍平台 · AI 功能演示</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --whh_bg: #070f16;
+    --whh_panel: #0d1a24;
+    --whh_panel-2: #101f2b;
+    --whh_border: rgba(120, 200, 190, 0.16);
+    --whh_teal: #35d0a5;
+    --whh_teal-soft: rgba(53, 208, 165, 0.12);
+    --whh_blue: #5aa9ff;
+    --whh_text: #e8f1f5;
+    --whh_muted: #8ba3b0;
+  }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(53, 208, 165, 0.13), transparent 42%),
+      radial-gradient(circle at 85% 12%, rgba(90, 169, 255, 0.12), transparent 45%),
+      var(--whh_bg);
+    color: var(--whh_text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .whh_wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* 顶部导航 */
+  .whh_nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(7, 15, 22, 0.82);
+    border-bottom: 1px solid var(--whh_border);
+  }
+  .whh_nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .whh_nav-inner::-webkit-scrollbar { display: none; }
+  .whh_nav-brand {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--whh_teal);
+    white-space: nowrap;
+    margin-right: 6px;
+  }
+  .whh_nav a {
+    font-size: 13px;
+    color: var(--whh_muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .whh_nav a:hover {
+    color: var(--whh_teal);
+    border-color: var(--whh_border);
+    background: var(--whh_teal-soft);
+  }
+
+  /* 头部 */
+  .whh_hero { padding: 54px 0 30px; }
+  .whh_hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--whh_teal);
+    border: 1px solid rgba(53, 208, 165, 0.4);
+    background: var(--whh_teal-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .whh_hero h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .whh_hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--whh_teal), var(--whh_blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .whh_hero p {
+    color: var(--whh_muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 720px;
+  }
+  .whh_meta {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .whh_meta span {
+    font-size: 12px;
+    color: var(--whh_muted);
+    border: 1px solid var(--whh_border);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  /* 章节 */
+  .whh_section {
+    margin-top: 42px;
+    padding: 26px;
+    border: 1px solid var(--whh_border);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+    scroll-margin-top: 70px;
+  }
+  .whh_section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .whh_section-no {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #06231c;
+    background: linear-gradient(135deg, var(--whh_teal), #7be8c9);
+  }
+  .whh_section h2 { font-size: 21px; margin-bottom: 4px; }
+  .whh_section-sub { font-size: 13px; color: var(--whh_muted); }
+  .whh_section p.whh_desc {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #c3d4dc;
+  }
+
+  .whh_badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .whh_badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--whh_border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--whh_muted);
+  }
+  .whh_badge--post { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.35); }
+  .whh_badge--get { color: #93c5fd; border-color: rgba(147, 197, 253, 0.35); }
+
+  /* 截图 */
+  .whh_shot {
+    margin-top: 20px;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(120, 200, 190, 0.22);
+    background: #0a141c;
+    cursor: zoom-in;
+  }
+  .whh_shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.35s ease;
+  }
+  .whh_shot:hover img { transform: scale(1.012); }
+  .whh_shot-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    font-size: 12px;
+    color: #d6e6ec;
+    background: rgba(6, 18, 24, 0.78);
+    border: 1px solid var(--whh_border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  /* 要点列表 */
+  .whh_points {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .whh_point {
+    border: 1px solid var(--whh_border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .whh_point strong { display: block; font-size: 13px; color: var(--whh_teal); margin-bottom: 4px; }
+  .whh_point span { font-size: 13px; color: var(--whh_muted); line-height: 1.7; }
+
+  /* 页脚 */
+  .whh_footer {
+    margin-top: 54px;
+    padding-top: 22px;
+    border-top: 1px solid var(--whh_border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--whh_muted);
+  }
+
+  /* 大图预览 */
+  .whh_lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(3, 8, 12, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .whh_lightbox.is-open { display: flex; }
+  .whh_lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--whh_border);
+    cursor: zoom-out;
+  }
+  .whh_lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--whh_border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--whh_text);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .whh_hero { padding: 34px 0 20px; }
+    .whh_section { padding: 18px; border-radius: 16px; margin-top: 26px; }
+    .whh_section h2 { font-size: 18px; }
+    .whh_shot-hint { display: none; }
+    .whh_footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="whh_nav">
+  <div class="whh_nav-inner">
+    <span class="whh_nav-brand">校园二手书籍平台</span>
+    <a href="#whh_sec-chat">AI 聊天</a>
+    <a href="#whh_sec-kb">知识库问答</a>
+    <a href="#whh_sec-image">图像识别</a>
+    <a href="#whh_sec-audio">语音识别</a>
+    <a href="#whh_sec-chat2">对话实录</a>
+  </div>
+</nav>
+
+<div class="whh_wrap">
+
+  <header class="whh_hero">
+    <div class="whh_hero-tag">功能效果演示 · 实机截图</div>
+    <h1>校园二手书籍平台<br><em>五个 AI 能力</em>的真实运行效果</h1>
+    <p>平台面向在校学生提供二手教材、教辅、考研资料的发布与交易服务。以下五个模块均为本地运行后截取的真实界面，涵盖 AI 聊天、知识库问答（RAG）、图像识别、语音识别与多轮对话实录。</p>
+    <div class="whh_meta">
+      <span>王欢欢 · 24002120413</span>
+      <span>大模型接入：硅基流动 SiliconFlow</span>
+      <span>本地服务：localhost:8413</span>
+    </div>
+  </header>
+
+  <!-- 01 AI 聊天 -->
+  <section class="whh_section" id="whh_sec-chat">
+    <div class="whh_section-head">
+      <div class="whh_section-no">01</div>
+      <div>
+        <h2>AI 聊天助手</h2>
+        <div class="whh_section-sub">多轮对话 · Qwen2.5-7B-Instruct</div>
+      </div>
+    </div>
+    <div class="whh_badges">
+      <span class="whh_badge whh_badge--post">POST /api/chat</span>
+      <span class="whh_badge">模型 Qwen2.5-7B-Instruct</span>
+      <span class="whh_badge">流式回复</span>
+    </div>
+    <p class="whh_desc">面向同学的校园问答入口，基于硅基流动大模型接口支持多轮对话。输入框支持 Enter 发送、Shift + Enter 换行，右上角可一键清空对话；助手会主动说明能力边界，不对隐私推测、未来预测等问题给出结论。</p>
+    <div class="whh_shot">
+      <img src="./book-imgs/chat.png" alt="AI 聊天助手界面截图" loading="lazy">
+      <span class="whh_shot-hint">点击查看大图</span>
+    </div>
+    <div class="whh_points">
+      <div class="whh_point"><strong>多轮上下文</strong><span>同一会话内保留历史消息，连续追问不丢失语境。</span></div>
+      <div class="whh_point"><strong>安全兜底</strong><span>对敏感问题按法律法规与伦理原则拒答，避免编造。</span></div>
+      <div class="whh_point"><strong>轻量接入</strong><span>后端仅一个 POST 接口，前端原生 JS 即可驱动。</span></div>
+    </div>
+  </section>
+
+  <!-- 02 知识库问答 -->
+  <section class="whh_section" id="whh_sec-kb">
+    <div class="whh_section-head">
+      <div class="whh_section-no">02</div>
+      <div>
+        <h2>知识库管理与问答（RAG）</h2>
+        <div class="whh_section-sub">上传文档 → 自动分块入库 → 检索片段再作答</div>
+      </div>
+    </div>
+    <div class="whh_badges">
+      <span class="whh_badge whh_badge--post">POST /api/kb/upload</span>
+      <span class="whh_badge whh_badge--post">POST /api/kb/ask</span>
+      <span class="whh_badge whh_badge--get">GET /api/kb/documents</span>
+    </div>
+    <p class="whh_desc">上传 doc / docx / ppt / pptx / pdf / txt 文件后，系统自动解析正文、按段落分块并写入知识库（单个文件不超过 10MB）。提问时先检索相关片段，再把片段连同问题交给大模型生成答案，回答下方会标注引用来源与相关度。</p>
+    <div class="whh_shot">
+      <img src="./book-imgs/kb-rag.png" alt="知识库管理与问答界面截图" loading="lazy">
+      <span class="whh_shot-hint">点击查看大图</span>
+    </div>
+    <div class="whh_points">
+      <div class="whh_point"><strong>文档即知识</strong><span>示例已入库《交易安全与售后提醒.pptx》与《校园二手交易平台用户手册.docx》，共 3 个片段。</span></div>
+      <div class="whh_point"><strong>答案可溯源</strong><span>回答列出引用片段编号与相关度（26 / 20 / 18），便于核对原文。</span></div>
+      <div class="whh_point"><strong>平台规则问答</strong><span>内置“商品规则”“交易防骗”“退款流程”三个快捷提问。</span></div>
+    </div>
+  </section>
+
+  <!-- 03 图像识别 -->
+  <section class="whh_section" id="whh_sec-image">
+    <div class="whh_section-head">
+      <div class="whh_section-no">03</div>
+      <div>
+        <h2>图像识别 · 图片描述</h2>
+        <div class="whh_section-sub">拍照上传，自动生成商品描述文案</div>
+      </div>
+    </div>
+    <div class="whh_badges">
+      <span class="whh_badge whh_badge--post">POST /api/image/describe</span>
+      <span class="whh_badge">模型 Qwen3-VL-8B-Instruct</span>
+    </div>
+    <p class="whh_desc">上传一张图片（png / jpg / jpeg / webp / gif / bmp），调用多模态视觉模型生成结构化描述：画面内容、拍摄手法、色彩与光影、构图与氛围、文字等分项输出，可直接用作二手商品的详情文案。</p>
+    <div class="whh_shot">
+      <img src="./book-imgs/image-vl.png" alt="图像识别与图片描述界面截图" loading="lazy">
+      <span class="whh_shot-hint">点击查看大图</span>
+    </div>
+    <div class="whh_points">
+      <div class="whh_point"><strong>结构化输出</strong><span>按“画面内容 / 拍摄手法 / 色彩与光影 / 构图与氛围”分段，便于直接排版。</span></div>
+      <div class="whh_point"><strong>成色识别</strong><span>可用于书籍封面磨损、笔记痕迹等品相说明，减少买卖双方沟通成本。</span></div>
+      <div class="whh_point"><strong>用量可见</strong><span>界面底部展示本次 Token 消耗与耗时，方便评估调用成本。</span></div>
+    </div>
+  </section>
+
+  <!-- 04 语音识别 -->
+  <section class="whh_section" id="whh_sec-audio">
+    <div class="whh_section-head">
+      <div class="whh_section-no">04</div>
+      <div>
+        <h2>语音识别 · 语音转文字</h2>
+        <div class="whh_section-sub">上传音频或直接录音，转写为文字</div>
+      </div>
+    </div>
+    <div class="whh_badges">
+      <span class="whh_badge whh_badge--post">POST /api/audio/transcribe</span>
+      <span class="whh_badge">模型 Qwen-Audio-3.0-ASR-Flash</span>
+    </div>
+    <p class="whh_desc">支持 mp3 / wav / m4a / aac / flac / ogg / amr / webm 等格式，单条不超过 10MB；也可以点击“开始录音”用麦克风直接录制。转写完成后显示文字结果、音频时长与所用模型，适合把口述的书况说明快速转成商品描述。</p>
+    <div class="whh_shot">
+      <img src="./book-imgs/audio-asr.png" alt="语音识别与语音转文字界面截图" loading="lazy">
+      <span class="whh_shot-hint">点击查看大图</span>
+    </div>
+    <div class="whh_points">
+      <div class="whh_point"><strong>浏览器直录</strong><span>基于 MediaRecorder 录音，无需额外客户端。</span></div>
+      <div class="whh_point"><strong>参数留痕</strong><span>展示时长、模型名与音频信息，便于排查转写效果。</span></div>
+      <div class="whh_point"><strong>多格式兼容</strong><span>常见音频格式统一走一个转写接口。</span></div>
+    </div>
+  </section>
+
+  <!-- 05 对话实录 -->
+  <section class="whh_section" id="whh_sec-chat2">
+    <div class="whh_section-head">
+      <div class="whh_section-no">05</div>
+      <div>
+        <h2>多轮对话实录</h2>
+        <div class="whh_section-sub">“二手书怎么处理” · 结构化建议</div>
+      </div>
+    </div>
+    <div class="whh_badges">
+      <span class="whh_badge whh_badge--post">POST /api/chat</span>
+      <span class="whh_badge">多轮追问</span>
+    </div>
+    <p class="whh_desc">在同一会话中继续追问“二手书怎么处理”，助手给出出售、捐赠、交换三种可执行方案，并说明各自适用场景与注意事项，可直接作为平台的二手书流转指南展示给用户。</p>
+    <div class="whh_shot">
+      <img src="./book-imgs/chat-2.png" alt="多轮对话实录界面截图" loading="lazy">
+      <span class="whh_shot-hint">点击查看大图</span>
+    </div>
+    <div class="whh_points">
+      <div class="whh_point"><strong>结构化回答</strong><span>分点列出方案，重点加粗，阅读成本低。</span></div>
+      <div class="whh_point"><strong>场景贴合</strong><span>围绕校园二手书场景给出可落地的处理建议。</span></div>
+      <div class="whh_point"><strong>可继续追问</strong><span>保留上下文，可就某个方案继续细化。</span></div>
+    </div>
+  </section>
+
+  <footer class="whh_footer">
+    <span>校园二手书籍平台 · AI 功能演示</span>
+    <span>王欢欢 · 24002120413 · 2026</span>
+  </footer>
+</div>
+
+<!-- 大图预览层 -->
+<div class="whh_lightbox" id="whh_lightbox">
+  <button class="whh_lightbox-close" id="whh_lightboxClose" type="button" aria-label="关闭预览">×</button>
+  <img id="whh_lightboxImg" src="" alt="截图大图">
+</div>
+
+<script>
+  // 功能：打开截图大图预览层，把被点击图片的地址与说明同步过去
+  function whh_openLightbox(src, alt) {
+    var box = document.getElementById("whh_lightbox");
+    var img = document.getElementById("whh_lightboxImg");
+    img.src = src;
+    img.alt = alt || "截图大图";
+    box.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  // 功能：关闭截图大图预览层并恢复页面滚动
+  function whh_closeLightbox() {
+    document.getElementById("whh_lightbox").classList.remove("is-open");
+    document.getElementById("whh_lightboxImg").src = "";
+    document.body.style.overflow = "";
+  }
+
+  // 功能：给所有截图绑定点击预览，并支持点击遮罩与 Esc 关闭
+  function whh_initLightbox() {
+    var shots = document.querySelectorAll(".whh_shot img");
+    for (var i = 0; i < shots.length; i++) {
+      shots[i].addEventListener("click", function () {
+        whh_openLightbox(this.getAttribute("src"), this.getAttribute("alt"));
+      });
+    }
+    document.getElementById("whh_lightbox").addEventListener("click", function (e) {
+      if (e.target === this) whh_closeLightbox();
+    });
+    document.getElementById("whh_lightboxClose").addEventListener("click", whh_closeLightbox);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") whh_closeLightbox();
+    });
+  }
+
+  whh_initLightbox();
+</script>
+</body>
+</html>
