@@ -7,6 +7,16 @@ document.addEventListener('click', function(event){
     }
 }, true);
 
+// 功能：首页分类行点击小箭头展开或收起更多小分类
+document.addEventListener('click', function(event){
+    const moreBtn = event.target.closest('#wang_header_more');
+    if(!moreBtn) return;
+    const tabs = document.getElementById('wang_header_tabs');
+    if(!tabs) return;
+    const isOpen = tabs.classList.toggle('is-open');
+    moreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+
 window.onload = function(){
     // ========= 1、首页轮播图【效果1】 =========
     const bannerList = document.querySelector('.wang_banner_list');
@@ -42,7 +52,7 @@ window.onload = function(){
             let htmlStr = '';
             data.forEach(item=>{
                 htmlStr += `
-                    <div class="wang_comic_card" onclick="location.href='comic_detail.html'">
+                    <div class="wang_comic_card" onclick="location.href='./4.comic_detail.html'">
                         <div class="wang_comic_card_img">
                             <img src="./images/${item.img}" alt="${item.title}">
                         </div>
@@ -147,7 +157,7 @@ if(searchBtn2){
     const backAdmin = document.getElementById('wang_back_admin');
     if(backPrev) backPrev.onclick = ()=>history.back();
     if(backRead) backRead.onclick = ()=>history.back();
-    if(backSearch) backSearch.onclick = ()=>location.href="./1.index.html";
+    if(backSearch) backSearch.onclick = ()=>location.href="./index.html";
     if(backAdmin) backAdmin.onclick = ()=>history.back();
 
     // ========= 搜索联想提示【效果4】 =========
