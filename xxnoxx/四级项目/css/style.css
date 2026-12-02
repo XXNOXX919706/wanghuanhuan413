@@ -426,7 +426,15 @@ ul,li{
     padding-bottom:8px;
 }
 .wang_rank_card_img{
-    height:100px;
+    height:140px;
+    overflow:hidden;
+    background:#f3f3f3;
+}
+.wang_rank_card_img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
 }
 .wang_rank_card_name{
     font-weight:bold;
@@ -1427,4 +1435,410 @@ body{
 .wang_search_icon{
     text-decoration: none;
     color:#000;
+}
+
+/* ===== 首页顶部深色导航：菜单 + 搜索框 + 搜索按钮 + 频道标签 ===== */
+.wang_header--home{
+    background:#151515;
+}
+.wang_header_top{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px 6px;
+}
+.wang_header_menu{
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;
+    height:26px;
+    padding:0;
+    border:none;
+    background:none;
+    color:#fff;
+}
+.wang_search_box{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    height:32px;
+    padding:0 12px;
+    border-radius:999px;
+    background:#2a2a2a;
+    color:#9b9b9b;
+    font-size:13px;
+    overflow:hidden;
+    white-space:nowrap;
+}
+.wang_search_btn{
+    flex:none;
+    display:flex;
+    align-items:center;
+    height:30px;
+    padding:0 14px;
+    border-radius:999px;
+    background:#2a2a2a;
+    border:1px solid #3a3a3a;
+    color:#e8e8e8;
+    font-size:13px;
+}
+.wang_header_tabs{
+    padding:4px 14px 10px;
+}
+.wang_header_tab_row{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    overflow-x:auto;
+    white-space:nowrap;
+    scrollbar-width:none;
+}
+.wang_header_tab_row::-webkit-scrollbar{
+    display:none;
+}
+.wang_header_tab{
+    position:relative;
+    flex:none;
+    padding-bottom:5px;
+    font-size:15px;
+    color:#8b8b8b;
+}
+.wang_header_tab--active{
+    color:#fff;
+    font-weight:600;
+}
+.wang_header_tab--active::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:0;
+    width:18px;
+    height:3px;
+    border-radius:2px;
+    background:#ff5b5b;
+    transform:translateX(-50%);
+}
+.wang_header_more{
+    flex:none;
+    display:flex;
+    align-items:center;
+    margin-left:auto;
+    padding:0 0 5px 4px;
+    border:none;
+    background:none;
+    color:#8b8b8b;
+    transition:transform 0.2s;
+}
+.wang_header_tabs.is-open .wang_header_more{
+    transform:rotate(180deg);
+}
+/* 折叠的更多分类，点击箭头后展开 */
+.wang_header_extra{
+    display:none;
+    flex-wrap:wrap;
+    gap:12px 18px;
+    padding-top:10px;
+}
+.wang_header_tabs.is-open .wang_header_extra{
+    display:flex;
+}
+/* 首页轮播图改为深色底上的圆角内嵌样式 */
+.wang_header--home + .wang_banner{
+    width:auto;
+    margin:10px 12px 0;
+    border-radius:10px;
+    overflow:hidden;
+}
+/* 圆形小图快捷入口：5 个一屏排满 */
+.wang_quick_entry{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 12px 4px;
+}
+.wang_quick_item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    width:60px;
+}
+.wang_quick_img{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    object-fit:cover;
+    border:1px solid #eee;
+}
+.wang_quick_label{
+    font-size:12px;
+    color:#555;
+    white-space:nowrap;
+}
+
+/* ===== “我的”页面（对齐个人中心样例） ===== */
+.wang_mine_top{
+    background:linear-gradient(160deg,#ffeef4 0%,#e9f1ff 55%,#f5f5f5 100%);
+    padding:20px 14px 12px;
+}
+.wang_mine_profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.wang_mine_avatar{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    flex:none;
+    background-size:cover;
+    background-position:center;
+    border:3px solid #fff;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.wang_mine_info{
+    flex:1;
+    min-width:0;
+}
+.wang_mine_name{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:18px;
+    font-weight:600;
+    color:#222;
+}
+.wang_mine_edit{
+    font-size:12px;
+    color:#999;
+}
+.wang_mine_tags{
+    display:flex;
+    gap:6px;
+    margin-top:6px;
+}
+.wang_mine_tag{
+    font-size:11px;
+    color:#e2673f;
+    background:#ffe9df;
+    border-radius:4px;
+    padding:2px 6px;
+}
+.wang_mine_tag--blue{
+    color:#3b7edb;
+    background:#e6f0ff;
+}
+.wang_mine_dress{
+    font-size:12px;
+    color:#555;
+    background:#fff;
+    border-radius:999px;
+    padding:5px 12px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.wang_mine_vipcard{
+    margin-top:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(255,255,255,.75);
+    border-radius:10px;
+    padding:10px 12px;
+}
+.wang_mine_vipcard-title{
+    font-size:13px;
+    font-weight:600;
+    color:#333;
+}
+.wang_mine_vipcard-sub{
+    font-size:11px;
+    color:#888;
+    margin-top:2px;
+}
+.wang_mine_vipcard-thumb{
+    width:64px;
+    height:38px;
+    border-radius:6px;
+    background-size:cover;
+    background-position:center;
+    flex:none;
+}
+.wang_mine_stats{
+    display:flex;
+    background:#fff;
+    margin:10px 12px 0;
+    border-radius:10px;
+    padding:14px 0;
+}
+.wang_mine_stat{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+}
+.wang_mine_stat b{
+    font-size:17px;
+    color:#222;
+}
+.wang_mine_stat span{
+    font-size:11px;
+    color:#888;
+}
+.wang_mine_member{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 12px 0;
+    padding:10px 12px;
+    border-radius:10px;
+    background:linear-gradient(90deg,#fff2c6,#ffe08a);
+}
+.wang_mine_member-badge{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f6b73c;
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+}
+.wang_mine_member-text{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+.wang_mine_member-text b{
+    font-size:12px;
+    color:#7a5312;
+}
+.wang_mine_member-text span{
+    font-size:11px;
+    color:#a67c2e;
+}
+.wang_mine_member-btn{
+    font-size:11px;
+    color:#7a5312;
+    background:#fff;
+    border-radius:999px;
+    padding:5px 10px;
+    flex:none;
+}
+.wang_mine_duo{
+    display:flex;
+    gap:10px;
+    margin:10px 12px 0;
+}
+.wang_mine_panel{
+    flex:1;
+    background:#fff;
+    border-radius:10px;
+    padding:10px;
+}
+.wang_mine_panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+.wang_mine_panel-head b{
+    font-size:13px;
+    color:#333;
+}
+.wang_mine_panel-head span{
+    font-size:11px;
+    color:#999;
+}
+.wang_mine_thumbs{
+    display:flex;
+    gap:8px;
+}
+.wang_mine_thumb{
+    flex:1;
+    height:64px;
+    border-radius:6px;
+    background-size:cover;
+    background-position:center;
+}
+.wang_mine_grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px 0;
+    background:#fff;
+    border-radius:10px;
+    margin:10px 12px 0;
+    padding:16px 6px;
+}
+.wang_mine_grid-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    color:#555;
+}
+.wang_mine_grid-ico{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    background:#f6f1ff;
+}
+.wang_mine_grid-item:nth-child(2n) .wang_mine_grid-ico{
+    background:#eaf6ff;
+}
+.wang_mine_grid-item:nth-child(3n) .wang_mine_grid-ico{
+    background:#fff1e8;
+}
+.wang_mine_grid-item:nth-child(4n) .wang_mine_grid-ico{
+    background:#eefaf0;
+}
+.wang_mine_list{
+    background:#fff;
+    border-radius:10px;
+    margin:10px 12px 16px;
+    overflow:hidden;
+}
+.wang_mine_row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px;
+    font-size:13px;
+    color:#333;
+    border-bottom:1px solid #f2f2f2;
+}
+.wang_mine_row:last-child{
+    border-bottom:none;
+}
+.wang_mine_row-arrow{
+    color:#bbb;
+}
+.wang_mine_switch{
+    width:36px;
+    height:20px;
+    border-radius:999px;
+    background:#e5e5e5;
+    position:relative;
+}
+.wang_mine_switch::after{
+    content:"";
+    position:absolute;
+    top:2px;
+    left:2px;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.15);
 }
