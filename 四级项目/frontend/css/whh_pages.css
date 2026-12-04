@@ -1,0 +1,453 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 三级项目新增页面样式：登录注册、详情、评论、分页、我的登录态
+ */
+:root {
+  --whh-main: #ff5b7f;
+  --whh-main-dark: #e8436a;
+  --whh-text: #222;
+  --whh-sub: #888;
+  --whh-bg: #f5f6f8;
+}
+
+/* 动画 1：AI 悬浮球上下浮动 */
+@keyframes whh_float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 动画 2：卡片进入淡入上移 */
+@keyframes whh_fade_up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wang_ai_fab {
+  animation: whh_float 2.6s ease-in-out infinite;
+}
+
+.wang_comic_card,
+.wang_rank_card,
+.whh_detail_card {
+  animation: whh_fade_up .45s ease both;
+}
+
+/* 动画 3：按钮悬停位移（transition） */
+.whh_btn,
+.whh_pager_btn {
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.whh_btn:hover,
+.whh_pager_btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(255, 91, 127, .22);
+}
+
+/* 分页 */
+.whh_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 0 22px;
+}
+
+.whh_pager_btn {
+  padding: 6px 16px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--whh-text);
+  font-size: 13px;
+}
+
+.whh_pager_btn:disabled {
+  color: #bbb;
+  border-color: #eee;
+}
+
+.whh_pager_info {
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_empty {
+  width: 100%;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--whh-sub);
+  font-size: 13px;
+}
+
+/* 通用按钮 */
+.whh_btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--whh-main);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.whh_btn--ghost {
+  background: #fff;
+  color: var(--whh-main);
+  border: 1px solid var(--whh-main);
+}
+
+/* 我的页面登录态 */
+.whh_mine_auth {
+  margin: 10px 12px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .05);
+}
+
+.whh_mine_user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.whh_mine_avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.whh_mine_meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_mine_meta b {
+  font-size: 16px;
+  color: var(--whh-text);
+}
+
+.whh_mine_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.whh_mine_guest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_mine_guest p {
+  width: 100%;
+}
+
+/* 详情页 */
+.whh_detail {
+  padding-bottom: 30px;
+  background: var(--whh-bg);
+  min-height: 100vh;
+}
+
+.whh_detail_cover {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background: #111;
+}
+
+.whh_detail_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.75);
+}
+
+.whh_detail_cover_text {
+  position: absolute;
+  left: 16px;
+  bottom: 18px;
+  color: #fff;
+}
+
+.whh_detail_cover_text h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.whh_detail_cover_text p {
+  font-size: 12px;
+  opacity: .9;
+  margin: 0;
+}
+
+.whh_detail_card {
+  margin: 12px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.whh_detail_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.whh_detail_tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 91, 127, .1);
+  color: var(--whh-main);
+  font-size: 12px;
+}
+
+.whh_detail_stats {
+  display: flex;
+  gap: 22px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_detail_stats b {
+  color: var(--whh-text);
+}
+
+.whh_detail_desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #444;
+}
+
+.whh_detail_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.whh_comment_form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.whh_comment_form textarea {
+  min-height: 70px;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.whh_comment_form_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_comment_form select {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  font-size: 13px;
+}
+
+.whh_comment_item {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.whh_comment_item:last-child {
+  border-bottom: none;
+}
+
+.whh_comment_avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.whh_comment_body {
+  flex: 1;
+}
+
+.whh_comment_head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--whh-sub);
+  margin-bottom: 4px;
+}
+
+.whh_comment_head b {
+  color: var(--whh-text);
+  font-size: 13px;
+}
+
+.whh_comment_text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  word-break: break-all;
+}
+
+.whh_comment_login_tip {
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_comment_login_tip a {
+  color: var(--whh-main);
+}
+
+/* 登录 / 注册页 */
+.whh_auth_page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #ffedf1 0%, #f7f8fb 55%, #eef3ff 100%);
+  padding: 34px 20px 40px;
+  box-sizing: border-box;
+}
+
+.whh_auth_brand {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.whh_auth_brand h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--whh-main);
+}
+
+.whh_auth_brand p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_auth_card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(255, 91, 127, .12);
+}
+
+.whh_auth_card h2 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  text-align: center;
+  color: var(--whh-text);
+}
+
+.whh_field {
+  margin-bottom: 14px;
+}
+
+.whh_field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #555;
+}
+
+.whh_field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.whh_field input:focus {
+  border-color: var(--whh-main);
+  box-shadow: 0 0 0 3px rgba(255, 91, 127, .12);
+}
+
+.whh_field_tip {
+  min-height: 16px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #e8436a;
+}
+
+.whh_auth_submit {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7a96, var(--whh-main));
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.whh_auth_submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(255, 91, 127, .3);
+}
+
+.whh_auth_switch {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--whh-sub);
+}
+
+.whh_auth_switch a {
+  color: var(--whh-main);
+}
+
+.whh_auth_msg {
+  min-height: 18px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: #e8436a;
+}
+
+.whh_auth_demo {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff7f9;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #a3657a;
+}
+
+.whh_auth_back {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--whh-sub);
+}

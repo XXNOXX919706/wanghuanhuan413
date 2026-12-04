@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-评论情感分析</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/ai.css">
+    <!-- 姓名：王欢欢 学号：24002120413 -->
+</head>
+<body class="whh_wide">
+    <header class="wang_header">
+        <div class="wang_header_box">
+            <a href="./index.html" class="wang_back_icon">←</a>
+            <h1 class="wang_header_title">评论情感分析</h1>
+            <span class="whh_header_btn"></span>
+        </div>
+    </header>
+
+    <main class="whh_ai_main">
+        <section class="whh_ai_card">
+            <h2>漫画评论情感分析</h2>
+            <p class="whh_muted">输入一条漫画评论，模型会输出情感倾向、得分、评价维度、实体与关键词，并返回结构化 JSON。</p>
+
+            <label class="whh_field_label" for="whh_comment_title">漫画名称（可选）</label>
+            <input id="whh_comment_title" class="whh_input" type="text" maxlength="120" placeholder="例如：暗河长明">
+
+            <label class="whh_field_label" for="whh_comment_input">评论内容</label>
+            <textarea id="whh_comment_input" class="whh_textarea" maxlength="2000" placeholder="例如：画风很精致，但剧情太拖了，看到一半就想弃。"></textarea>
+
+            <div class="whh_row whh_between">
+                <span id="whh_comment_count" class="whh_muted">0 / 2000</span>
+                <div class="whh_row">
+                    <button id="whh_comment_clear" class="whh_btn" type="button">清空</button>
+                    <button id="whh_comment_run" class="whh_btn whh_btn_primary" type="button">开始分析</button>
+                </div>
+            </div>
+
+            <div class="whh_samples">
+                <span class="whh_muted">试试示例：</span>
+                <button class="whh_sample_btn" type="button" data-sample="画风很精致，人物也好看，但剧情太拖了，看到一半就想弃。">偏负面</button>
+                <button class="whh_sample_btn" type="button" data-sample="《暗河长明》的节奏很舒服，主角互动自然，结局也很圆满，推荐。">偏正面</button>
+                <button class="whh_sample_btn" type="button" data-sample="刚看完第一话，暂时还不好评价。">中性</button>
+            </div>
+
+            <div id="whh_comment_status" class="whh_muted" style="margin-top:10px"></div>
+
+            <div id="whh_comment_result" style="display:none;margin-top:12px">
+                <div class="whh_sentiment_box">
+                    <span id="whh_sentiment_badge" class="whh_sentiment_badge">--</span>
+                    <div class="whh_score_wrap">
+                        <div class="whh_score_head">
+                            <span>情感得分</span>
+                            <b id="whh_score_value">--</b>
+                        </div>
+                        <div class="whh_score_bar"><div id="whh_score_fill"></div></div>
+                        <div class="whh_muted" id="whh_confidence">置信度 --</div>
+                    </div>
+                </div>
+
+                <div id="whh_review_flag" class="whh_review_flag" style="display:none">置信度较低，建议人工复核</div>
+
+                <h3>评价维度</h3>
+                <div id="whh_aspects" class="whh_aspects"></div>
+
+                <h3>实体抽取</h3>
+                <div id="whh_entities"></div>
+
+                <h3>关键词</h3>
+                <div id="whh_keywords" class="whh_keywords"></div>
+
+                <h3>一句话总结</h3>
+                <p id="whh_summary" class="whh_summary"></p>
+
+                <details class="whh_raw_details">
+                    <summary>查看原始 JSON</summary>
+                    <pre id="whh_raw"></pre>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <script src="./js/ai-common.js"></script>
+    <script src="./js/comment.js"></script>
+</body>
+</html>

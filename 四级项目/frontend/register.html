@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-注册</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/whh_pages.css">
+    <!-- 姓名：王欢欢 学号：24002120413 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+</head>
+<body>
+    <main class="whh_auth_page">
+        <div class="whh_auth_brand">
+            <h1>腾讯动漫</h1>
+            <p>注册账号，开启你的追漫之旅</p>
+        </div>
+
+        <section class="whh_auth_card">
+            <h2>注册账号</h2>
+            <form id="whh_register_form" novalidate>
+                <div class="whh_field">
+                    <label for="whh_reg_username">用户名</label>
+                    <input id="whh_reg_username" type="text" placeholder="4-20 位字母、数字或下划线" autocomplete="username">
+                    <div class="whh_field_tip" id="whh_tip_reg_username"></div>
+                </div>
+                <div class="whh_field">
+                    <label for="whh_reg_nickname">昵称</label>
+                    <input id="whh_reg_nickname" type="text" placeholder="展示在评论区的昵称" autocomplete="nickname">
+                    <div class="whh_field_tip" id="whh_tip_reg_nickname"></div>
+                </div>
+                <div class="whh_field">
+                    <label for="whh_reg_email">邮箱</label>
+                    <input id="whh_reg_email" type="email" placeholder="例如 wanghuanhuan@example.com" autocomplete="email">
+                    <div class="whh_field_tip" id="whh_tip_reg_email"></div>
+                </div>
+                <div class="whh_field">
+                    <label for="whh_reg_password">密码</label>
+                    <input id="whh_reg_password" type="password" placeholder="6-20 位密码" autocomplete="new-password">
+                    <div class="whh_field_tip" id="whh_tip_reg_password"></div>
+                </div>
+                <div class="whh_field">
+                    <label for="whh_reg_confirm">确认密码</label>
+                    <input id="whh_reg_confirm" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+                    <div class="whh_field_tip" id="whh_tip_reg_confirm"></div>
+                </div>
+                <button class="whh_auth_submit" type="submit" id="whh_register_submit">注 册</button>
+            </form>
+            <div class="whh_auth_msg" id="whh_register_msg"></div>
+            <p class="whh_auth_switch">已有账号？<a href="./login.html">返回登录</a></p>
+            <a class="whh_auth_back" href="./index.html">← 返回首页</a>
+        </section>
+    </main>
+
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/whh_login.js"></script>
+</body>
+</html>

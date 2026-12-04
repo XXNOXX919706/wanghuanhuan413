@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-登录</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/whh_pages.css">
+    <!-- 姓名：王欢欢 学号：24002120413 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+</head>
+<body>
+    <main class="whh_auth_page">
+        <div class="whh_auth_brand">
+            <h1>腾讯动漫</h1>
+            <p>登录后同步收藏、评论与阅读记录</p>
+        </div>
+
+        <section class="whh_auth_card">
+            <h2>账号登录</h2>
+            <form id="whh_login_form" novalidate>
+                <div class="whh_field">
+                    <label for="whh_login_username">用户名</label>
+                    <input id="whh_login_username" type="text" placeholder="4-20 位字母、数字或下划线" autocomplete="username">
+                    <div class="whh_field_tip" id="whh_tip_username"></div>
+                </div>
+                <div class="whh_field">
+                    <label for="whh_login_password">密码</label>
+                    <input id="whh_login_password" type="password" placeholder="请输入 6-20 位密码" autocomplete="current-password">
+                    <div class="whh_field_tip" id="whh_tip_password"></div>
+                </div>
+                <button class="whh_auth_submit" type="submit" id="whh_login_submit">登 录</button>
+            </form>
+            <div class="whh_auth_msg" id="whh_login_msg"></div>
+            <p class="whh_auth_switch">还没有账号？<a href="./register.html">立即注册</a></p>
+            <div class="whh_auth_demo">
+                演示账号：admin / admin123（管理员）<br>
+                普通账号：wanghuanhuan / whh123456
+            </div>
+            <a class="whh_auth_back" href="./index.html">← 返回首页</a>
+        </section>
+    </main>
+
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/whh_login.js"></script>
+</body>
+</html>

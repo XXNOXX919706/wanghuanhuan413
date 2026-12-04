@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-首页</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/whh_pages.css">
+    <!-- 姓名：王欢欢 学号：24002120413 -->
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="wang_header wang_header--home">
+        <div class="wang_header_top">
+            <button type="button" class="wang_header_menu" id="wang_menu_btn" aria-label="菜单">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+            </button>
+            <a href="./6.%20search.html" class="wang_search_box" id="wang_search_entry">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>搜你想看的剧</span>
+            </a>
+            <a href="./6.%20search.html" id="wang_search_btn" class="wang_search_btn">搜索</a>
+        </div>
+        <nav class="wang_header_tabs" id="wang_header_tabs">
+            <div class="wang_header_tab_row">
+                <a href="./2.category.html" class="wang_header_tab wang_header_tab--active">女生</a>
+                <a href="./2.category.html" class="wang_header_tab">男生</a>
+                <a href="./2.category.html" class="wang_header_tab">恋爱</a>
+                <a href="./2.category.html" class="wang_header_tab">耽美</a>
+                <a href="./2.category.html" class="wang_header_tab">热血</a>
+                <a href="./2.category.html" class="wang_header_tab">青春</a>
+                <button type="button" class="wang_header_more" id="wang_header_more" aria-label="展开更多分类" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="wang_header_extra" id="wang_header_extra">
+                <a href="./2.category.html" class="wang_header_tab">都市</a>
+                <a href="./2.category.html" class="wang_header_tab">古风</a>
+                <a href="./2.category.html" class="wang_header_tab">悬疑</a>
+                <a href="./2.category.html" class="wang_header_tab">校园</a>
+                <a href="./2.category.html" class="wang_header_tab">奇幻</a>
+                <a href="./2.category.html" class="wang_header_tab">治愈</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 轮播Banner -->
+    <section id="wang_banner" class="wang_banner">
+        <div class="wang_banner_wrap">
+            <div class="wang_banner_list">
+                <div class="wang_banner_item">
+                    <div class="wang_banner_img">
+                        <img src="1.lp翅膀.jpg" alt="漫画banner">
+                    </div>
+                </div>
+                <div class="wang_banner_item">
+                    <div class="wang_banner_img">
+                        <img src="2.欲言难止.jpg" alt="漫画banner">
+                    </div>
+                </div>
+                <div class="wang_banner_item">
+                    <div class="wang_banner_img">
+                        <img src="5.暗河长明.jpg" alt="漫画banner">
+                    </div>
+                </div>
+            </div>
+            <div class="wang_banner_dot">
+                <span class="wang_dot active"></span>
+                <span class="wang_dot"></span>
+                <span class="wang_dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 圆形小图快捷入口（5 个，一屏完整显示） -->
+    <section class="wang_quick_entry">
+        <a href="./2.category.html" class="wang_quick_item">
+            <img class="wang_quick_img" src="./1.lp翅膀.jpg" alt="分类">
+            <span class="wang_quick_label">分类</span>
+        </a>
+        <a href="./3.rank.html" class="wang_quick_item">
+            <img class="wang_quick_img" src="./3.放学等我.jpg" alt="排行">
+            <span class="wang_quick_label">排行</span>
+        </a>
+        <a href="./2.category.html" class="wang_quick_item">
+            <img class="wang_quick_img" src="./5.暗河长明.jpg" alt="完结">
+            <span class="wang_quick_label">完结</span>
+        </a>
+        <a href="./2.category.html" class="wang_quick_item">
+            <img class="wang_quick_img" src="./2.欲言难止.jpg" alt="新番">
+            <span class="wang_quick_label">新番</span>
+        </a>
+        <a href="./4.mine.html" class="wang_quick_item">
+            <img class="wang_quick_img" src="./10.一屋暗灯.jpg" alt="我的">
+            <span class="wang_quick_label">我的</span>
+        </a>
+    </section>
+
+    <!-- 热门榜单入口（原“为你推荐”位置） -->
+    <section class="wang_rank_entry">
+        <a href="./3.rank.html" class="wang_rank_link">查看完整排行榜 &gt;</a>
+    </section>
+    
+    <!-- 新增：榜单推荐6张漫画卡片 -->
+    <section class="wang_rank_card_section">
+        <div class="wang_section_title">榜单精选漫画</div>
+        <div class="wang_rank_card_list" id="wang_home_comics">
+            <!-- JS 调用 /api/comics 渲染榜单精选 -->
+            <div class="wang_rank_card">
+                <div class="wang_rank_card_img">
+                    <img src="./3.放学等我.jpg" alt="放学等我">
+                </div>
+                <div class="wang_rank_card_text">
+                    <p class="wang_rank_card_name">放学等我</p>
+                    <p class="wang_rank_card_desc">陈景深 喜欢山还是喜欢海</p>
+                </div>
+            </div>
+            <!-- 卡片2 -->
+            <div class="wang_rank_card">
+                <div class="wang_rank_card_img">
+                    <img src="./5.暗河长明.jpg" alt="暗河长明">
+                </div>
+                <div class="wang_rank_card_text">
+                    <p class="wang_rank_card_name">暗河长明</p>
+                    <p class="wang_rank_card_desc">“以后可以一起去吃牛肉拉面吗？”</p>
+                </div>
+            </div>
+            <!-- 卡片3 -->
+            <div class="wang_rank_card">
+                <div class="wang_rank_card_img">
+                    <img src="./1.lp翅膀.jpg" alt="逆爱">
+                </div>
+                <div class="wang_rank_card_text">
+                    <p class="wang_rank_card_name">没有你是漫长雨季</p>
+                    <p class="wang_rank_card_desc">谁都可以生我的气就你不行</p>
+                </div>
+            </div>
+            <!-- 卡片4 -->
+            <div class="wang_rank_card">
+                <div class="wang_rank_card_img">
+                    <img src="./2.欲言难止.jpg" alt="欲言难止">
+                </div>
+                <div class="wang_rank_card_text">
+                    <p class="wang_rank_card_name">欲言难止</p>
+                    <p class="wang_rank_card_desc">17朵洋桔梗，送给最爱的17号</p>
+                </div>
+            </div>
+            <!-- 卡片5 -->
+            <div class="wang_rank_card">
+                <div class="wang_rank_card_img">
+                    <img src="./11.囚于永夜.jpg" alt="囚于永夜">
+                </div>
+                <div class="wang_rank_card_text">
+                    <p class="wang_rank_card_name">囚于永夜</p>
+                    <p class="wang_rank_card_desc">永远太飘渺了，在一起一辈子吧</p>
+                </div>
+            </div>
+            <!-- 卡片6 -->
+            <div class="wang_rank_card">
+                <div class="wang_rank_card_img">
+                    <img src="./10.一屋暗灯.jpg" alt="一屋暗灯">
+                </div>
+                <div class="wang_rank_card_text">
+                    <p class="wang_rank_card_name">一屋暗灯</p>
+                    <p class="wang_rank_card_desc">他承诺给你的，我来做</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- 返回顶部按钮 -->
+    <button id="wang_backtop" class="wang_backtop">↑</button>
+
+    <!-- 底部备案信息 -->
+    <section class="wang_footer">
+        <div class="wang_footer_box">
+            <p class="wang_footer_title">动漫网站</p>
+            <p class="wang_footer_contact">联系电话：138-0000-0000</p>
+            <p class="wang_footer_email">邮箱：demo@example.com</p>
+            <p class="wang_footer_icp">备案号：辽ICP备2026000000号</p>
+            <p class="wang_footer_copyright">Copyright © 2026 版权所有</p>
+            <p class="wang_footer_tips">本网站仅为课程作业演示，非真实商业网站</p>
+        </div>
+    </section>
+
+        <!-- 底部Tab导航（只保留一份） -->
+    <nav class="wang_tabbar">
+        <a href="./index.html" class="wang_tab_item wang_tab_active">
+            <i class="iconfont icon-shouye wang_tab_icon"></i>
+            <span class="wang_tab_text">首页</span>
+        </a>
+        <a href="./2.category.html" class="wang_tab_item">
+            <i class="iconfont icon-fenlei wang_tab_icon"></i>
+            <span class="wang_tab_text">分类</span>
+        </a>
+        <a href="./3.rank.html" class="wang_tab_item">
+            <i class="iconfont icon-paihang wang_tab_icon"></i>
+            <span class="wang_tab_text">排行</span>
+        </a>
+        <a href="./4.mine.html" class="wang_tab_item">
+            <i class="iconfont icon-wode wang_tab_icon"></i>
+            <span class="wang_tab_text">我的</span>
+        </a>
+    </nav>
+    
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/script.js"></script>
+    
+</body>
+</html>

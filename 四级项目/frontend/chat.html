@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-AI 智能聊天</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/ai.css">
+    <!-- 姓名：王欢欢 学号：24002120413 -->
+</head>
+<body class="whh_wide whh_chat_body">
+    <header class="wang_header">
+        <div class="wang_header_box">
+            <a href="./index.html" class="wang_back_icon">←</a>
+            <h1 class="wang_header_title">AI 智能聊天</h1>
+            <button id="whh_menu_btn" class="whh_header_btn" type="button" aria-label="会话列表">☰</button>
+        </div>
+    </header>
+
+    <div class="whh_chat_page">
+        <div class="whh_chat_layout">
+            <aside id="whh_sidebar" class="whh_chat_sidebar">
+                <div class="whh_sidebar_top">
+                    <button id="whh_new_session" class="whh_btn whh_btn_primary" type="button">+ 新建会话</button>
+                </div>
+                <div id="whh_session_list" class="whh_session_list"></div>
+            </aside>
+
+            <section class="whh_chat_main">
+                <div id="whh_message_list" class="whh_chat_messages">
+                    <div class="whh_empty">你好，我是腾讯动漫 AI 助手<br>可以聊剧情、求推荐，也可以问平台使用问题</div>
+                </div>
+                <div id="whh_chat_status" class="whh_chat_status">选择或新建一个会话开始聊天</div>
+                <div class="whh_chat_input">
+                    <textarea id="whh_input" rows="1" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+                    <button id="whh_send" class="whh_btn whh_btn_primary" type="button">发送</button>
+                    <button id="whh_stop" class="whh_btn whh_btn_danger" type="button" style="display:none">停止</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="./js/ai-common.js"></script>
+    <script src="./js/chat.js"></script>
+</body>
+</html>

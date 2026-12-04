@@ -1,0 +1,791 @@
+/* ==========================================================
+   AI 页面公共样式（新增模块统一使用 whh_ 前缀）
+   ========================================================== */
+
+body.whh_wide {
+  max-width: 640px;
+  background: #f4f4f4;
+  padding-bottom: 24px;
+}
+
+body.whh_chat_body {
+  max-width: 640px;
+  height: 100vh;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.whh_ai_main {
+  padding: 12px;
+}
+
+.whh_ai_card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.whh_ai_card h2 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.whh_ai_card h3 {
+  font-size: 14px;
+  margin: 10px 0 6px;
+  color: #333;
+}
+
+.whh_muted {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.whh_row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.whh_btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  background: #f0f0f0;
+  color: #333;
+}
+
+.whh_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.whh_btn_primary {
+  background: #ff4444;
+  color: #fff;
+}
+
+.whh_btn_danger {
+  background: #333;
+  color: #fff;
+}
+
+.whh_btn_small {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.whh_input,
+.whh_textarea,
+.whh_select {
+  width: 100%;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  outline: none;
+}
+
+.whh_input:focus,
+.whh_textarea:focus {
+  border-color: #ff4444;
+}
+
+.whh_textarea {
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.6;
+}
+
+.whh_progress {
+  height: 6px;
+  border-radius: 3px;
+  background: #eee;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.whh_progress_bar {
+  height: 100%;
+  width: 0;
+  background: #ff4444;
+  transition: width 0.2s ease;
+}
+
+.whh_result {
+  margin-top: 10px;
+  background: #fafafa;
+  border: 1px dashed #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #333;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.whh_tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  background: #f2f2f2;
+  color: #777;
+  margin-right: 6px;
+}
+
+.whh_tag_ok {
+  background: #e8f7ee;
+  color: #1a8a4a;
+}
+
+.whh_tag_fail {
+  background: #fdecec;
+  color: #c0392b;
+}
+
+.whh_tag_wait {
+  background: #fff6e5;
+  color: #b7791f;
+}
+
+/* 首页 AI 入口 */
+.whh_ai_entry_list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.whh_ai_entry_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 6px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.whh_ai_entry_icon {
+  font-size: 24px;
+}
+
+.whh_ai_entry_name {
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
+}
+
+.whh_ai_entry_desc {
+  font-size: 11px;
+  color: #999;
+}
+
+/* ================= 聊天页 ================= */
+.whh_chat_page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 44px);
+}
+
+.whh_chat_layout {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.whh_chat_sidebar {
+  width: 176px;
+  flex: 0 0 176px;
+  border-right: 1px solid #eee;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.whh_sidebar_top {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.whh_sidebar_top .whh_btn {
+  width: 100%;
+}
+
+.whh_session_list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.whh_session_item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #444;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.whh_session_item:hover {
+  background: #f0f0f0;
+}
+
+.whh_session_item.whh_active {
+  background: #ffe9e9;
+  color: #d63030;
+  font-weight: bold;
+}
+
+.whh_session_title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whh_session_op {
+  border: none;
+  background: transparent;
+  color: #999;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0 2px;
+}
+
+.whh_chat_main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.whh_chat_messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f6f6f6;
+}
+
+.whh_msg {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.whh_msg_user {
+  justify-content: flex-end;
+}
+
+.whh_bubble {
+  max-width: 84%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: break-word;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.whh_msg_user .whh_bubble {
+  background: #ff4444;
+  color: #fff;
+}
+
+.whh_bubble p {
+  margin: 0 0 6px;
+}
+
+.whh_bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.whh_bubble ul {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.whh_bubble li {
+  margin-bottom: 2px;
+}
+
+.whh_bubble h3,
+.whh_bubble h4 {
+  font-size: 15px;
+  margin: 8px 0 4px;
+}
+
+.whh_bubble code {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.whh_bubble pre {
+  background: #2b2b2b;
+  color: #f4f4f4;
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.whh_bubble pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.whh_bubble a {
+  color: #1a73e8;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.whh_msg_user .whh_bubble a {
+  color: #fff;
+}
+
+.whh_chat_status {
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #999;
+  background: #f6f6f6;
+  min-height: 22px;
+}
+
+.whh_chat_input {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  background: #fff;
+  align-items: flex-end;
+}
+
+.whh_chat_input textarea {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.whh_chat_input textarea:focus {
+  border-color: #ff4444;
+}
+
+.whh_empty {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  padding: 40px 16px;
+  line-height: 1.8;
+}
+
+.whh_loading_dots::after {
+  content: '...';
+  animation: whh_dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes whh_dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
+.whh_header_btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* ================= 知识库页 ================= */
+.whh_kb_item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.whh_kb_item:last-child {
+  border-bottom: none;
+}
+
+.whh_kb_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.whh_kb_name {
+  font-size: 13px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whh_kb_meta {
+  font-size: 11px;
+  color: #999;
+  margin-top: 3px;
+}
+
+.whh_source_item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fafafa;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.whh_source_item b {
+  color: #d63030;
+}
+
+/* ================= 多模态页 ================= */
+.whh_tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+
+.whh_tab {
+  flex: 1;
+  border: none;
+  background: #fff;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 4px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+}
+
+.whh_tab.whh_active {
+  background: #ff4444;
+  color: #fff;
+  font-weight: bold;
+}
+
+.whh_panel {
+  display: none;
+}
+
+.whh_panel.whh_active {
+  display: block;
+}
+
+.whh_preview {
+  max-height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 10px;
+  background: #f7f7f7;
+  display: none;
+}
+
+.whh_preview img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  cursor: default;
+}
+
+.whh_preview audio {
+  width: 100%;
+  padding: 8px;
+}
+
+.whh_kv {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 6px 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.whh_kv span:nth-child(odd) {
+  color: #999;
+}
+
+.whh_kv span:nth-child(even) {
+  color: #333;
+  word-break: break-word;
+}
+
+/* ================= 评论情感分析页 ================= */
+.whh_field_label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin: 12px 0 6px;
+}
+
+.whh_between {
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.whh_samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.whh_sample_btn {
+  border: 1px solid #ffd0d0;
+  background: #fff5f5;
+  color: #d63030;
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.whh_sample_btn:hover {
+  background: #ffe9e9;
+}
+
+.whh_sentiment_box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+.whh_sentiment_badge {
+  flex: 0 0 auto;
+  min-width: 64px;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background: #999;
+}
+
+.whh_sentiment_positive {
+  background: #1a8a4a;
+}
+
+.whh_sentiment_neutral {
+  background: #777;
+}
+
+.whh_sentiment_negative {
+  background: #c0392b;
+}
+
+.whh_score_wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.whh_score_head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.whh_score_head b {
+  color: #d63030;
+  font-size: 14px;
+}
+
+.whh_score_bar {
+  height: 10px;
+  background: #eee;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.whh_score_fill {
+  height: 100%;
+  width: 0;
+  border-radius: 5px;
+  transition: width 0.35s ease;
+  background: #777;
+}
+
+.whh_score_positive {
+  background: linear-gradient(90deg, #57c785, #1a8a4a);
+}
+
+.whh_score_neutral {
+  background: linear-gradient(90deg, #bbb, #777);
+}
+
+.whh_score_negative {
+  background: linear-gradient(90deg, #ff8a80, #c0392b);
+}
+
+.whh_review_flag {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff6e5;
+  color: #b7791f;
+  font-size: 12px;
+}
+
+.whh_aspects {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.whh_aspect_item {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+}
+
+.whh_aspect_head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.whh_aspect_item p {
+  margin: 4px 0 0;
+}
+
+.whh_polarity {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.whh_polarity_positive {
+  background: #e8f7ee;
+  color: #1a8a4a;
+}
+
+.whh_polarity_neutral {
+  background: #f2f2f2;
+  color: #777;
+}
+
+.whh_polarity_negative {
+  background: #fdecec;
+  color: #c0392b;
+}
+
+.whh_entity_group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.whh_entity_label {
+  color: #999;
+  min-width: 36px;
+}
+
+.whh_keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.whh_summary {
+  margin: 0;
+  padding: 10px 12px;
+  background: #fafafa;
+  border-left: 3px solid #ff4444;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #333;
+}
+
+.whh_raw_details {
+  margin-top: 14px;
+}
+
+.whh_raw_details summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #1a73e8;
+}
+
+.whh_raw_details pre {
+  margin-top: 8px;
+  padding: 10px;
+  background: #2b2b2b;
+  color: #f4f4f4;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  max-height: 320px;
+}
+
+@media (max-width: 560px) {
+  .whh_chat_sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .whh_chat_sidebar.whh_open {
+    transform: translateX(0);
+  }
+}

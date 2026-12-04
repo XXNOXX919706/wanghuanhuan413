@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：王欢欢 | 学号：24002120413
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  功能：腾讯动漫 AI 客服，多轮对话、历史记录与摘要压缩、图像识别、录音与语音识别
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-AI 客服</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/whh_service.css">
+</head>
+<body>
+    <header class="whh_service_header">
+        <a href="./index.html" class="whh_service_back">←</a>
+        <div class="whh_service_title">
+            AI 客服 · 小漫
+            <small>多轮对话 · 图片识别 · 语音 <span id="whh_status" class="whh_service_status">连接中…</span></small>
+        </div>
+        <button id="whh_new_chat" class="whh_service_action" type="button">新会话</button>
+    </header>
+
+    <main id="whh_message_list" class="whh_service_main"></main>
+
+    <div class="whh_service_quick">
+        <button id="whh_image_btn" type="button">图片识别</button>
+        <button id="whh_record_btn" type="button">录音</button>
+        <button id="whh_voice_btn" type="button">语音输入</button>
+    </div>
+
+    <div class="whh_service_inputbar">
+        <input id="whh_input" type="text" placeholder="想问点什么呢…" autocomplete="off">
+        <button id="whh_send" type="button">发送</button>
+    </div>
+
+    <nav class="wang_tabbar">
+        <a href="./index.html" class="wang_tab_item">
+            <i class="iconfont icon-shouye wang_tab_icon"></i>
+            <span class="wang_tab_text">首页</span>
+        </a>
+        <a href="./2.category.html" class="wang_tab_item">
+            <i class="iconfont icon-fenlei wang_tab_icon"></i>
+            <span class="wang_tab_text">分类</span>
+        </a>
+        <a href="./3.rank.html" class="wang_tab_item">
+            <i class="iconfont icon-paihang wang_tab_icon"></i>
+            <span class="wang_tab_text">排行</span>
+        </a>
+        <a href="./4.comic_detail.html" class="wang_tab_item">
+            <i class="iconfont icon-wode wang_tab_icon"></i>
+            <span class="wang_tab_text">我的</span>
+        </a>
+    </nav>
+
+    <input type="file" accept="image/*" id="whh_image_file" hidden>
+
+    <script src="./js/ai-common.js"></script>
+    <script src="./js/whh_service.js"></script>
+</body>
+</html>
