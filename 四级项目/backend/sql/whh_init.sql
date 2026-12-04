@@ -122,3 +122,26 @@ INSERT INTO whh_comment (id, comic_id, user_id, username, content, rating, creat
   (11, 10, 7, '熬夜看漫画', '氛围感很强，晚上看有点上头。', 9, DATE_SUB(NOW(), INTERVAL 5 DAY)),
   (12, 11, 5, '月光收藏家', '逆着人潮去爱的勇气，值得满分。', 10, DATE_SUB(NOW(), INTERVAL 6 DAY))
 ON DUPLICATE KEY UPDATE content = VALUES(content);
+
+-- ============================================================
+-- 首页轮播图下方 5 个快捷入口（图片与文字均由后台维护）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS whh_quick_entry (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  label VARCHAR(20) NOT NULL,
+  image VARCHAR(255) NOT NULL,
+  link VARCHAR(255) NOT NULL,
+  sort INT NOT NULL DEFAULT 0,
+  status TINYINT(1) NOT NULL DEFAULT 1 COMMENT '1 启用 0 停用',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO whh_quick_entry (id, label, image, link, sort, status) VALUES
+  (1, '分类', './1.lp翅膀.jpg', './2.category.html', 1, 1),
+  (2, '排行', './3.放学等我.jpg', './3.rank.html', 2, 1),
+  (3, '完结', './5.暗河长明.jpg', './2.category.html', 3, 1),
+  (4, '新番', './2.欲言难止.jpg', './2.category.html', 4, 1),
+  (5, '我的', './10.一屋暗灯.jpg', './4.mine.html', 5, 1)
+ON DUPLICATE KEY UPDATE label = VALUES(label), image = VALUES(image), link = VALUES(link);

@@ -5,6 +5,9 @@
  * 后台管理接口：漫画 / 用户 / 评论 CRUD + 仪表盘统计（均需管理员登录）
  */
 const express = require('express');
+const path = require('path');
+const fs = require('fs');
+const multer = require('multer');
 const { query } = require('../db');
 const { ok, fail, wrap } = require('../utils/http');
 const { whhAuth, whhAdminOnly } = require('../services/whh_auth');
@@ -13,6 +16,25 @@ const whhRouter = express.Router();
 
 // 后台接口统一鉴权：未登录 401，非管理员 403
 whhRouter.use(whhAuth(true), whhAdminOnly);
+
+// 首页快捷入口图片上传目录：frontend/images/whh_quick
+const whhQuickDir = path.join(__dirname, '..', '..', 'frontend', 'images', 'whh_quick');
+fs.mkdirSync(whhQuickDir, { recursive: true });
+
+const whhQuickUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, whhQuickDir),
+    filename: (req, file, cb) => {
+      const whhExt = (path.extname(file.originalname) || '.jpg').toLowerCase();
+      cb(null, 'quick_' + Date.now() + '_' + Math.random().toString(16).slice(2, 8) + whhExt);
+    }
+  }),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!/^image\//.test(file.mimetype)) return cb(new Error('仅支持图片文件'));
+    cb(null, true);
+  }
+});
 
 function whhPageParams(req) {
   const whhPage = Math.max(1, Number(req.query.page) || 1);
@@ -83,6 +105,45 @@ whhRouter.get('/stats', wrap(async (req, res) => {
       id: item.id, title: item.title, views: item.views, likes: item.likes
     }))
   });
+}));
+
+// ============ 首页快捷入口管理 ============
+whhRouter.get('/quick-entries', wrap(async (req, res) => {
+  const whhRows = await query(
+    'SELECT id, label, image, link, sort, status FROM whh_quick_entry ORDER BY sort ASC, id ASC'
+  );
+  ok(res, whhRows);
+}));
+
+// 上传新图片，返回可直接写入数据库的相对路径
+whhRouter.post('/quick-entries/upload', (req, res) => {
+  whhQuickUpload.single('file')(req, res, err => {
+    if (err) return fail(res, 4001, '图片上传失败：' + err.message);
+    if (!req.file) return fail(res, 4001, '请选择图片文件');
+    ok(res, { url: './images/whh_quick/' + req.file.filename }, '上传成功');
+  });
+});
+
+whhRouter.put('/quick-entries/:id', wrap(async (req, res) => {
+  const whhId = Number(req.params.id);
+  if (!whhId) return fail(res, 4001, '入口 id 不合法');
+  const whhRows = await query('SELECT * FROM whh_quick_entry WHERE id = ?', [whhId]);
+  if (!whhRows.length) return fail(res, 4003, '入口不存在');
+
+  const whhBody = req.body || {};
+  const whhLabel = String(whhBody.label ?? whhRows[0].label).trim();
+  const whhImage = String(whhBody.image ?? whhRows[0].image).trim();
+  const whhLink = String(whhBody.link ?? whhRows[0].link).trim();
+  const whhStatus = whhBody.status === 0 || whhBody.status === '0' ? 0 : 1;
+  if (!whhLabel) return fail(res, 4001, '名称不能为空');
+  if (!whhImage) return fail(res, 4001, '图片不能为空');
+  if (!whhLink) return fail(res, 4001, '跳转链接不能为空');
+
+  await query(
+    'UPDATE whh_quick_entry SET label = ?, image = ?, link = ?, status = ? WHERE id = ?',
+    [whhLabel, whhImage, whhLink, whhStatus, whhId]
+  );
+  ok(res, { id: whhId }, '修改成功');
 }));
 
 // ============ 漫画管理 ============

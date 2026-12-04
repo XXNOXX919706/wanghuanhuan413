@@ -13,7 +13,8 @@ async function whhRequest(path, options = {}) {
   const whhOpt = { ...options, headers: { ...(options.headers || {}) } };
   const whhToken = localStorage.getItem(whhTokenKey);
   if (whhToken) whhOpt.headers.Authorization = 'Bearer ' + whhToken;
-  if (whhOpt.body && !whhOpt.headers['Content-Type']) {
+  const whhIsFormData = typeof FormData !== 'undefined' && whhOpt.body instanceof FormData;
+  if (whhOpt.body && !whhIsFormData && !whhOpt.headers['Content-Type']) {
     whhOpt.headers['Content-Type'] = 'application/json';
   }
 

@@ -353,3 +353,26 @@ window.onload = function () {
   document.body.appendChild(menu);
   document.body.appendChild(a);
 })();
+
+// ========= 10、首页轮播图下方 5 个圆形入口：从数据库接口加载 =========
+(function wang_loadQuickEntries() {
+  var box = document.getElementById('wang_quick_entry');
+  if (!box || typeof whhRequest !== 'function') return;
+  whhRequest('/quick-entries').then(function (list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var esc = typeof whhEscape === 'function' ? whhEscape : function (v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+    box.innerHTML = list.map(function (item) {
+      return '<a href="' + esc(item.link) + '" class="wang_quick_item">' +
+        '<img class="wang_quick_img" src="' + esc(item.image) + '" alt="' + esc(item.label) + '">' +
+        '<span class="wang_quick_label">' + esc(item.label) + '</span>' +
+        '</a>';
+    }).join('');
+    console.log('[首页快捷入口] 已从数据库加载 ' + list.length + ' 条', list);
+  }).catch(function (err) {
+    console.error('[首页快捷入口] 加载失败，保留默认图片', err);
+  });
+})();

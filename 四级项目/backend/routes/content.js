@@ -97,6 +97,17 @@ whhRouter.get('/categories', wrap(async (req, res) => {
   })));
 }));
 
+// 首页轮播图下方 5 个快捷入口：图片与文字全部来自数据库
+whhRouter.get('/quick-entries', wrap(async (req, res) => {
+  const whhRows = await query(
+    `SELECT id, label, image, link, sort
+     FROM whh_quick_entry
+     WHERE status = 1
+     ORDER BY sort ASC, id ASC`
+  );
+  ok(res, whhRows);
+}));
+
 // 漫画列表：分页 / 关键词 / 分类 / 推荐 / 排序
 whhRouter.get('/comics', wrap(async (req, res) => {
   ok(res, await whhListComics(req));

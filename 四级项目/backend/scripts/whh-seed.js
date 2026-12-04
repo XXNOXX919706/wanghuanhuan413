@@ -60,6 +60,14 @@ const whhComments = [
   { comic: '逆爱', user: 'moon_light', content: '逆着人潮去爱的勇气，值得满分。', rating: 10, dayAgo: 6 }
 ];
 
+const whhQuickEntries = [
+  { label: '分类', image: './1.lp翅膀.jpg', link: './2.category.html', sort: 1 },
+  { label: '排行', image: './3.放学等我.jpg', link: './3.rank.html', sort: 2 },
+  { label: '完结', image: './5.暗河长明.jpg', link: './2.category.html', sort: 3 },
+  { label: '新番', image: './2.欲言难止.jpg', link: './2.category.html', sort: 4 },
+  { label: '我的', image: './10.一屋暗灯.jpg', link: './4.mine.html', sort: 5 }
+];
+
 async function whhSeed() {
   await initDb();
 
@@ -121,6 +129,18 @@ async function whhSeed() {
       );
     }
     console.log(`[whh-seed] 评论已插入 ${whhComments.length} 条`);
+  }
+
+  // 首页快捷入口
+  const whhQuickCount = await query('SELECT COUNT(*) AS total FROM whh_quick_entry');
+  if (!Number(whhQuickCount[0].total)) {
+    for (const item of whhQuickEntries) {
+      await query(
+        'INSERT INTO whh_quick_entry (label, image, link, sort) VALUES (?, ?, ?, ?)',
+        [item.label, item.image, item.link, item.sort]
+      );
+    }
+    console.log(`[whh-seed] 首页入口已插入 ${whhQuickEntries.length} 条`);
   }
 
   const whhSummary = await query(

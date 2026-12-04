@@ -167,6 +167,19 @@ async function initDb() {
       CONSTRAINT fk_whh_comment_user FOREIGN KEY (user_id) REFERENCES whh_user(id) ON DELETE SET NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS whh_quick_entry (
+      id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      label VARCHAR(20) NOT NULL,
+      image VARCHAR(255) NOT NULL,
+      link VARCHAR(255) NOT NULL,
+      sort INT NOT NULL DEFAULT 0,
+      status TINYINT(1) NOT NULL DEFAULT 1 COMMENT '1 启用 0 停用',
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
 }
 
 async function query(sql, params = []) {

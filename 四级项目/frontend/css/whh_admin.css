@@ -280,6 +280,11 @@ body.whh_admin_body {
   box-shadow: 0 0 0 3px rgba(255, 91, 127, .12);
 }
 
+.whh_admin_tip {
+  font-size: 13px;
+  color: #8a92a6;
+}
+
 /* ===== 表格 ===== */
 .whh_admin_table_wrap {
   background: #fff;

@@ -18,6 +18,9 @@
             <button class="whh_admin_nav active" data-panel="dashboard">
                 <span class="whh_admin_nav_icon">📊</span>仪表盘
             </button>
+            <button class="whh_admin_nav" data-panel="quick">
+                <span class="whh_admin_nav_icon">🖼️</span>首页入口
+            </button>
             <button class="whh_admin_nav" data-panel="comics">
                 <span class="whh_admin_nav_icon">📚</span>漫画管理
             </button>
@@ -65,6 +68,21 @@
                 <div class="whh_admin_top">
                     <h3>阅读量 Top 5</h3>
                     <ol id="whh_top_comics"></ol>
+                </div>
+            </section>
+
+            <!-- 首页入口管理 -->
+            <section class="whh_admin_panel" data-panel="quick">
+                <div class="whh_admin_toolbar">
+                    <span class="whh_admin_tip">首页轮播图下方 5 个小圆图，修改后前台刷新页面即生效</span>
+                </div>
+                <div class="whh_admin_table_wrap">
+                    <table class="whh_admin_table">
+                        <thead>
+                            <tr><th>ID</th><th>预览</th><th>名称</th><th>图片路径</th><th>跳转链接</th><th>状态</th><th>操作</th></tr>
+                        </thead>
+                        <tbody id="whh_quick_tbody"></tbody>
+                    </table>
                 </div>
             </section>
 
@@ -173,6 +191,36 @@
             <div class="whh_modal_actions">
                 <button class="whh_btn whh_btn--ghost" id="whh_user_cancel">取消</button>
                 <button class="whh_btn" id="whh_user_save">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首页快捷入口编辑弹窗 -->
+    <div class="whh_modal" id="whh_quick_modal" style="display:none">
+        <div class="whh_modal_box">
+            <h3>编辑首页入口</h3>
+            <input type="hidden" id="whh_quick_id">
+            <div class="whh_field"><label>名称</label><input id="whh_quick_label"></div>
+            <div class="whh_field">
+                <label>图片路径</label>
+                <input id="whh_quick_image" placeholder="./1.lp翅膀.jpg">
+                <input type="file" id="whh_quick_file" accept="image/*" style="margin-top:8px">
+                <p class="whh_admin_tip" style="margin:6px 0 0">可直接选择本地图片上传，上传后自动替换图片路径</p>
+            </div>
+            <div class="whh_field">
+                <label>图片预览</label>
+                <img id="whh_quick_preview" alt="预览" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:1px solid #eee">
+            </div>
+            <div class="whh_field"><label>跳转链接</label><input id="whh_quick_link" placeholder="./2.category.html"></div>
+            <div class="whh_field"><label>状态</label>
+                <select id="whh_quick_status">
+                    <option value="1">启用</option>
+                    <option value="0">停用</option>
+                </select>
+            </div>
+            <div class="whh_modal_actions">
+                <button class="whh_btn whh_btn--ghost" id="whh_quick_cancel">取消</button>
+                <button class="whh_btn" id="whh_quick_save">保存</button>
             </div>
         </div>
     </div>

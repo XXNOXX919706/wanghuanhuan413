@@ -612,5 +612,62 @@ curl -X POST http://localhost:8413/api/kb/upload \
 { "code": 403, "msg": "需要管理员权限", "data": null }
 ```
 
+## 11. 首页圆形入口接口（2026-12-04）
+
+首页轮播图下方 5 个圆形入口的图片、名称、跳转链接全部来自 `whh_quick_entry` 表。
+
+### 11.1 前台获取入口
+
+`GET /api/quick-entries`
+
+仅返回 `status = 1` 的记录，按 `sort` 升序。
+
+响应 `data`：
+
+```json
+[
+  { "id": 1, "label": "分类", "image": "./1.lp翅膀.jpg", "link": "./2.category.html", "sort": 1 },
+  { "id": 2, "label": "排行", "image": "./3.放学等我.jpg", "link": "./3.rank.html", "sort": 2 }
+]
+```
+
+### 11.2 后台获取全部入口
+
+`GET /api/admin/quick-entries`
+
+请求头：`Authorization: Bearer <token>`（管理员）
+
+响应 `data` 在上述字段基础上增加 `status`（1 启用 / 0 停用）。
+
+### 11.3 修改入口
+
+`PUT /api/admin/quick-entries/:id`
+
+请求体：
+
+```json
+{ "label": "分类", "image": "./images/whh_quick/quick_xxx.jpg", "link": "./2.category.html", "status": 1 }
+```
+
+响应 `data`：
+
+```json
+{ "id": 1 }
+```
+
+修改后前台刷新首页即可看到新图片和文字。
+
+### 11.4 上传入口图片
+
+`POST /api/admin/quick-entries/upload`
+
+`multipart/form-data`，字段名 `file`，仅图片格式，单文件不超过 5MB，保存到 `frontend/images/whh_quick/`。
+
+响应 `data`：
+
+```json
+{ "url": "./images/whh_quick/quick_1796369441389_5c2569.jpg" }
+```
+
 修改时间：2026-12-04
 

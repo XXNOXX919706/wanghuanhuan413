@@ -264,6 +264,78 @@
     whhRenderPager(document.getElementById('whh_comment_pager'), data.page, data.total, data.size, whhLoadComments);
   }
 
+  // ========= 首页入口管理 =========
+  let whhQuickCache = [];
+
+  async function whhLoadQuick() {
+    const data = await whhRequest('/admin/quick-entries');
+    whhQuickCache = data || [];
+    const tbody = document.getElementById('whh_quick_tbody');
+    tbody.innerHTML = whhQuickCache.length ? whhQuickCache.map(item => `
+      <tr>
+        <td>${item.id}</td>
+        <td><img class="whh_admin_thumb" src="${whhEsc(item.image)}" alt="${whhEsc(item.label)}" style="border-radius:50%"></td>
+        <td>${whhEsc(item.label)}</td>
+        <td class="whh_cell_text" title="${whhEsc(item.image)}">${whhEsc(item.image)}</td>
+        <td class="whh_cell_text" title="${whhEsc(item.link)}">${whhEsc(item.link)}</td>
+        <td><span class="whh_admin_tag ${item.status ? 'whh_admin_tag--on' : 'whh_admin_tag--off'}">${item.status ? '启用' : '停用'}</span></td>
+        <td><button class="whh_admin_op" data-edit="${item.id}">编辑</button></td>
+      </tr>
+    `).join('') : '<tr><td colspan="7" class="whh_empty">暂无数据</td></tr>';
+
+    tbody.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.onclick = () => whhOpenQuickModal(Number(btn.dataset.edit));
+    });
+  }
+
+  function whhOpenQuickModal(id) {
+    const item = whhQuickCache.find(row => row.id === id);
+    if (!item) return;
+    document.getElementById('whh_quick_id').value = item.id;
+    document.getElementById('whh_quick_label').value = item.label || '';
+    document.getElementById('whh_quick_image').value = item.image || '';
+    document.getElementById('whh_quick_link').value = item.link || '';
+    document.getElementById('whh_quick_status').value = String(item.status);
+    document.getElementById('whh_quick_file').value = '';
+    document.getElementById('whh_quick_preview').src = item.image || '';
+    document.getElementById('whh_quick_modal').style.display = 'flex';
+  }
+
+  async function whhSaveQuick() {
+    const id = document.getElementById('whh_quick_id').value;
+    const body = {
+      label: document.getElementById('whh_quick_label').value.trim(),
+      image: document.getElementById('whh_quick_image').value.trim(),
+      link: document.getElementById('whh_quick_link').value.trim(),
+      status: Number(document.getElementById('whh_quick_status').value)
+    };
+    if (!body.label || !body.image || !body.link) {
+      alert('名称、图片和跳转链接不能为空');
+      return;
+    }
+    try {
+      await whhRequest('/admin/quick-entries/' + id, { method: 'PUT', body: JSON.stringify(body) });
+      document.getElementById('whh_quick_modal').style.display = 'none';
+      whhLoadQuick();
+      console.log('[首页入口] 已保存，前台刷新后生效', body);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  async function whhUploadQuickImage(file) {
+    const whhForm = new FormData();
+    whhForm.append('file', file);
+    try {
+      const data = await whhRequest('/admin/quick-entries/upload', { method: 'POST', body: whhForm });
+      document.getElementById('whh_quick_image').value = data.url;
+      document.getElementById('whh_quick_preview').src = data.url;
+      console.log('[首页入口] 图片上传成功', data.url);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
   // ========= 事件绑定 =========
   function whhBind() {
     document.getElementById('whh_admin_logout').onclick = function () {
@@ -279,8 +351,9 @@
         document.querySelectorAll('.whh_admin_panel').forEach(p => {
           p.classList.toggle('active', p.dataset.panel === whhPanel);
         });
-        const whhTitles = { dashboard: '仪表盘', comics: '漫画管理', users: '用户管理', comments: '评论管理' };
+        const whhTitles = { dashboard: '仪表盘', quick: '首页入口', comics: '漫画管理', users: '用户管理', comments: '评论管理' };
         document.getElementById('whh_admin_page_title').innerText = whhTitles[whhPanel] || '后台管理';
+        if (whhPanel === 'quick') whhLoadQuick();
         if (whhPanel === 'dashboard') {
           requestAnimationFrame(() => {
             if (whhChartCategory) whhChartCategory.resize();
@@ -290,8 +363,18 @@
       };
     });
 
-    document.getElementById('whh_comic_search').onclick = () => whhLoadComics(1);
-    document.getElementById('whh_comic_kw').addEventListener('keydown', e => {
+    document.getElementById('whh_quick_cancel').onclick = () => {
+      document.getElementById('whh_quick_modal').style.display = 'none';
+    };
+    document.getElementById('whh_quick_save').onclick = whhSaveQuick;
+    document.getElementById('whh_quick_image').addEventListener('input', function () {
+      document.getElementById('whh_quick_preview').src = this.value.trim();
+    });
+    document.getElementById('whh_quick_file').addEventListener('change', function () {
+      if (this.files && this.files[0]) whhUploadQuickImage(this.files[0]);
+    });
+
+    document.getElementById('whh_comic_search').onclick = () => whhLoadComics(1);    document.getElementById('whh_comic_kw').addEventListener('keydown', e => {
       if (e.key === 'Enter') whhLoadComics(1);
     });
     document.getElementById('whh_comic_add').onclick = () => whhOpenComicModal(0);
@@ -337,6 +420,7 @@
       whhFillCategorySelect();
       await Promise.all([
         whhLoadStats(),
+        whhLoadQuick(),
         whhLoadComics(1),
         whhLoadUsers(1),
         whhLoadComments(1)
