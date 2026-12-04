@@ -10,46 +10,32 @@
     <!-- 姓名：王欢欢 学号：24002120413 -->
 </head>
 <body>
-    <!-- 顶部导航 -->
+    <!-- 顶部导航：频道 + 搜索（参考图排版，不含游戏 / 抽赏） -->
     <header class="wang_header wang_header--home">
+        <nav class="wang_header_tabs" id="wang_header_tabs">
+            <div class="wang_header_tab_row">
+                <a href="./index.html" class="wang_header_tab">发现</a>
+                <a href="./index.html" class="wang_header_tab wang_header_tab--active">精选</a>
+                <a href="./2.category.html" class="wang_header_tab">更新</a>
+                <a href="./2.category.html" class="wang_header_tab">女生</a>
+                <a href="./2.category.html" class="wang_header_tab">新作</a>
+                <a href="./2.category.html" class="wang_header_tab">免费</a>
+                <button type="button" class="wang_header_menu" id="wang_menu_btn" aria-label="菜单">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
         <div class="wang_header_top">
-            <button type="button" class="wang_header_menu" id="wang_menu_btn" aria-label="菜单">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                    <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
-                </svg>
-            </button>
             <a href="./6.%20search.html" class="wang_search_box" id="wang_search_entry">
                 <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                     <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/>
                     <path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <span>搜你想看的剧</span>
+                <span>搜你想看的漫画</span>
             </a>
-            <a href="./6.%20search.html" id="wang_search_btn" class="wang_search_btn">搜索</a>
         </div>
-        <nav class="wang_header_tabs" id="wang_header_tabs">
-            <div class="wang_header_tab_row">
-                <a href="./2.category.html" class="wang_header_tab wang_header_tab--active">女生</a>
-                <a href="./2.category.html" class="wang_header_tab">男生</a>
-                <a href="./2.category.html" class="wang_header_tab">恋爱</a>
-                <a href="./2.category.html" class="wang_header_tab">耽美</a>
-                <a href="./2.category.html" class="wang_header_tab">热血</a>
-                <a href="./2.category.html" class="wang_header_tab">青春</a>
-                <button type="button" class="wang_header_more" id="wang_header_more" aria-label="展开更多分类" aria-expanded="false">
-                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                        <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    </svg>
-                </button>
-            </div>
-            <div class="wang_header_extra" id="wang_header_extra">
-                <a href="./2.category.html" class="wang_header_tab">都市</a>
-                <a href="./2.category.html" class="wang_header_tab">古风</a>
-                <a href="./2.category.html" class="wang_header_tab">悬疑</a>
-                <a href="./2.category.html" class="wang_header_tab">校园</a>
-                <a href="./2.category.html" class="wang_header_tab">奇幻</a>
-                <a href="./2.category.html" class="wang_header_tab">治愈</a>
-            </div>
-        </nav>
     </header>
 
     <!-- 轮播Banner -->
@@ -80,7 +66,7 @@
         </div>
     </section>
 
-    <!-- 圆形小图快捷入口（5 个，一屏完整显示） -->
+    <!-- 圆形小图快捷入口（6 个，与参考图数量一致） -->
     <section class="wang_quick_entry" id="wang_quick_entry">
         <a href="./2.category.html" class="wang_quick_item">
             <img class="wang_quick_img" src="./1.lp翅膀.jpg" alt="分类">
@@ -101,6 +87,10 @@
         <a href="./4.mine.html" class="wang_quick_item">
             <img class="wang_quick_img" src="./10.一屋暗灯.jpg" alt="我的">
             <span class="wang_quick_label">我的</span>
+        </a>
+        <a href="./4.mine.html" class="wang_quick_item">
+            <img class="wang_quick_img" src="./4.lp生日.jpg" alt="福利">
+            <span class="wang_quick_label">福利</span>
         </a>
     </section>
 

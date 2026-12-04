@@ -45,8 +45,15 @@
     const whhComic = data.comic;
     const whhLogged = !!localStorage.getItem('whh_token');
     const whhFav = whhIsFav();
-    const whhCommentsHtml = data.comments.length
-      ? data.comments.map(item => `
+    const whhTags = String(whhComic.tags || '').split('/').map(tag => tag.trim()).filter(Boolean);
+    const whhComments = data.comments || [];
+    const whhScore = whhComments.length
+      ? (whhComments.reduce((sum, item) => sum + Number(item.rating || 0), 0) / whhComments.length).toFixed(1)
+      : '9.9';
+    const whhHashTags = whhTags.map(tag => `<span class="whh_dt_hash">#${whhEscape(tag)}#</span>`).join(' ');
+
+    const whhCommentsHtml = whhComments.length
+      ? whhComments.map(item => `
         <div class="whh_comment_item">
           <img class="whh_comment_avatar" src="${whhEscape(item.avatar)}" alt="头像">
           <div class="whh_comment_body">
@@ -61,73 +68,158 @@
       `).join('')
       : '<p class="whh_empty">还没有评论，来抢沙发吧</p>';
 
+    const whhFormHtml = whhLogged ? `
+      <form class="whh_comment_form" id="whh_comment_form">
+        <textarea id="whh_comment_content" maxlength="200" placeholder="说说你对这部漫画的看法（200 字以内）"></textarea>
+        <div class="whh_comment_form_row">
+          <label>评分：
+            <select id="whh_comment_rating">
+              <option value="10">10 分</option>
+              <option value="9">9 分</option>
+              <option value="8">8 分</option>
+              <option value="7">7 分</option>
+              <option value="6">6 分</option>
+            </select>
+          </label>
+          <button class="whh_btn" type="submit" id="whh_comment_submit">提交评论</button>
+        </div>
+        <div class="whh_field_tip" id="whh_comment_tip"></div>
+      </form>
+    ` : `<p class="whh_comment_login_tip">登录后才能发表评论，<a href="./login.html?redirect=${encodeURIComponent('4.comic_detail.html?id=' + whhId)}">去登录</a></p>`;
+
+    // 章节列表：图片统一使用当前漫画的封面图
+    const whhChapterNames = ['序章', '初遇', '心动', '日常', '转折', '重逢', '约定', '新的开始'];
+    const whhChapterDates = ['2026-11-28', '2026-11-21', '2026-11-14', '2026-11-07', '2026-10-31', '2026-10-24', '2026-10-17', '2026-10-10'];
+    const whhChaptersHtml = whhChapterNames.map((name, index) => `
+      <div class="whh_dt_chapter">
+        <span class="whh_dt_chapter_img_wrap">
+          <img class="whh_dt_chapter_img" src="${whhEscape(whhComic.cover)}" alt="${whhEscape(whhComic.title)} 第${index + 1}话">
+          <span class="whh_dt_chapter_no">${index + 1}</span>
+        </span>
+        <span class="whh_dt_chapter_name${index === 0 ? ' active' : ''}">${index + 1} - ${name}</span>
+        <span class="whh_dt_chapter_meta">${whhChapterDates[index]} · 👍 ${whhViews(Math.max(10000, (whhComic.likes || 0) - index * 30000))}</span>
+      </div>
+    `).join('');
+
     whhRoot.innerHTML = `
-      <section class="whh_detail_cover">
-        <img src="${whhEscape(whhComic.cover)}" alt="${whhEscape(whhComic.title)}">
-        <div class="whh_detail_cover_text">
-          <h2>${whhEscape(whhComic.title)}</h2>
-          <p>${whhEscape(whhComic.author)} · ${whhEscape(whhComic.categoryName)} · ${whhComic.status === 'completed' ? '已完结' : '连载中'}</p>
+      <section class="whh_dt_hero">
+        <img class="whh_dt_hero_img" src="${whhEscape(whhComic.cover)}" alt="${whhEscape(whhComic.title)}">
+        <div class="whh_dt_hero_mask"></div>
+        <button type="button" class="whh_dt_back" id="wang_back_detail" aria-label="返回">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </section>
+
+      <section class="whh_dt_sheet">
+        <div class="whh_dt_title_row">
+          <h2 class="whh_dt_title">${whhEscape(whhComic.title)}</h2>
+          <div class="whh_dt_score">
+            <b>${whhScore}</b>
+            <span class="whh_dt_stars">★★★★★</span>
+            <small>${whhComments.length}人评分</small>
+          </div>
+        </div>
+        <div class="whh_dt_stats">
+          <span class="whh_dt_top">巅峰TOP10</span>
+          <span>${whhComments.length} 讨论数</span>
+          <span>${whhViews(whhComic.views)} 人气</span>
+        </div>
+        <p class="whh_dt_desc" id="whh_dt_desc">${whhHashTags} ${whhEscape(whhComic.description || '暂无简介')}</p>
+        <button type="button" class="whh_dt_expand" id="whh_dt_expand">展开 ∨</button>
+        <div class="whh_dt_author">
+          <span>作者：</span>
+          <span class="whh_dt_avatar">${whhEscape(String(whhComic.author || '?').charAt(0))}</span>
+          <b>${whhEscape(whhComic.author)}</b>
         </div>
       </section>
 
-      <section class="whh_detail_card">
-        <div class="whh_detail_tags">
-          ${String(whhComic.tags || '').split('/').filter(Boolean).map(tag =>
-            `<span class="whh_detail_tag">${whhEscape(tag.trim())}</span>`).join('')}
+      <section class="whh_dt_section">
+        <div class="whh_dt_section_head">
+          <h3>${whhComic.status === 'completed' ? '已完结' : '连载中'}</h3>
+          <span class="whh_dt_more">已更${whhChapterNames.length}话</span>
         </div>
-        <div class="whh_detail_stats">
-          <span>阅读 <b>${whhViews(whhComic.views)}</b></span>
-          <span>点赞 <b>${whhViews(whhComic.likes)}</b></span>
-          <span>评论 <b>${data.comments.length}</b></span>
+        <div class="whh_dt_chapters">${whhChaptersHtml}</div>
+      </section>
+
+      <section class="whh_dt_promos">
+        <div class="whh_dt_promo">
+          <span class="whh_dt_promo_tag">C位推荐</span>
+          <p>投出星光礼物即可推荐漫画到首页</p>
+          <span class="whh_dt_promo_arrow">抢占C位</span>
         </div>
-        <p class="whh_detail_desc">${whhEscape(whhComic.description || '暂无简介')}</p>
-        <div class="whh_detail_actions">
-          <button class="whh_btn${whhFav ? '' : ' whh_btn--ghost'}" id="whh_fav_btn">${whhFav ? '已收藏' : '收藏漫画'}</button>
-          <a class="whh_btn whh_btn--ghost" href="./5.%20read.html?id=${whhComic.id}">开始阅读</a>
+        <div class="whh_dt_promo whh_dt_promo--v">
+          <span class="whh_dt_promo_tag">本周月票榜</span>
+          <p>为你喜欢的作品投喂月票</p>
+          <span class="whh_dt_promo_arrow">我要投喂</span>
         </div>
       </section>
 
-      <section class="whh_detail_card">
-        <h3>发表评论</h3>
-        ${whhLogged ? `
-          <form class="whh_comment_form" id="whh_comment_form">
-            <textarea id="whh_comment_content" maxlength="200" placeholder="说说你对这部漫画的看法（200 字以内）"></textarea>
-            <div class="whh_comment_form_row">
-              <label>评分：
-                <select id="whh_comment_rating">
-                  <option value="10">10 分</option>
-                  <option value="9">9 分</option>
-                  <option value="8">8 分</option>
-                  <option value="7">7 分</option>
-                  <option value="6">6 分</option>
-                </select>
-              </label>
-              <button class="whh_btn" type="submit" id="whh_comment_submit">提交评论</button>
-            </div>
-            <div class="whh_field_tip" id="whh_comment_tip"></div>
-          </form>
-        ` : `<p class="whh_comment_login_tip">登录后才能发表评论，<a href="./login.html?redirect=${encodeURIComponent('4.comic_detail.html?id=' + whhId)}">去登录</a></p>`}
-      </section>
-
-      <section class="whh_detail_card">
-        <h3>最新评论</h3>
-        ${whhCommentsHtml}
-      </section>
-
-      <section class="whh_detail_card">
-        <h3>相关推荐</h3>
-        <div class="wang_comic_list">
-          ${data.related.map(whhComicCard).join('') || '<p class="whh_empty">暂无相关推荐</p>'}
+      <section class="whh_dt_section" id="whh_dt_discuss">
+        <div class="whh_dt_section_head">
+          <h3>#${whhEscape(whhComic.title)}</h3>
+          <span class="whh_dt_more">和 ${whhComments.length} 人一起讨论 ›</span>
+        </div>
+        <div class="whh_dt_card">
+          <h4 class="whh_dt_card_title">发表评论</h4>
+          ${whhFormHtml}
+        </div>
+        <div class="whh_dt_card">
+          <h4 class="whh_dt_card_title">最新评论</h4>
+          ${whhCommentsHtml}
         </div>
       </section>
+
+      <div class="whh_dt_actionbar">
+        <button type="button" class="whh_dt_action" id="whh_dt_comment_jump">
+          <span class="whh_dt_action_icon">◎</span>
+          <span>圈子</span>
+        </button>
+        <button type="button" class="whh_dt_action" id="whh_fav_btn">
+          <span class="whh_dt_action_icon" id="whh_fav_icon">${whhFav ? '★' : '☆'}</span>
+          <span id="whh_fav_text">${whhFav ? '已收藏' : '收藏'}</span>
+        </button>
+        <div class="whh_dt_action_rank">
+          <b>未上榜</b>
+          <small>火花值排名</small>
+        </div>
+      </div>
     `;
 
+    const backBtn = document.getElementById('wang_back_detail');
+    if (backBtn) {
+      backBtn.onclick = function () {
+        if (history.length > 1) history.back();
+        else location.href = './index.html';
+      };
+    }
+
     const favBtn = document.getElementById('whh_fav_btn');
+    const favIcon = document.getElementById('whh_fav_icon');
+    const favText = document.getElementById('whh_fav_text');
     if (favBtn) {
       favBtn.onclick = function () {
         const whhNow = whhToggleFav();
-        this.innerText = whhNow ? '已收藏' : '收藏漫画';
-        this.className = 'whh_btn' + (whhNow ? '' : ' whh_btn--ghost');
+        if (favIcon) favIcon.innerText = whhNow ? '★' : '☆';
+        if (favText) favText.innerText = whhNow ? '已收藏' : '收藏';
+      };
+    }
+
+    const expandBtn = document.getElementById('whh_dt_expand');
+    const desc = document.getElementById('whh_dt_desc');
+    if (expandBtn && desc) {
+      expandBtn.onclick = function () {
+        const expanded = desc.classList.toggle('expanded');
+        expandBtn.innerText = expanded ? '收起 ∧' : '展开 ∨';
+      };
+    }
+
+    const jumpBtn = document.getElementById('whh_dt_comment_jump');
+    const discuss = document.getElementById('whh_dt_discuss');
+    if (jumpBtn && discuss) {
+      jumpBtn.onclick = function () {
+        discuss.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
     }
 

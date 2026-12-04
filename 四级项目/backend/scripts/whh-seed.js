@@ -65,7 +65,8 @@ const whhQuickEntries = [
   { label: '排行', image: './3.放学等我.jpg', link: './3.rank.html', sort: 2 },
   { label: '完结', image: './5.暗河长明.jpg', link: './2.category.html', sort: 3 },
   { label: '新番', image: './2.欲言难止.jpg', link: './2.category.html', sort: 4 },
-  { label: '我的', image: './10.一屋暗灯.jpg', link: './4.mine.html', sort: 5 }
+  { label: '我的', image: './10.一屋暗灯.jpg', link: './4.mine.html', sort: 5 },
+  { label: '福利', image: './4.lp生日.jpg', link: './4.mine.html', sort: 6 }
 ];
 
 async function whhSeed() {

@@ -1,0 +1,182 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 分类页样式：顶部分类筛选 + 排序 + 标签 + 3 列漫画网格
+ */
+body.whh_category_page {
+  background: #fff;
+  padding-bottom: 64px;
+}
+
+.whh_cat_header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 12px;
+  background: #fff;
+}
+
+.whh_cat_back,
+.whh_cat_search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #111;
+  cursor: pointer;
+}
+
+.whh_cat_title {
+  flex: 1;
+  margin: 0;
+  color: #111;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.whh_cat_filters {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 4px 8px 2px;
+}
+
+.whh_cat_filter {
+  position: relative;
+  padding: 9px 0 10px;
+  color: #333;
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.whh_cat_filter.active {
+  color: #ff4d5e;
+  font-weight: 700;
+}
+
+.whh_cat_filter.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ff4d5e;
+  transform: translateX(-50%);
+}
+
+.whh_cat_sortrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 6px;
+}
+
+.whh_cat_sorts {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.whh_cat_sort {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.whh_cat_sort.active {
+  color: #ff4d5e;
+  font-weight: 700;
+}
+
+.whh_cat_expand {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.whh_cat_expand span {
+  font-size: 10px;
+}
+
+.whh_cat_tags {
+  display: flex;
+  gap: 8px;
+  padding: 6px 14px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.whh_cat_tags::-webkit-scrollbar {
+  display: none;
+}
+
+.whh_cat_tags.expanded {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+.whh_cat_tag {
+  flex: none;
+  padding: 5px 13px;
+  border: 1px solid #e4e4e4;
+  border-radius: 999px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.whh_cat_tag.active {
+  border-color: #ff4d5e;
+  color: #ff4d5e;
+}
+
+.whh_cat_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0 12px 24px;
+}
+
+.whh_cat_card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.whh_cat_cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background: #f3f3f3;
+  object-fit: cover;
+}
+
+.whh_cat_name {
+  overflow: hidden;
+  margin: 6px 0 8px;
+  color: #222;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

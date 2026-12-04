@@ -334,7 +334,7 @@ ON DUPLICATE KEY UPDATE content = VALUES(content);
 
 ## 9. 首页快捷入口表（2026-12-04）
 
-`whh_quick_entry` 保存首页轮播图下方 5 个圆形入口，图片与文字均可由 PC 后台修改。
+`whh_quick_entry` 保存首页轮播图下方 6 个圆形入口，图片与文字均可由 PC 后台修改。
 
 ```sql
 CREATE TABLE IF NOT EXISTS whh_quick_entry (
@@ -353,7 +353,8 @@ INSERT INTO whh_quick_entry (id, label, image, link, sort, status) VALUES
   (2, '排行', './3.放学等我.jpg', './3.rank.html', 2, 1),
   (3, '完结', './5.暗河长明.jpg', './2.category.html', 3, 1),
   (4, '新番', './2.欲言难止.jpg', './2.category.html', 4, 1),
-  (5, '我的', './10.一屋暗灯.jpg', './4.mine.html', 5, 1)
+  (5, '我的', './10.一屋暗灯.jpg', './4.mine.html', 5, 1),
+  (6, '福利', './4.lp生日.jpg', './4.mine.html', 6, 1)
 ON DUPLICATE KEY UPDATE label = VALUES(label), image = VALUES(image), link = VALUES(link);
 ```
 

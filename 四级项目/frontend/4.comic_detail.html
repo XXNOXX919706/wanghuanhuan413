@@ -7,39 +7,14 @@
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/iconfont.css">
     <link rel="stylesheet" href="./css/whh_pages.css">
-    <!-- 姓名：王欢欢 学号：24002120413 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+    <link rel="stylesheet" href="./css/whh_detail.css">
+    <!-- 姓名：王欢欢 | 学号：24002120413 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
 </head>
-<body>
-    <header class="wang_header">
-        <div class="wang_header_box">
-            <div id="wang_back_detail" class="wang_back_icon">←</div>
-            <h1 class="wang_header_title">漫画详情</h1>
-        </div>
-    </header>
-
+<body class="whh_detail_page">
     <!-- 详情内容由 URL 中的 id 调用 /api/comics/:id 渲染 -->
-    <main class="whh_detail" id="whh_detail_root">
+    <main id="whh_detail_root">
         <p class="whh_empty">正在加载漫画详情...</p>
     </main>
-
-    <nav class="wang_tabbar">
-        <a href="./index.html" class="wang_tab_item">
-            <i class="iconfont icon-shouye wang_tab_icon"></i>
-            <span class="wang_tab_text">首页</span>
-        </a>
-        <a href="./2.category.html" class="wang_tab_item">
-            <i class="iconfont icon-fenlei wang_tab_icon"></i>
-            <span class="wang_tab_text">分类</span>
-        </a>
-        <a href="./3.rank.html" class="wang_tab_item">
-            <i class="iconfont icon-paihang wang_tab_icon"></i>
-            <span class="wang_tab_text">排行</span>
-        </a>
-        <a href="./4.mine.html" class="wang_tab_item">
-            <i class="iconfont icon-wode wang_tab_icon"></i>
-            <span class="wang_tab_text">我的</span>
-        </a>
-    </nav>
 
     <script src="./js/whh_api.js"></script>
     <script src="./js/script.js"></script>
