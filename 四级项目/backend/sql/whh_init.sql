@@ -146,3 +146,33 @@ INSERT INTO whh_quick_entry (id, label, image, link, sort, status) VALUES
   (5, '我的', './10.一屋暗灯.jpg', './4.mine.html', 5, 1),
   (6, '福利', './4.lp生日.jpg', './4.mine.html', 6, 1)
 ON DUPLICATE KEY UPDATE label = VALUES(label), image = VALUES(image), link = VALUES(link);
+
+-- ============================================================
+-- 站点固定图片位置（首页轮播、榜单精选、我的页、阅读页）
+-- 后台「图片管理」可修改图片路径并上传新图
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS whh_site_image (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  img_key VARCHAR(50) NOT NULL COMMENT '页面图片位置标识',
+  label VARCHAR(50) NOT NULL COMMENT '后台显示名称',
+  image VARCHAR(255) NOT NULL COMMENT '图片路径',
+  sort INT NOT NULL DEFAULT 0,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_whh_site_image_key (img_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO whh_site_image (img_key, label, image, sort) VALUES
+  ('banner_1', '首页轮播图 1', './1.lp翅膀.jpg', 1),
+  ('banner_2', '首页轮播图 2', './2.欲言难止.jpg', 2),
+  ('banner_3', '首页轮播图 3', './5.暗河长明.jpg', 3),
+  ('mine_avatar', '我的页头像', './1.lp翅膀.jpg', 21),
+  ('mine_vip', '我的页会员卡图', './3.放学等我.jpg', 22),
+  ('mine_gift_1', '福利中心图 1', './5.暗河长明.jpg', 23),
+  ('mine_gift_2', '福利中心图 2', './2.欲言难止.jpg', 24),
+  ('mine_coupon_1', '我的卡券图 1', './10.一屋暗灯.jpg', 25),
+  ('mine_coupon_2', '我的卡券图 2', './11.囚于永夜.jpg', 26),
+  ('read_banner', '阅读页顶部大图', './9.lp红床双人.jpg', 31),
+  ('read_chapter_1', '阅读页章节图 1', './7.lp拦腰抱.jpg', 32),
+  ('read_chapter_2', '阅读页章节图 2', './8.lp扛肩抱.jpg', 33)
+ON DUPLICATE KEY UPDATE label = VALUES(label), image = VALUES(image), sort = VALUES(sort);

@@ -69,6 +69,21 @@ const whhQuickEntries = [
   { label: '福利', image: './4.lp生日.jpg', link: './4.mine.html', sort: 6 }
 ];
 
+const whhSiteImages = [
+  { key: 'banner_1', label: '首页轮播图 1', image: './1.lp翅膀.jpg', sort: 1 },
+  { key: 'banner_2', label: '首页轮播图 2', image: './2.欲言难止.jpg', sort: 2 },
+  { key: 'banner_3', label: '首页轮播图 3', image: './5.暗河长明.jpg', sort: 3 },
+  { key: 'mine_avatar', label: '我的页头像', image: './1.lp翅膀.jpg', sort: 21 },
+  { key: 'mine_vip', label: '我的页会员卡图', image: './3.放学等我.jpg', sort: 22 },
+  { key: 'mine_gift_1', label: '福利中心图 1', image: './5.暗河长明.jpg', sort: 23 },
+  { key: 'mine_gift_2', label: '福利中心图 2', image: './2.欲言难止.jpg', sort: 24 },
+  { key: 'mine_coupon_1', label: '我的卡券图 1', image: './10.一屋暗灯.jpg', sort: 25 },
+  { key: 'mine_coupon_2', label: '我的卡券图 2', image: './11.囚于永夜.jpg', sort: 26 },
+  { key: 'read_banner', label: '阅读页顶部大图', image: './9.lp红床双人.jpg', sort: 31 },
+  { key: 'read_chapter_1', label: '阅读页章节图 1', image: './7.lp拦腰抱.jpg', sort: 32 },
+  { key: 'read_chapter_2', label: '阅读页章节图 2', image: './8.lp扛肩抱.jpg', sort: 33 }
+];
+
 async function whhSeed() {
   await initDb();
 
@@ -142,6 +157,18 @@ async function whhSeed() {
       );
     }
     console.log(`[whh-seed] 首页入口已插入 ${whhQuickEntries.length} 条`);
+  }
+
+  // 站点图片位置
+  const whhSiteCount = await query('SELECT COUNT(*) AS total FROM whh_site_image');
+  if (!Number(whhSiteCount[0].total)) {
+    for (const item of whhSiteImages) {
+      await query(
+        'INSERT INTO whh_site_image (img_key, label, image, sort) VALUES (?, ?, ?, ?)',
+        [item.key, item.label, item.image, item.sort]
+      );
+    }
+    console.log(`[whh-seed] 站点图片已插入 ${whhSiteImages.length} 条`);
   }
 
   const whhSummary = await query(

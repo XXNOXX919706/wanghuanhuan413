@@ -108,6 +108,18 @@ whhRouter.get('/quick-entries', wrap(async (req, res) => {
   ok(res, whhRows);
 }));
 
+// 站点固定图片：首页轮播、榜单精选、我的页、阅读页
+whhRouter.get('/site-images', wrap(async (req, res) => {
+  const whhRows = await query(
+    `SELECT img_key, label, image
+     FROM whh_site_image
+     ORDER BY sort ASC, id ASC`
+  );
+  const whhMap = {};
+  whhRows.forEach(item => { whhMap[item.img_key] = item.image; });
+  ok(res, { list: whhRows, map: whhMap });
+}));
+
 // 漫画列表：分页 / 关键词 / 分类 / 推荐 / 排序
 whhRouter.get('/comics', wrap(async (req, res) => {
   ok(res, await whhListComics(req));

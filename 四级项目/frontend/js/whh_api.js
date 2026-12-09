@@ -136,3 +136,25 @@ function whhRenderPager(container, page, total, size, onGo) {
     btn.onclick = () => onGo(Number(btn.dataset.page));
   });
 }
+
+// 站点固定图片：按 data-whh-img / data-whh-bg 标记从后端读取并替换
+async function whhApplySiteImages() {
+  if (document.body && document.body.classList.contains('whh_admin_body')) return;
+  try {
+    const data = await whhRequest('/site-images');
+    const whhMap = data.map || {};
+    document.querySelectorAll('[data-whh-img]').forEach(img => {
+      const whhUrl = whhMap[img.dataset.whhImg];
+      if (whhUrl) img.src = whhUrl;
+    });
+    document.querySelectorAll('[data-whh-bg]').forEach(box => {
+      const whhUrl = whhMap[box.dataset.whhBg];
+      if (whhUrl) box.style.backgroundImage = "url('" + whhUrl + "')";
+    });
+    console.log('[站点图片] 已从后端加载', Object.keys(whhMap).length, '张');
+  } catch (err) {
+    console.warn('[站点图片] 加载失败，保留页面默认图', err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', whhApplySiteImages);

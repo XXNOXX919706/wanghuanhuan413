@@ -180,6 +180,18 @@ async function initDb() {
       updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS whh_site_image (
+      id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      img_key VARCHAR(50) NOT NULL COMMENT '页面图片位置标识',
+      label VARCHAR(50) NOT NULL COMMENT '后台显示名称',
+      image VARCHAR(255) NOT NULL COMMENT '图片路径',
+      sort INT NOT NULL DEFAULT 0,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      UNIQUE KEY uk_whh_site_image_key (img_key)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
 }
 
 async function query(sql, params = []) {

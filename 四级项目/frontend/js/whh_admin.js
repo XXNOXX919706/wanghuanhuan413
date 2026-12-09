@@ -196,6 +196,7 @@
         if (!user) return;
         document.getElementById('whh_user_id').value = user.id;
         document.getElementById('whh_user_nickname').value = user.nickname;
+        document.getElementById('whh_user_avatar').value = user.avatar || '';
         document.getElementById('whh_user_role').value = user.role;
         document.getElementById('whh_user_status').value = String(user.status);
         document.getElementById('whh_user_modal').style.display = 'flex';
@@ -220,6 +221,7 @@
     const id = document.getElementById('whh_user_id').value;
     const body = {
       nickname: document.getElementById('whh_user_nickname').value.trim(),
+      avatar: document.getElementById('whh_user_avatar').value.trim(),
       role: document.getElementById('whh_user_role').value,
       status: Number(document.getElementById('whh_user_status').value)
     };
@@ -336,6 +338,76 @@
     }
   }
 
+  // ========= 站点图片管理 =========
+  let whhSiteCache = [];
+
+  async function whhLoadSiteImages() {
+    const data = await whhRequest('/admin/site-images');
+    whhSiteCache = data || [];
+    const tbody = document.getElementById('whh_site_tbody');
+    tbody.innerHTML = whhSiteCache.length ? whhSiteCache.map(item => `
+      <tr>
+        <td><code>${whhEsc(item.imgKey)}</code></td>
+        <td><img class="whh_admin_thumb" src="${whhEsc(item.image)}" alt="${whhEsc(item.label)}"></td>
+        <td>${whhEsc(item.label)}</td>
+        <td class="whh_cell_text" title="${whhEsc(item.image)}">${whhEsc(item.image)}</td>
+        <td>${whhDate(item.updatedAt)}</td>
+        <td><button class="whh_admin_op" data-site="${whhEsc(item.imgKey)}">编辑</button></td>
+      </tr>
+    `).join('') : '<tr><td colspan="6" class="whh_empty">暂无图片</td></tr>';
+
+    tbody.querySelectorAll('[data-site]').forEach(btn => {
+      btn.onclick = () => whhOpenSiteModal(btn.dataset.site);
+    });
+  }
+
+  function whhOpenSiteModal(key) {
+    const item = whhSiteCache.find(row => row.imgKey === key);
+    if (!item) return;
+    document.getElementById('whh_site_key').value = item.imgKey;
+    document.getElementById('whh_site_label').value = item.label || '';
+    document.getElementById('whh_site_image').value = item.image || '';
+    document.getElementById('whh_site_file').value = '';
+    document.getElementById('whh_site_preview').src = item.image || '';
+    document.getElementById('whh_site_modal').style.display = 'flex';
+  }
+
+  async function whhSaveSiteImage() {
+    const key = document.getElementById('whh_site_key').value;
+    const body = {
+      label: document.getElementById('whh_site_label').value.trim(),
+      image: document.getElementById('whh_site_image').value.trim()
+    };
+    if (!body.label || !body.image) {
+      alert('名称和图片路径不能为空');
+      return;
+    }
+    try {
+      await whhRequest('/admin/site-images/' + encodeURIComponent(key), {
+        method: 'PUT',
+        body: JSON.stringify(body)
+      });
+      document.getElementById('whh_site_modal').style.display = 'none';
+      whhLoadSiteImages();
+      console.log('[页面图片] 已保存，前台刷新后生效', key, body);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  async function whhUploadSiteImage(file) {
+    const whhForm = new FormData();
+    whhForm.append('file', file);
+    try {
+      const data = await whhRequest('/admin/site-images/upload', { method: 'POST', body: whhForm });
+      document.getElementById('whh_site_image').value = data.url;
+      document.getElementById('whh_site_preview').src = data.url;
+      console.log('[页面图片] 上传成功', data.url);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
   // ========= 事件绑定 =========
   function whhBind() {
     document.getElementById('whh_admin_logout').onclick = function () {
@@ -351,9 +423,10 @@
         document.querySelectorAll('.whh_admin_panel').forEach(p => {
           p.classList.toggle('active', p.dataset.panel === whhPanel);
         });
-        const whhTitles = { dashboard: '仪表盘', quick: '首页入口', comics: '漫画管理', users: '用户管理', comments: '评论管理' };
+        const whhTitles = { dashboard: '仪表盘', quick: '首页入口', site: '图片管理', comics: '漫画管理', users: '用户管理', comments: '评论管理' };
         document.getElementById('whh_admin_page_title').innerText = whhTitles[whhPanel] || '后台管理';
         if (whhPanel === 'quick') whhLoadQuick();
+        if (whhPanel === 'site') whhLoadSiteImages();
         if (whhPanel === 'dashboard') {
           requestAnimationFrame(() => {
             if (whhChartCategory) whhChartCategory.resize();
@@ -372,6 +445,17 @@
     });
     document.getElementById('whh_quick_file').addEventListener('change', function () {
       if (this.files && this.files[0]) whhUploadQuickImage(this.files[0]);
+    });
+
+    document.getElementById('whh_site_cancel').onclick = () => {
+      document.getElementById('whh_site_modal').style.display = 'none';
+    };
+    document.getElementById('whh_site_save').onclick = whhSaveSiteImage;
+    document.getElementById('whh_site_image').addEventListener('input', function () {
+      document.getElementById('whh_site_preview').src = this.value.trim();
+    });
+    document.getElementById('whh_site_file').addEventListener('change', function () {
+      if (this.files && this.files[0]) whhUploadSiteImage(this.files[0]);
     });
 
     document.getElementById('whh_comic_search').onclick = () => whhLoadComics(1);    document.getElementById('whh_comic_kw').addEventListener('keydown', e => {
@@ -421,6 +505,7 @@
       await Promise.all([
         whhLoadStats(),
         whhLoadQuick(),
+        whhLoadSiteImages(),
         whhLoadComics(1),
         whhLoadUsers(1),
         whhLoadComments(1)

@@ -21,12 +21,31 @@ whhRouter.use(whhAuth(true), whhAdminOnly);
 const whhQuickDir = path.join(__dirname, '..', '..', 'frontend', 'images', 'whh_quick');
 fs.mkdirSync(whhQuickDir, { recursive: true });
 
+// 站点固定图片上传目录：frontend/images/whh_site
+const whhSiteDir = path.join(__dirname, '..', '..', 'frontend', 'images', 'whh_site');
+fs.mkdirSync(whhSiteDir, { recursive: true });
+
 const whhQuickUpload = multer({
   storage: multer.diskStorage({
     destination: (req, file, cb) => cb(null, whhQuickDir),
     filename: (req, file, cb) => {
       const whhExt = (path.extname(file.originalname) || '.jpg').toLowerCase();
       cb(null, 'quick_' + Date.now() + '_' + Math.random().toString(16).slice(2, 8) + whhExt);
+    }
+  }),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!/^image\//.test(file.mimetype)) return cb(new Error('仅支持图片文件'));
+    cb(null, true);
+  }
+});
+
+const whhSiteUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, whhSiteDir),
+    filename: (req, file, cb) => {
+      const whhExt = (path.extname(file.originalname) || '.jpg').toLowerCase();
+      cb(null, 'site_' + Date.now() + '_' + Math.random().toString(16).slice(2, 8) + whhExt);
     }
   }),
   limits: { fileSize: 5 * 1024 * 1024 },
@@ -144,6 +163,49 @@ whhRouter.put('/quick-entries/:id', wrap(async (req, res) => {
     [whhLabel, whhImage, whhLink, whhStatus, whhId]
   );
   ok(res, { id: whhId }, '修改成功');
+}));
+
+// ============ 站点图片管理 ============
+whhRouter.get('/site-images', wrap(async (req, res) => {
+  const whhRows = await query(
+    `SELECT img_key, label, image, sort, updated_at
+     FROM whh_site_image
+     ORDER BY sort ASC, id ASC`
+  );
+  ok(res, whhRows.map(item => ({
+    imgKey: item.img_key,
+    label: item.label,
+    image: item.image,
+    sort: item.sort,
+    updatedAt: item.updated_at
+  })));
+}));
+
+whhRouter.post('/site-images/upload', (req, res) => {
+  whhSiteUpload.single('file')(req, res, err => {
+    if (err) return fail(res, 4001, '图片上传失败：' + err.message);
+    if (!req.file) return fail(res, 4001, '请选择图片文件');
+    ok(res, { url: './images/whh_site/' + req.file.filename }, '上传成功');
+  });
+});
+
+whhRouter.put('/site-images/:key', wrap(async (req, res) => {
+  const whhKey = String(req.params.key || '').trim();
+  if (!whhKey) return fail(res, 4001, '图片标识不能为空');
+  const whhRows = await query('SELECT * FROM whh_site_image WHERE img_key = ?', [whhKey]);
+  if (!whhRows.length) return fail(res, 4003, '图片位置不存在');
+
+  const whhBody = req.body || {};
+  const whhLabel = String(whhBody.label ?? whhRows[0].label).trim();
+  const whhImage = String(whhBody.image ?? whhRows[0].image).trim();
+  if (!whhLabel) return fail(res, 4001, '名称不能为空');
+  if (!whhImage) return fail(res, 4001, '图片路径不能为空');
+
+  await query(
+    'UPDATE whh_site_image SET label = ?, image = ? WHERE img_key = ?',
+    [whhLabel, whhImage, whhKey]
+  );
+  ok(res, { imgKey: whhKey }, '修改成功');
 }));
 
 // ============ 漫画管理 ============
@@ -292,12 +354,13 @@ whhRouter.put('/users/:id', wrap(async (req, res) => {
   const whhBody = req.body || {};
   const whhRole = whhBody.role === 'admin' ? 'admin' : (whhBody.role === 'user' ? 'user' : whhRows[0].role);
   const whhStatus = whhBody.status === 0 || whhBody.status === '0' ? 0 : 1;
+  const whhAvatar = String(whhBody.avatar ?? whhRows[0].avatar).trim() || whhRows[0].avatar;
   if (whhId === req.whhUser.uid && whhRole !== 'admin') {
     return fail(res, 4004, '不能取消自己的管理员权限');
   }
   await query(
-    'UPDATE whh_user SET nickname = ?, role = ?, status = ? WHERE id = ?',
-    [String(whhBody.nickname || whhRows[0].nickname).trim(), whhRole, whhStatus, whhId]
+    'UPDATE whh_user SET nickname = ?, avatar = ?, role = ?, status = ? WHERE id = ?',
+    [String(whhBody.nickname || whhRows[0].nickname).trim(), whhAvatar, whhRole, whhStatus, whhId]
   );
   ok(res, { id: whhId }, '修改成功');
 }));

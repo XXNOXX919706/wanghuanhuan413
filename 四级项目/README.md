@@ -43,10 +43,11 @@ MySQL 8.0（comic_ai）
 - 登录页 `login.html`、注册页 `register.html`：正则校验、scrypt 加盐密码存储、token 登录态保持
 - 详情页 `4.comic_detail.html`：URL 传参 `?id=`、阅读量 +1、评论列表与发表评论、相关推荐
 - 后台管理 `8. admin.html`：仪表盘（本地 ECharts 柱状图 + 折线图，数据来自统计接口）
-- 后台三实体管理：漫画 / 用户 / 评论，均支持列表、搜索、分页、新增、编辑、删除
+- 后台三实体管理：漫画 / 用户 / 评论，均支持列表、搜索、分页、新增、编辑、删除；用户可在后台修改头像路径
 - 管理接口鉴权：未登录返回 401，非管理员返回 403，前端统一拦截并跳转登录页
 - AI 入口：全站右下角「AI 助手」悬浮球，点击展开 AI 客服 / 智能聊天 / 知识库 / 多模态 / 评论分析
 - 首页轮播图下方 6 个圆形入口由 `whh_quick_entry` 表驱动，PC 后台可修改图片、文字、链接并上传新图
+- 首页轮播图、我的页头像/会员卡/福利卡券、阅读页大图与章节图由 `whh_site_image` 表驱动，后台「图片管理」可修改路径并上传新图，前台刷新即生效
 
 演示账号：
 
@@ -197,6 +198,9 @@ npm start
 | GET/POST/PUT/DELETE | `/api/admin/comics` | 漫画 CRUD（需管理员） |
 | GET/PUT/DELETE | `/api/admin/users` | 用户管理（需管理员） |
 | GET/DELETE | `/api/admin/comments` | 评论管理（需管理员） |
+| GET | `/api/site-images` | 站点固定图片映射（轮播/我的/阅读页） |
+| GET/PUT | `/api/admin/site-images` | 图片位置列表与修改（需管理员） |
+| POST | `/api/admin/site-images/upload` | 上传站点图片（需管理员） |
 
 完整参数、响应示例与错误码见 [backend/yuan_interface.md](backend/yuan_interface.md)。
 

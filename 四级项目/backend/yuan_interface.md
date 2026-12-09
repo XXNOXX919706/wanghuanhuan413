@@ -588,7 +588,7 @@ curl -X POST http://localhost:8413/api/kb/upload \
 | 接口 | 方法 | 请求参数 | 说明 |
 | --- | --- | --- | --- |
 | /api/admin/users | GET | page、size、kw | 分页 + 用户名/昵称搜索 |
-| /api/admin/users/:id | PUT | JSON：nickname、role、status | 修改昵称、角色、启用状态 |
+| /api/admin/users/:id | PUT | JSON：nickname、avatar、role、status | 修改昵称、头像、角色、启用状态 |
 | /api/admin/users/:id | DELETE | 路径参数 id | 删除用户（不能删除当前登录账号） |
 
 ### 10.4 评论管理
@@ -670,4 +670,71 @@ curl -X POST http://localhost:8413/api/kb/upload \
 ```
 
 修改时间：2026-12-04
+
+## 12. 站点固定图片接口（2026-12-09）
+
+首页轮播图、我的页头像/会员卡/福利卡券、阅读页大图与章节图统一存入 `whh_site_image`，前台按 `data-whh-img` / `data-whh-bg` 标记替换，后台可修改路径或上传新图。漫画封面与首页榜单精选仍由「漫画管理」维护。
+
+### 12.1 前台获取图片映射
+
+`GET /api/site-images`
+
+响应 `data`：
+
+```json
+{
+  "list": [
+    { "img_key": "banner_1", "label": "首页轮播图 1", "image": "./1.lp翅膀.jpg" }
+  ],
+  "map": {
+    "banner_1": "./1.lp翅膀.jpg",
+    "mine_avatar": "./1.lp翅膀.jpg",
+    "read_banner": "./9.lp红床双人.jpg"
+  }
+}
+```
+
+### 12.2 后台获取全部图片位置
+
+`GET /api/admin/site-images`
+
+请求头：`Authorization: Bearer <token>`（管理员）
+
+响应 `data`：
+
+```json
+[
+  { "imgKey": "banner_1", "label": "首页轮播图 1", "image": "./1.lp翅膀.jpg", "sort": 1, "updatedAt": "2026-12-09T05:00:00.000Z" }
+]
+```
+
+### 12.3 修改图片
+
+`PUT /api/admin/site-images/:key`
+
+请求体：
+
+```json
+{ "label": "首页轮播图 1", "image": "./images/whh_site/site_xxx.jpg" }
+```
+
+响应 `data`：
+
+```json
+{ "imgKey": "banner_1" }
+```
+
+### 12.4 上传图片
+
+`POST /api/admin/site-images/upload`
+
+`multipart/form-data`，字段名 `file`，仅图片格式，单文件不超过 5MB，保存到 `frontend/images/whh_site/`。
+
+响应 `data`：
+
+```json
+{ "url": "./images/whh_site/site_1796369441389_5c2569.jpg" }
+```
+
+修改时间：2026-12-09
 
