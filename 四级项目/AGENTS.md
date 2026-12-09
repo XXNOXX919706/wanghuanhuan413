@@ -13,28 +13,43 @@
 ```
 四级项目/
 ├── frontend/                 # 前端：原生 HTML / CSS / JavaScript，禁止框架与 CDN
-│   ├── index.html            # 首页，AI 功能入口
+│   ├── index.html            # 首页
+│   ├── 2.category.html       # 分类
+│   ├── 3.rank.html           # 排行榜
+│   ├── 4.comic_detail.html   # 漫画详情
+│   ├── 4.mine.html           # 我的
+│   ├── 5. read.html          # 阅读页
+│   ├── 6. search.html        # 搜索
+│   ├── 8. admin.html         # PC 后台管理
+│   ├── login.html            # 登录
+│   ├── register.html         # 注册
 │   ├── chat.html             # ① 基础 AI 聊天
 │   ├── kb.html               # ② RAG 知识库
+│   ├── comment.html          # ③ 评论情感分析
 │   ├── media.html            # ④ OCR / 图像识别 / 语音识别
-│   ├── css/
-│   ├── js/
+│   ├── service.html          # AI 客服
+│   ├── ai-service.html       # AI 服务入口
+│   ├── css/                  # style / iconfont / ai / whh_*
+│   ├── js/                   # script / whh_* / chat / kb / comment / media
+│   ├── images/               # 漫画封面 + whh_comic / whh_quick / whh_site 上传图
 │   ├── data/                 # 页面静态 JSON 数据
-│   └── images/               # 漫画封面、我的页/阅读页图片与后台上传图
-├── backend/                  # 后端：Node.js + Express
+│   └── font/                 # 阿里 iconfont 字体
+├── backend/                  # 后端：Node.js + Express（端口 8413）
 │   ├── server.js             # 入口，端口与静态托管
 │   ├── db.js                 # MySQL 连接池与建表
-│   ├── routes/               # ai / sessions / kb
-│   ├── services/             # llm / rag / upload
+│   ├── routes/               # ai / auth / content / admin / sessions / kb
+│   ├── services/             # llm / rag / upload / whh_auth
+│   ├── scripts/              # init-db / seed-db / whh-seed
 │   ├── utils/                # 统一响应、文本工具
-│   ├── sql/                  # init.sql / seed.sql
+│   ├── sql/                  # init.sql / seed.sql / whh_init.sql
 │   ├── uploads/              # 上传文件（不提交）
 │   ├── yuan_interface.md     # 接口清单
 │   └── yuan_database.md      # 数据库说明
 ├── .gitignore
-├── AGENTS.md
-├── README.md
-└── whh_prompt.md             # 提示词总记录（含全部对话）
+├── AGENTS.md                 # 开发规范
+├── README.md                 # 运行说明
+├── whh_prompt.md             # 提示词总记录（969 行）
+└── 24002120413-王欢欢.sql     # 数据库导出
 ```
 
 ## 3. 编码约定

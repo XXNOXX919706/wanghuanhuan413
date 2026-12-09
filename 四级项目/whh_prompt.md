@@ -6,7 +6,33 @@
 说明：本文件整合从开始使用 Trae 到 2026-12-09 的全部提示词记录，包含早期网页项目、腾讯动漫 AI 项目、三级项目与后台管理、页面改版、Git 提交等对话。原 yuanlei_prompt.md 已合并到本文件，不再单独维护。
 
 ---
-
+四级项目/
+├── frontend/                   # 前端（原生 HTML/CSS/JS）
+│   ├── index.html              # 首页
+│   ├── 2.category.html         # 分类
+│   ├── 3.rank.html             # 排行
+│   ├── 4.comic_detail.html     # 详情
+│   ├── 5. read.html            # 阅读
+│   ├── 6. search.html          # 搜索
+│   ├── 4.mine.html             # 我的
+│   ├── login.html  register.html
+│   ├── 8. admin.html           # PC 后台
+│   ├── chat.html  kb.html  comment.html  media.html
+│   ├── service.html  ai-service.html
+│   ├── css/  js/  images/  data/  font/
+├── backend/                    # Node.js + Express（端口 8413）
+│   ├── server.js  db.js
+│   ├── routes/                 # ai / auth / content / admin / sessions / kb
+│   ├── services/               # llm / rag / upload / whh_auth
+│   ├── scripts/                # 建库、种子、whh-seed
+│   ├── sql/                    # init.sql / seed.sql / whh_init.sql
+│   ├── utils/  uploads/
+│   ├── yuan_interface.md  yuan_database.md
+├── AGENTS.md  README.md
+├── whh_prompt.md               # ★ 提示词总记录
+├── LLM应用设计项目报告.md
+├── 24002120413-王欢欢.sql
+└── .trae-html-share-packages/
 ## 第一部分：早期网页项目（2026-10-23 ~ 2026-11-18）
 
 
