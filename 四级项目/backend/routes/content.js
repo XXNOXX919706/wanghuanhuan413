@@ -161,9 +161,20 @@ whhRouter.get('/comics/:id', wrap(async (req, res) => {
      WHERE c.category_id = ? AND c.id <> ? ORDER BY c.views DESC LIMIT 4`,
     [whhRows[0].category_id, whhId]
   );
+  // 章节：按章节序号升序，与漫画详情同级返回
+  const whhChapters = await query(
+    `SELECT chapter_no, title, cover FROM whh_chapter
+     WHERE comic_id = ? ORDER BY chapter_no ASC`,
+    [whhId]
+  );
 
   ok(res, {
     comic: whhComicItem(whhRows[0]),
+    chapters: whhChapters.map(item => ({
+      chapterNo: item.chapter_no,
+      title: item.title,
+      cover: item.cover
+    })),
     comments: whhComments.map(item => ({
       id: item.id,
       comicId: item.comic_id,

@@ -192,6 +192,18 @@ async function initDb() {
       UNIQUE KEY uk_whh_site_image_key (img_key)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
   `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS whh_chapter (
+      id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      comic_id INT UNSIGNED NOT NULL,
+      chapter_no INT NOT NULL,
+      title VARCHAR(80) NOT NULL,
+      cover VARCHAR(255) NOT NULL,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE KEY uk_whh_chapter (comic_id, chapter_no)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
 }
 
 async function query(sql, params = []) {

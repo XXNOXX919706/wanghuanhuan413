@@ -62,6 +62,9 @@ app.use('/api', require('./routes/content'));
 // 前端静态资源（现有页面 + 新增 AI 页面）
 app.use(express.static(FRONTEND_DIR));
 
+// xxnoxx 课堂实践目录（项目根目录下），统一通过 8413 访问
+app.use('/xxnoxx', express.static(path.join(__dirname, '..', '..', 'xxnoxx')));
+
 // 未匹配的 API
 app.use('/api', (req, res) => {
   res.status(404).json({ code: 404, msg: '接口不存在', data: null });

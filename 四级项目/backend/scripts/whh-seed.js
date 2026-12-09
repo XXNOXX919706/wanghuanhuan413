@@ -126,6 +126,24 @@ async function whhSeed() {
     console.log(`[whh-seed] 漫画已插入 ${whhComics.length} 条`);
   }
 
+  // 章节：每部漫画各 2 章，封面沿用该漫画封面
+  const whhChapterCount = await query('SELECT COUNT(*) AS total FROM whh_chapter');
+  if (!Number(whhChapterCount[0].total)) {
+    const whhChapterTitles = ['第1话 开端', '第2话 相遇'];
+    const whhChapterComics = await query('SELECT id, cover FROM whh_comic ORDER BY id ASC');
+    let whhChapterInserted = 0;
+    for (const item of whhChapterComics) {
+      for (let i = 0; i < whhChapterTitles.length; i++) {
+        await query(
+          'INSERT INTO whh_chapter (comic_id, chapter_no, title, cover) VALUES (?, ?, ?, ?)',
+          [item.id, i + 1, whhChapterTitles[i], item.cover]
+        );
+        whhChapterInserted++;
+      }
+    }
+    console.log(`[whh-seed] 章节已插入 ${whhChapterInserted} 条`);
+  }
+
   // 评论
   const whhCommentCount = await query('SELECT COUNT(*) AS total FROM whh_comment');
   if (!Number(whhCommentCount[0].total)) {

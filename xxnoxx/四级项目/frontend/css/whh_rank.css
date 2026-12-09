@@ -1,0 +1,290 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 排行榜页样式：榜一背景图 + 日 / 周 / 月榜 + 左侧榜单分类 + 排名列表
+ */
+body.whh_rank_page {
+  background: #fff;
+  padding-bottom: 64px;
+}
+
+.whh_rank_hero {
+  position: relative;
+  height: 232px;
+  overflow: hidden;
+  background: #1c1c1c;
+}
+
+.whh_rank_hero_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.whh_rank_hero_mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .22) 42%, rgba(0, 0, 0, .78) 100%);
+}
+
+.whh_rank_header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px 0;
+}
+
+.whh_rank_back {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.whh_rank_title {
+  flex: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.whh_rank_header_space {
+  flex: none;
+  width: 28px;
+}
+
+.whh_rank_periods {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  margin: 14px 16px 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .18);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.whh_rank_period {
+  flex: 1;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.whh_rank_period.active {
+  background: #fff;
+  color: #222;
+  font-weight: 700;
+}
+
+.whh_rank_hero_info {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+}
+
+.whh_rank_hero_name {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.whh_rank_hero_tip {
+  margin: 0;
+  font-size: 11px;
+  opacity: .82;
+}
+
+.whh_rank_rule {
+  margin: 10px 14px 12px;
+  color: #9a9a9a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.whh_rank_body {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 10px 20px;
+}
+
+.whh_rank_side {
+  display: flex;
+  flex: 0 0 74px;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.whh_rank_side_item {
+  padding: 11px 2px;
+  border-radius: 6px;
+  color: #cfcfcf;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.whh_rank_side_item.active {
+  background: linear-gradient(90deg, #2d2d2d, #4a4a4a);
+  color: #f4d58d;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+}
+
+.whh_rank_list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.whh_rank_row {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid #f5f5f5;
+  color: inherit;
+  text-decoration: none;
+}
+
+.whh_rank_cover_wrap {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 72px;
+}
+
+.whh_rank_badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  border-radius: 4px 0 6px 0;
+  background: #b9b9b9;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.whh_rank_badge--1 {
+  background: #f0b429;
+}
+
+.whh_rank_badge--2 {
+  background: #7aa7d9;
+}
+
+.whh_rank_badge--3 {
+  background: #c98a4b;
+}
+
+.whh_rank_cover {
+  display: block;
+  width: 72px;
+  height: 96px;
+  border-radius: 6px;
+  background: #f3f3f3;
+  object-fit: cover;
+}
+
+.whh_rank_meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.whh_rank_name {
+  overflow: hidden;
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.whh_rank_tags {
+  overflow: hidden;
+  margin-top: 4px;
+  color: #999;
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.whh_rank_desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 6px;
+  color: #666;
+  font-size: 11px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.whh_rank_heat {
+  flex: none;
+  width: 54px;
+  padding-top: 2px;
+  color: #f56c6c;
+  text-align: right;
+}
+
+.whh_rank_heat strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.whh_rank_heat small {
+  color: #999;
+  font-size: 10px;
+}
+
+.whh_rank_up {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #f56c6c;
+  color: #fff;
+  font-size: 9px;
+  line-height: 14px;
+}

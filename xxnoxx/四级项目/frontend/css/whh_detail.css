@@ -1,0 +1,408 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 漫画详情页样式：顶部大图 + 信息卡 + 连载中 + 评论 + 相关推荐 + 底部操作栏
+ */
+body.whh_detail_page {
+  background: #fff;
+}
+
+.whh_dt_hero {
+  position: relative;
+  height: 268px;
+  overflow: hidden;
+  background: #e9e9e9;
+}
+
+.whh_dt_hero_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.whh_dt_hero_mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .18) 100%);
+}
+
+.whh_dt_back {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .28);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.whh_dt_sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -24px;
+  padding: 18px 16px 6px;
+  border-radius: 18px 18px 0 0;
+  background: #fff;
+}
+
+.whh_dt_title_row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.whh_dt_title {
+  flex: 1;
+  margin: 0;
+  color: #1b1b1b;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.whh_dt_score {
+  flex: none;
+  text-align: right;
+}
+
+.whh_dt_score b {
+  display: block;
+  color: #ff6b4a;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.whh_dt_stars {
+  display: block;
+  margin-top: 2px;
+  color: #ff9f43;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.whh_dt_score small {
+  display: block;
+  margin-top: 2px;
+  color: #999;
+  font-size: 10px;
+}
+
+.whh_dt_stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: #777;
+  font-size: 12px;
+}
+
+.whh_dt_top {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ffecec;
+  color: #ff4d4f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.whh_dt_desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 12px 0 4px;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.whh_dt_desc.expanded {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.whh_dt_hash {
+  color: #ff4d6d;
+}
+
+.whh_dt_expand {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #999;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.whh_dt_author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f5f5f5;
+  color: #888;
+  font-size: 12px;
+}
+
+.whh_dt_author b {
+  color: #333;
+  font-weight: 600;
+}
+
+.whh_dt_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd6a5, #ff9a8b);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.whh_dt_section {
+  padding: 18px 16px 4px;
+}
+
+.whh_dt_section_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.whh_dt_section_head h3 {
+  margin: 0;
+  color: #1b1b1b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.whh_dt_more {
+  color: #999;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.whh_dt_chapters {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.whh_dt_chapters::-webkit-scrollbar {
+  display: none;
+}
+
+.whh_dt_chapter {
+  flex: none;
+  width: 112px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.whh_dt_chapter_img_wrap {
+  position: relative;
+  display: block;
+  width: 112px;
+  height: 84px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f3f3f3;
+}
+
+.whh_dt_chapter_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.whh_dt_chapter_no {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgba(255, 77, 79, .88);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.whh_dt_chapter_name {
+  display: block;
+  overflow: hidden;
+  margin-top: 6px;
+  color: #333;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.whh_dt_chapter_name.active {
+  color: #ff4d4f;
+  font-weight: 600;
+}
+
+.whh_dt_chapter_meta {
+  display: block;
+  overflow: hidden;
+  margin-top: 3px;
+  color: #aaa;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.whh_dt_promos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 16px 4px;
+}
+
+.whh_dt_promo {
+  position: relative;
+  display: block;
+  min-height: 96px;
+  padding: 12px;
+  border-radius: 10px;
+  color: #7a5b2a;
+  text-decoration: none;
+  background: linear-gradient(135deg, #fff4dc, #ffe7c2);
+}
+
+.whh_dt_promo--v {
+  color: #8a4b4b;
+  background: linear-gradient(135deg, #fff0f0, #ffe1e1);
+}
+
+.whh_dt_promo_tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f4b740;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.whh_dt_promo--v .whh_dt_promo_tag {
+  background: #ff7a7a;
+}
+
+.whh_dt_promo p {
+  margin: 8px 0 10px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.whh_dt_promo_arrow {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.whh_dt_card {
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.whh_dt_card_title {
+  margin: 0 0 10px;
+  color: #222;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.whh_dt_card .whh_comment_form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.whh_dt_section .wang_comic_list {
+  padding: 0 0 8px;
+}
+
+.whh_dt_actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 60px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border-top: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+.whh_dt_action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #555;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.whh_dt_action_icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.whh_dt_action_rank {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: #555;
+  font-size: 10px;
+}
+
+.whh_dt_action_rank b {
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.whh_dt_read_btn {
+  margin-left: auto;
+  padding: 0 24px;
+  height: 38px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8a4c, #ff4d3a);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 38px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(255, 77, 58, .28);
+}

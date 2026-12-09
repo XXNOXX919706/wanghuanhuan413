@@ -25,6 +25,10 @@ fs.mkdirSync(whhQuickDir, { recursive: true });
 const whhSiteDir = path.join(__dirname, '..', '..', 'frontend', 'images', 'whh_site');
 fs.mkdirSync(whhSiteDir, { recursive: true });
 
+// 漫画封面上传目录：frontend/images/whh_comic
+const whhComicDir = path.join(__dirname, '..', '..', 'frontend', 'images', 'whh_comic');
+fs.mkdirSync(whhComicDir, { recursive: true });
+
 const whhQuickUpload = multer({
   storage: multer.diskStorage({
     destination: (req, file, cb) => cb(null, whhQuickDir),
@@ -186,6 +190,30 @@ whhRouter.post('/site-images/upload', (req, res) => {
     if (err) return fail(res, 4001, '图片上传失败：' + err.message);
     if (!req.file) return fail(res, 4001, '请选择图片文件');
     ok(res, { url: './images/whh_site/' + req.file.filename }, '上传成功');
+  });
+});
+
+// 漫画封面上传：保存到 frontend/images/whh_comic
+const whhComicUpload = multer({
+  storage: multer.diskStorage({
+    destination: (req, file, cb) => cb(null, whhComicDir),
+    filename: (req, file, cb) => {
+      const whhExt = (path.extname(file.originalname) || '.jpg').toLowerCase();
+      cb(null, 'comic_' + Date.now() + '_' + Math.random().toString(16).slice(2, 8) + whhExt);
+    }
+  }),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!/^image\//.test(file.mimetype)) return cb(new Error('仅支持图片文件'));
+    cb(null, true);
+  }
+});
+
+whhRouter.post('/comics/upload', (req, res) => {
+  whhComicUpload.single('file')(req, res, err => {
+    if (err) return fail(res, 4001, '封面上传失败：' + err.message);
+    if (!req.file) return fail(res, 4001, '请选择封面图片');
+    ok(res, { url: './images/whh_comic/' + req.file.filename }, '上传成功');
   });
 });
 

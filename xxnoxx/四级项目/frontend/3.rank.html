@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-排行榜</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/whh_pages.css">
+    <link rel="stylesheet" href="./css/whh_rank.css">
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：漫画排行榜页
+    -->
+</head>
+<body class="whh_rank_page">
+    <!-- 顶部榜一背景 + 日榜 / 周榜 / 月榜 -->
+    <section class="whh_rank_hero">
+        <img class="whh_rank_hero_img" id="whh_rank_hero_img" alt="榜一封面">
+        <div class="whh_rank_hero_mask"></div>
+        <header class="whh_rank_header">
+            <button type="button" class="whh_rank_back" id="whh_rank_back" aria-label="返回">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <h1 class="whh_rank_title" id="whh_rank_title">- 热度榜 -</h1>
+            <span class="whh_rank_header_space"></span>
+        </header>
+        <div class="whh_rank_periods" id="whh_rank_periods">
+            <button type="button" class="whh_rank_period active" data-period="0">日榜</button>
+            <button type="button" class="whh_rank_period" data-period="1">周榜</button>
+            <button type="button" class="whh_rank_period" data-period="2">月榜</button>
+        </div>
+        <div class="whh_rank_hero_info">
+            <p class="whh_rank_hero_name">《<span id="whh_rank_hero_name"></span>》霸占封面</p>
+            <p class="whh_rank_hero_tip">每天12点更新</p>
+        </div>
+    </section>
+
+    <p class="whh_rank_rule">① 根据昨日综合热度排序（含阅读、收藏、留存、互动量）</p>
+
+    <!-- 左侧榜单分类 + 右侧排名列表 -->
+    <div class="whh_rank_body">
+        <aside class="whh_rank_side" id="whh_rank_side"></aside>
+        <main class="whh_rank_list" id="wang_rank_list"></main>
+    </div>
+
+    <!-- 底部Tab导航 -->
+    <nav class="wang_tabbar">
+        <a href="./index.html" class="wang_tab_item">
+            <i class="iconfont icon-shouye wang_tab_icon"></i>
+            <span class="wang_tab_text">首页</span>
+        </a>
+        <a href="./2.category.html" class="wang_tab_item">
+            <i class="iconfont icon-fenlei wang_tab_icon"></i>
+            <span class="wang_tab_text">分类</span>
+        </a>
+        <a href="./3.rank.html" class="wang_tab_item wang_tab_active">
+            <i class="iconfont icon-paihang wang_tab_icon"></i>
+            <span class="wang_tab_text">排行</span>
+        </a>
+        <a href="./4.mine.html" class="wang_tab_item">
+            <i class="iconfont icon-wode wang_tab_icon"></i>
+            <span class="wang_tab_text">我的</span>
+        </a>
+    </nav>
+
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

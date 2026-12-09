@@ -143,7 +143,23 @@
     document.getElementById('whh_comic_likes').value = whhItem.likes || 0;
     document.getElementById('whh_comic_recommend').checked = !!whhItem.isRecommend;
     document.getElementById('whh_comic_desc').value = whhItem.description || '';
+    document.getElementById('whh_comic_cover_file').value = '';
+    document.getElementById('whh_comic_cover_preview').src = whhItem.cover || './images/1.lp翅膀.jpg';
     modal.style.display = 'flex';
+  }
+
+  // 功能：上传漫画封面图片并回填路径输入框与预览图
+  async function whhUploadComicCover(file) {
+    const whhForm = new FormData();
+    whhForm.append('file', file);
+    try {
+      const data = await whhRequest('/admin/comics/upload', { method: 'POST', body: whhForm });
+      document.getElementById('whh_comic_cover').value = data.url;
+      document.getElementById('whh_comic_cover_preview').src = data.url;
+      console.log('[漫画封面] 上传成功', data.url);
+    } catch (err) {
+      alert(err.message);
+    }
   }
 
   // 功能：读取漫画表单校验后新增或更新，并刷新列表与统计
@@ -481,6 +497,12 @@
       document.getElementById('whh_comic_modal').style.display = 'none';
     };
     document.getElementById('whh_comic_save').onclick = whhSaveComic;
+    document.getElementById('whh_comic_cover').addEventListener('input', function () {
+      document.getElementById('whh_comic_cover_preview').src = this.value.trim();
+    });
+    document.getElementById('whh_comic_cover_file').addEventListener('change', function () {
+      if (this.files && this.files[0]) whhUploadComicCover(this.files[0]);
+    });
 
     document.getElementById('whh_user_search').onclick = () => whhLoadUsers(1);
     document.getElementById('whh_user_kw').addEventListener('keydown', e => {

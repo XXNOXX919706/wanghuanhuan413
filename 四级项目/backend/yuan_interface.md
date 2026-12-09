@@ -501,13 +501,17 @@ curl -X POST http://localhost:8413/api/kb/upload \
 
 `GET /api/comics/:id`
 
-详情页通过 `location.search` 取 id 后调用，接口会顺带把阅读量 +1。
+详情页通过 `location.search` 取 id 后调用，接口会顺带把阅读量 +1。`chapters` 从 `whh_chapter` 按 `chapter_no` 升序读取。
 
 响应 `data` 示例：
 
 ```json
 {
   "comic": { "id": 1, "title": "没有你是漫长雨季", "views": 52000001, "likes": 9190000, "categoryName": "恋爱" },
+  "chapters": [
+    { "chapterNo": 1, "title": "第1话 开端", "cover": "./images/9.lp红床双人.jpg" },
+    { "chapterNo": 2, "title": "第2话 相遇", "cover": "./images/9.lp红床双人.jpg" }
+  ],
   "comments": [
     { "id": 1, "comicId": 1, "username": "王欢欢", "avatar": "./4.lp生日.jpg", "content": "雨季那段分镜太美了。", "rating": 10, "createdAt": "2026-12-04T06:19:36.000Z" }
   ],

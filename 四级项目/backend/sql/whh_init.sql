@@ -176,3 +176,25 @@ INSERT INTO whh_site_image (img_key, label, image, sort) VALUES
   ('read_chapter_1', '阅读页章节图 1', './7.lp拦腰抱.jpg', 32),
   ('read_chapter_2', '阅读页章节图 2', './8.lp扛肩抱.jpg', 33)
 ON DUPLICATE KEY UPDATE label = VALUES(label), image = VALUES(image), sort = VALUES(sort);
+
+-- ============================================================
+-- 章节表：每部漫画 2 章，封面沿用漫画封面
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS whh_chapter (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  comic_id INT UNSIGNED NOT NULL,
+  chapter_no INT NOT NULL,
+  title VARCHAR(80) NOT NULL,
+  cover VARCHAR(255) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_whh_chapter (comic_id, chapter_no)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO whh_chapter (comic_id, chapter_no, title, cover)
+SELECT id, 1, '第1话 开端', cover FROM whh_comic
+ON DUPLICATE KEY UPDATE title = VALUES(title), cover = VALUES(cover);
+
+INSERT INTO whh_chapter (comic_id, chapter_no, title, cover)
+SELECT id, 2, '第2话 相遇', cover FROM whh_comic
+ON DUPLICATE KEY UPDATE title = VALUES(title), cover = VALUES(cover);

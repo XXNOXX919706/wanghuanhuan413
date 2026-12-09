@@ -399,5 +399,32 @@ ON DUPLICATE KEY UPDATE label = VALUES(label), image = VALUES(image), sort = VAL
 - 后台上传的新图片保存到 `frontend/images/whh_site/`
 - 漫画封面由 `whh_comic.cover` 管理，不在本表重复存储
 
+## 11. 章节表（2026-12-09）
+
+`whh_chapter` 保存每部漫画的章节，`GET /api/comics/:id` 按 `chapter_no` 升序返回 `data.chapters`。
+
+```sql
+CREATE TABLE IF NOT EXISTS whh_chapter (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  comic_id INT UNSIGNED NOT NULL,
+  chapter_no INT NOT NULL,
+  title VARCHAR(80) NOT NULL,
+  cover VARCHAR(255) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_whh_chapter (comic_id, chapter_no)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO whh_chapter (comic_id, chapter_no, title, cover)
+SELECT id, 1, '第1话 开端', cover FROM whh_comic
+ON DUPLICATE KEY UPDATE title = VALUES(title), cover = VALUES(cover);
+
+INSERT INTO whh_chapter (comic_id, chapter_no, title, cover)
+SELECT id, 2, '第2话 相遇', cover FROM whh_comic
+ON DUPLICATE KEY UPDATE title = VALUES(title), cover = VALUES(cover);
+```
+
+- 测试数据：12 部漫画 × 2 章 = 24 条，封面沿用 `whh_comic.cover`
+- `scripts/whh-seed.js` 检测到表内已有数据时整段跳过，可重复执行
+
 修改时间：2026-12-09
 

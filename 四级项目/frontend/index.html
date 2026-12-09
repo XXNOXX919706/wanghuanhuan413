@@ -49,17 +49,17 @@
             <div class="wang_banner_list">
                 <div class="wang_banner_item">
                     <div class="wang_banner_img">
-                        <img src="./images/1.lp翅膀.jpg" data-whh-img="banner_1" alt="漫画banner">
+                        <img data-whh-img="banner_1" alt="漫画banner">
                     </div>
                 </div>
                 <div class="wang_banner_item">
                     <div class="wang_banner_img">
-                        <img src="./images/2.欲言难止.jpg" data-whh-img="banner_2" alt="漫画banner">
+                        <img data-whh-img="banner_2" alt="漫画banner">
                     </div>
                 </div>
                 <div class="wang_banner_item">
                     <div class="wang_banner_img">
-                        <img src="./images/5.暗河长明.jpg" data-whh-img="banner_3" alt="漫画banner">
+                        <img data-whh-img="banner_3" alt="漫画banner">
                     </div>
                 </div>
             </div>
@@ -71,32 +71,9 @@
         </div>
     </section>
 
-    <!-- 圆形小图快捷入口（6 个，与参考图数量一致） -->
+    <!-- 圆形小图快捷入口：图片、文字、链接全部由 /api/quick-entries 渲染 -->
     <section class="wang_quick_entry" id="wang_quick_entry">
-        <a href="./2.category.html" class="wang_quick_item">
-            <img class="wang_quick_img" src="./images/1.lp翅膀.jpg" alt="分类">
-            <span class="wang_quick_label">分类</span>
-        </a>
-        <a href="./3.rank.html" class="wang_quick_item">
-            <img class="wang_quick_img" src="./images/3.放学等我.jpg" alt="排行">
-            <span class="wang_quick_label">排行</span>
-        </a>
-        <a href="./2.category.html" class="wang_quick_item">
-            <img class="wang_quick_img" src="./images/5.暗河长明.jpg" alt="完结">
-            <span class="wang_quick_label">完结</span>
-        </a>
-        <a href="./2.category.html" class="wang_quick_item">
-            <img class="wang_quick_img" src="./images/2.欲言难止.jpg" alt="新番">
-            <span class="wang_quick_label">新番</span>
-        </a>
-        <a href="./4.mine.html" class="wang_quick_item">
-            <img class="wang_quick_img" src="./images/10.一屋暗灯.jpg" alt="我的">
-            <span class="wang_quick_label">我的</span>
-        </a>
-        <a href="./4.mine.html" class="wang_quick_item">
-            <img class="wang_quick_img" src="./images/4.lp生日.jpg" alt="福利">
-            <span class="wang_quick_label">福利</span>
-        </a>
+        <!-- JS 调用 /api/quick-entries 渲染快捷入口 -->
     </section>
 
     <!-- 热门榜单入口（原“为你推荐”位置） -->
@@ -109,65 +86,6 @@
         <div class="wang_section_title">榜单精选漫画</div>
         <div class="wang_rank_card_list" id="wang_home_comics">
             <!-- JS 调用 /api/comics 渲染榜单精选 -->
-            <div class="wang_rank_card">
-                <div class="wang_rank_card_img">
-                    <img src="./images/3.放学等我.jpg" alt="放学等我">
-                </div>
-                <div class="wang_rank_card_text">
-                    <p class="wang_rank_card_name">放学等我</p>
-                    <p class="wang_rank_card_desc">陈景深 喜欢山还是喜欢海</p>
-                </div>
-            </div>
-            <!-- 卡片2 -->
-            <div class="wang_rank_card">
-                <div class="wang_rank_card_img">
-                    <img src="./images/5.暗河长明.jpg" alt="暗河长明">
-                </div>
-                <div class="wang_rank_card_text">
-                    <p class="wang_rank_card_name">暗河长明</p>
-                    <p class="wang_rank_card_desc">“以后可以一起去吃牛肉拉面吗？”</p>
-                </div>
-            </div>
-            <!-- 卡片3 -->
-            <div class="wang_rank_card">
-                <div class="wang_rank_card_img">
-                    <img src="./images/1.lp翅膀.jpg" alt="逆爱">
-                </div>
-                <div class="wang_rank_card_text">
-                    <p class="wang_rank_card_name">没有你是漫长雨季</p>
-                    <p class="wang_rank_card_desc">谁都可以生我的气就你不行</p>
-                </div>
-            </div>
-            <!-- 卡片4 -->
-            <div class="wang_rank_card">
-                <div class="wang_rank_card_img">
-                    <img src="./images/2.欲言难止.jpg" alt="欲言难止">
-                </div>
-                <div class="wang_rank_card_text">
-                    <p class="wang_rank_card_name">欲言难止</p>
-                    <p class="wang_rank_card_desc">17朵洋桔梗，送给最爱的17号</p>
-                </div>
-            </div>
-            <!-- 卡片5 -->
-            <div class="wang_rank_card">
-                <div class="wang_rank_card_img">
-                    <img src="./images/11.囚于永夜.jpg" alt="囚于永夜">
-                </div>
-                <div class="wang_rank_card_text">
-                    <p class="wang_rank_card_name">囚于永夜</p>
-                    <p class="wang_rank_card_desc">永远太飘渺了，在一起一辈子吧</p>
-                </div>
-            </div>
-            <!-- 卡片6 -->
-            <div class="wang_rank_card">
-                <div class="wang_rank_card_img">
-                    <img src="./images/10.一屋暗灯.jpg" alt="一屋暗灯">
-                </div>
-                <div class="wang_rank_card_text">
-                    <p class="wang_rank_card_name">一屋暗灯</p>
-                    <p class="wang_rank_card_desc">他承诺给你的，我来做</p>
-                </div>
-            </div>
         </div>
     </section>
 

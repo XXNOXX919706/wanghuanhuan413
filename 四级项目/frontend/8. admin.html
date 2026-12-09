@@ -172,7 +172,12 @@
             <input type="hidden" id="whh_comic_id">
             <div class="whh_field"><label>漫画名称</label><input id="whh_comic_title"></div>
             <div class="whh_field"><label>作者</label><input id="whh_comic_author"></div>
-            <div class="whh_field"><label>封面文件名</label><input id="whh_comic_cover" placeholder="./images/1.lp翅膀.jpg"></div>
+            <div class="whh_field">
+                <label>封面图片</label>
+                <input id="whh_comic_cover" placeholder="./images/1.lp翅膀.jpg">
+                <input type="file" id="whh_comic_cover_file" accept="image/*" style="margin-top:8px">
+                <div style="margin-top:8px"><img id="whh_comic_cover_preview" alt="封面预览" style="width:90px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #eee"></div>
+            </div>
             <div class="whh_field"><label>分类</label><select id="whh_comic_category"></select></div>
             <div class="whh_field"><label>标签（用 / 分隔）</label><input id="whh_comic_tags"></div>
             <div class="whh_field"><label>状态</label>

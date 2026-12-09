@@ -1,0 +1,390 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 搜索页样式：搜索发现 + 搜索榜 / 热度榜（对齐参考图）
+ */
+body.whh_search_page {
+  background: #fff;
+}
+
+.whh_search_header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.whh_search_back {
+  flex: none;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #111;
+  font-size: 28px;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.whh_search_bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #9a9a9a;
+}
+
+.whh_search_bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font-size: 14px;
+}
+
+.whh_search_bar input::placeholder {
+  color: #9a9a9a;
+}
+
+.whh_search_submit {
+  flex: none;
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: #111;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.whh_search_main {
+  padding-bottom: 24px;
+}
+
+.whh_search_discover {
+  padding: 6px 14px 4px;
+}
+
+.whh_search_heading {
+  margin: 6px 0 12px;
+  color: #222;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.whh_search_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.whh_search_chip {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #f5f5f6;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.whh_search_chip:active {
+  background: #ececee;
+}
+
+.whh_search_boards {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.whh_search_boards::-webkit-scrollbar {
+  display: none;
+}
+
+.whh_search_board {
+  flex: 0 0 82%;
+  box-sizing: border-box;
+  padding: 12px 10px 14px;
+  border-radius: 12px;
+  background: #f7f8fa;
+}
+
+.whh_search_board_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 10px;
+}
+
+.whh_search_board_title {
+  margin: 0;
+  color: #ff4d6d;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.whh_search_board_more {
+  color: #a0a0a0;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.whh_search_rank_list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 10px;
+  row-gap: 14px;
+}
+
+.whh_rank_item {
+  position: relative;
+  display: flex;
+  gap: 7px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.whh_rank_no {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  z-index: 2;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 4px 0 6px 0;
+  background: #d7d9de;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.whh_rank_no--1 {
+  background: #ff4d4f;
+}
+
+.whh_rank_no--2 {
+  background: #ff8c42;
+}
+
+.whh_rank_no--3 {
+  background: #b07d4f;
+}
+
+.whh_rank_up {
+  position: absolute;
+  top: -2px;
+  left: 18px;
+  z-index: 2;
+  min-width: 13px;
+  height: 14px;
+  padding: 0 2px;
+  border-radius: 3px;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.whh_rank_cover {
+  flex: none;
+  width: 42px;
+  height: 56px;
+  border-radius: 6px;
+  background: #eee;
+  object-fit: cover;
+}
+
+.whh_rank_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.whh_rank_name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #222;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.whh_rank_tags {
+  overflow: hidden;
+  color: #999;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.whh_search_result {
+  padding: 0 12px;
+}
+
+/* 搜索输入框容器 + 半透明联想词条 */
+.whh_search_input_wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.whh_search_suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: none;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.whh_search_suggest.open {
+  display: block;
+}
+
+.whh_search_suggest_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.whh_search_suggest_item span {
+  flex: none;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.whh_search_suggest_item .whh_search_suggest_title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #333;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.whh_search_suggest_item:hover .whh_search_suggest_title {
+  color: #111;
+}
+
+.whh_search_suggest_item:hover {
+  background: #fff0f4;
+  color: #111;
+  font-weight: 700;
+}
+
+.whh_search_empty {
+  padding: 12px;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 搜索记录 */
+.whh_search_history {
+  padding: 2px 14px 8px;
+}
+
+.whh_search_history_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.whh_search_history_head .whh_search_heading {
+  margin: 4px 0 10px;
+}
+
+.whh_search_history_clear {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.whh_search_history_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.whh_search_history_item {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f5f5f6;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.whh_search_history_item:hover {
+  background: #fff0f4;
+  color: #ff4d6d;
+}
+
+/* 榜单横向滑动条 */
+.whh_search_scrollbar {
+  position: relative;
+  height: 4px;
+  margin: 4px 16px 6px;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+
+.whh_search_scrollthumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  border-radius: 4px;
+  background: #ff9ab0;
+  cursor: grab;
+  touch-action: none;
+  transition: transform .08s linear;
+}
+
+.whh_search_scrollthumb:active {
+  cursor: grabbing;
+}
+

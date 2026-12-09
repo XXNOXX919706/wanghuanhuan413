@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-AI 多模态工具</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/ai.css">
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：多模态识别页
+    -->
+</head>
+<body class="whh_wide">
+    <header class="wang_header">
+        <div class="wang_header_box">
+            <a href="./index.html" class="wang_back_icon">←</a>
+            <h1 class="wang_header_title">AI 多模态工具</h1>
+            <span class="whh_header_btn"></span>
+        </div>
+    </header>
+
+    <div class="whh_tabs">
+        <button class="whh_tab whh_active" type="button" data-tab="ocr">OCR 文字识别</button>
+        <button class="whh_tab" type="button" data-tab="vision">图像识别</button>
+        <button class="whh_tab" type="button" data-tab="asr">语音识别</button>
+    </div>
+
+    <main class="whh_ai_main">
+        <section class="whh_ai_card whh_panel whh_active" id="whh_panel_ocr">
+            <h2>OCR 漫画封面文字识别</h2>
+            <p class="whh_muted">上传漫画封面或截图，提取标题、作者、台词等文字内容。</p>
+            <input id="whh_ocr_file" type="file" accept="image/*" class="whh_input" style="margin-top:10px">
+            <div class="whh_row" style="margin-top:8px">
+                <button id="whh_ocr_run" class="whh_btn whh_btn_primary" type="button">开始识别</button>
+                <span id="whh_ocr_status" class="whh_muted"></span>
+            </div>
+            <div id="whh_ocr_preview" class="whh_preview"><img id="whh_ocr_img" alt="图片预览"></div>
+            <div id="whh_ocr_result" class="whh_result" style="display:none"></div>
+        </section>
+
+        <section class="whh_ai_card whh_panel" id="whh_panel_vision">
+            <h2>图像内容识别</h2>
+            <p class="whh_muted">识别漫画图像的题材、画风、角色特征，并输出结构化 JSON。</p>
+            <input id="whh_vision_file" type="file" accept="image/*" class="whh_input" style="margin-top:10px">
+            <div class="whh_row" style="margin-top:8px">
+                <button id="whh_vision_run" class="whh_btn whh_btn_primary" type="button">开始识别</button>
+                <span id="whh_vision_status" class="whh_muted"></span>
+            </div>
+            <div id="whh_vision_preview" class="whh_preview"><img id="whh_vision_img" alt="图片预览"></div>
+            <div id="whh_vision_result" style="display:none">
+                <div class="whh_kv" id="whh_vision_kv"></div>
+                <div class="whh_result" id="whh_vision_raw" style="margin-top:8px"></div>
+            </div>
+        </section>
+
+        <section class="whh_ai_card whh_panel" id="whh_panel_asr">
+            <h2>语音识别</h2>
+            <p class="whh_muted">上传一段语音，转换为文字。支持 MP3 / WAV / M4A 等常见格式。</p>
+            <input id="whh_asr_file" type="file" accept="audio/*" class="whh_input" style="margin-top:10px">
+            <div class="whh_row" style="margin-top:8px">
+                <button id="whh_asr_run" class="whh_btn whh_btn_primary" type="button">开始转写</button>
+                <span id="whh_asr_status" class="whh_muted"></span>
+            </div>
+            <div id="whh_asr_preview" class="whh_preview"><audio id="whh_asr_audio" controls></audio></div>
+            <div id="whh_asr_result" class="whh_result" style="display:none"></div>
+        </section>
+    </main>
+
+    <script src="./js/ai-common.js"></script>
+    <script src="./js/media.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>腾讯动漫-后台管理</title>
+    <link rel="stylesheet" href="./css/whh_admin.css">
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：PC 后台管理
+    -->
+</head>
+<body class="whh_admin_body">
+    <!-- PC 端左侧导航 -->
+    <aside class="whh_admin_sidebar">
+        <div class="whh_admin_logo">
+            <b>腾讯动漫</b>
+            <span>内容管理后台</span>
+        </div>
+        <nav class="whh_admin_navs">
+            <button class="whh_admin_nav active" data-panel="dashboard">
+                <span class="whh_admin_nav_icon">📊</span>仪表盘
+            </button>
+            <button class="whh_admin_nav" data-panel="quick">
+                <span class="whh_admin_nav_icon">🖼️</span>首页入口
+            </button>
+            <button class="whh_admin_nav" data-panel="site">
+                <span class="whh_admin_nav_icon">🏞️</span>图片管理
+            </button>
+            <button class="whh_admin_nav" data-panel="comics">
+                <span class="whh_admin_nav_icon">📚</span>漫画管理
+            </button>
+            <button class="whh_admin_nav" data-panel="users">
+                <span class="whh_admin_nav_icon">👤</span>用户管理
+            </button>
+            <button class="whh_admin_nav" data-panel="comments">
+                <span class="whh_admin_nav_icon">💬</span>评论管理
+            </button>
+        </nav>
+        <div class="whh_admin_sidebar_foot">
+            <button type="button" class="whh_admin_side_link" id="whh_admin_logout">退出登录</button>
+        </div>
+    </aside>
+
+    <!-- 右侧主区域 -->
+    <main class="whh_admin_main">
+        <header class="whh_admin_topbar">
+            <h1 id="whh_admin_page_title">仪表盘</h1>
+            <div class="whh_admin_user" id="whh_admin_user">管理员</div>
+        </header>
+
+        <p class="whh_admin_loading" id="whh_admin_loading">正在校验登录状态...</p>
+
+        <div id="whh_admin_main" style="display:none">
+            <!-- 仪表盘 -->
+            <section class="whh_admin_panel active" data-panel="dashboard">
+                <div class="whh_admin_cards">
+                    <div class="whh_admin_card"><span>漫画总数</span><b id="whh_stat_comics">0</b></div>
+                    <div class="whh_admin_card"><span>用户总数</span><b id="whh_stat_users">0</b></div>
+                    <div class="whh_admin_card"><span>评论总数</span><b id="whh_stat_comments">0</b></div>
+                    <div class="whh_admin_card"><span>总阅读量</span><b id="whh_stat_views">0</b></div>
+                </div>
+                <div class="whh_admin_charts">
+                    <div class="whh_admin_chart_box">
+                        <h3>各分类漫画数量</h3>
+                        <div id="whh_chart_category" class="whh_admin_chart"></div>
+                    </div>
+                    <div class="whh_admin_chart_box">
+                        <h3>近 7 天新增评论</h3>
+                        <div id="whh_chart_week" class="whh_admin_chart"></div>
+                    </div>
+                </div>
+                <div class="whh_admin_top">
+                    <h3>阅读量 Top 5</h3>
+                    <ol id="whh_top_comics"></ol>
+                </div>
+            </section>
+
+            <!-- 首页入口管理 -->
+            <section class="whh_admin_panel" data-panel="quick">
+                <div class="whh_admin_toolbar">
+                    <span class="whh_admin_tip">首页轮播图下方 6 个小圆图，修改后前台刷新页面即生效</span>
+                </div>
+                <div class="whh_admin_table_wrap">
+                    <table class="whh_admin_table">
+                        <thead>
+                            <tr><th>ID</th><th>预览</th><th>名称</th><th>图片路径</th><th>跳转链接</th><th>状态</th><th>操作</th></tr>
+                        </thead>
+                        <tbody id="whh_quick_tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 站点图片管理 -->
+            <section class="whh_admin_panel" data-panel="site">
+                <div class="whh_admin_toolbar">
+                    <span class="whh_admin_tip">首页轮播图、我的页、阅读页的固定图片，修改后前台刷新页面即生效；漫画封面在「漫画管理」中修改</span>
+                </div>
+                <div class="whh_admin_table_wrap">
+                    <table class="whh_admin_table">
+                        <thead>
+                            <tr><th>图片标识</th><th>预览</th><th>名称</th><th>图片路径</th><th>更新时间</th><th>操作</th></tr>
+                        </thead>
+                        <tbody id="whh_site_tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 漫画管理 -->
+            <section class="whh_admin_panel" data-panel="comics">
+                <div class="whh_admin_toolbar">
+                    <input id="whh_comic_kw" placeholder="搜索漫画名称 / 作者 / 标签">
+                    <button class="whh_btn" id="whh_comic_search">搜索</button>
+                    <button class="whh_btn whh_btn--ghost" id="whh_comic_add">新增漫画</button>
+                </div>
+                <div class="whh_admin_table_wrap">
+                    <table class="whh_admin_table">
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>封面</th><th>名称</th><th>作者</th><th>分类</th>
+                                <th>状态</th><th>阅读</th><th>点赞</th><th>推荐</th><th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="whh_comic_tbody"></tbody>
+                    </table>
+                </div>
+                <div class="whh_pager" id="whh_comic_pager"></div>
+            </section>
+
+            <!-- 用户管理 -->
+            <section class="whh_admin_panel" data-panel="users">
+                <div class="whh_admin_toolbar">
+                    <input id="whh_user_kw" placeholder="搜索用户名 / 昵称">
+                    <button class="whh_btn" id="whh_user_search">搜索</button>
+                </div>
+                <div class="whh_admin_table_wrap">
+                    <table class="whh_admin_table">
+                        <thead>
+                            <tr><th>ID</th><th>用户名</th><th>昵称</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th></tr>
+                        </thead>
+                        <tbody id="whh_user_tbody"></tbody>
+                    </table>
+                </div>
+                <div class="whh_pager" id="whh_user_pager"></div>
+            </section>
+
+            <!-- 评论管理 -->
+            <section class="whh_admin_panel" data-panel="comments">
+                <div class="whh_admin_toolbar">
+                    <input id="whh_comment_kw" placeholder="搜索评论内容 / 用户 / 漫画">
+                    <button class="whh_btn" id="whh_comment_search">搜索</button>
+                </div>
+                <div class="whh_admin_table_wrap">
+                    <table class="whh_admin_table">
+                        <thead>
+                            <tr><th>ID</th><th>漫画</th><th>用户</th><th>评论内容</th><th>评分</th><th>时间</th><th>操作</th></tr>
+                        </thead>
+                        <tbody id="whh_comment_tbody"></tbody>
+                    </table>
+                </div>
+                <div class="whh_pager" id="whh_comment_pager"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 漫画新增 / 编辑弹窗 -->
+    <div class="whh_modal" id="whh_comic_modal" style="display:none">
+        <div class="whh_modal_box">
+            <h3 id="whh_comic_modal_title">新增漫画</h3>
+            <input type="hidden" id="whh_comic_id">
+            <div class="whh_field"><label>漫画名称</label><input id="whh_comic_title"></div>
+            <div class="whh_field"><label>作者</label><input id="whh_comic_author"></div>
+            <div class="whh_field">
+                <label>封面图片</label>
+                <input id="whh_comic_cover" placeholder="./images/1.lp翅膀.jpg">
+                <input type="file" id="whh_comic_cover_file" accept="image/*" style="margin-top:8px">
+                <div style="margin-top:8px"><img id="whh_comic_cover_preview" alt="封面预览" style="width:90px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #eee"></div>
+            </div>
+            <div class="whh_field"><label>分类</label><select id="whh_comic_category"></select></div>
+            <div class="whh_field"><label>标签（用 / 分隔）</label><input id="whh_comic_tags"></div>
+            <div class="whh_field"><label>状态</label>
+                <select id="whh_comic_status">
+                    <option value="ongoing">连载中</option>
+                    <option value="completed">已完结</option>
+                </select>
+            </div>
+            <div class="whh_field"><label>阅读量</label><input id="whh_comic_views" type="number" min="0"></div>
+            <div class="whh_field"><label>点赞量</label><input id="whh_comic_likes" type="number" min="0"></div>
+            <div class="whh_field"><label><input type="checkbox" id="whh_comic_recommend"> 首页推荐</label></div>
+            <div class="whh_field"><label>简介</label><textarea id="whh_comic_desc" rows="3"></textarea></div>
+            <div class="whh_modal_actions">
+                <button class="whh_btn whh_btn--ghost" id="whh_comic_cancel">取消</button>
+                <button class="whh_btn" id="whh_comic_save">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用户编辑弹窗 -->
+    <div class="whh_modal" id="whh_user_modal" style="display:none">
+        <div class="whh_modal_box">
+            <h3>编辑用户</h3>
+            <input type="hidden" id="whh_user_id">
+            <div class="whh_field"><label>昵称</label><input id="whh_user_nickname"></div>
+            <div class="whh_field"><label>头像路径</label><input id="whh_user_avatar" placeholder="./images/1.lp翅膀.jpg"></div>
+            <div class="whh_field"><label>角色</label>
+                <select id="whh_user_role">
+                    <option value="user">普通用户</option>
+                    <option value="admin">管理员</option>
+                </select>
+            </div>
+            <div class="whh_field"><label>状态</label>
+                <select id="whh_user_status">
+                    <option value="1">正常</option>
+                    <option value="0">禁用</option>
+                </select>
+            </div>
+            <div class="whh_modal_actions">
+                <button class="whh_btn whh_btn--ghost" id="whh_user_cancel">取消</button>
+                <button class="whh_btn" id="whh_user_save">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首页快捷入口编辑弹窗 -->
+    <div class="whh_modal" id="whh_quick_modal" style="display:none">
+        <div class="whh_modal_box">
+            <h3>编辑首页入口</h3>
+            <input type="hidden" id="whh_quick_id">
+            <div class="whh_field"><label>名称</label><input id="whh_quick_label"></div>
+            <div class="whh_field">
+                <label>图片路径</label>
+                <input id="whh_quick_image" placeholder="./images/1.lp翅膀.jpg">
+                <input type="file" id="whh_quick_file" accept="image/*" style="margin-top:8px">
+                <p class="whh_admin_tip" style="margin:6px 0 0">可直接选择本地图片上传，上传后自动替换图片路径</p>
+            </div>
+            <div class="whh_field">
+                <label>图片预览</label>
+                <img id="whh_quick_preview" alt="预览" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:1px solid #eee">
+            </div>
+            <div class="whh_field"><label>跳转链接</label><input id="whh_quick_link" placeholder="./2.category.html"></div>
+            <div class="whh_field"><label>状态</label>
+                <select id="whh_quick_status">
+                    <option value="1">启用</option>
+                    <option value="0">停用</option>
+                </select>
+            </div>
+            <div class="whh_modal_actions">
+                <button class="whh_btn whh_btn--ghost" id="whh_quick_cancel">取消</button>
+                <button class="whh_btn" id="whh_quick_save">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 站点图片编辑弹窗 -->
+    <div class="whh_modal" id="whh_site_modal" style="display:none">
+        <div class="whh_modal_box">
+            <h3>编辑页面图片</h3>
+            <input type="hidden" id="whh_site_key">
+            <div class="whh_field"><label>名称</label><input id="whh_site_label"></div>
+            <div class="whh_field">
+                <label>图片路径</label>
+                <input id="whh_site_image" placeholder="./images/1.lp翅膀.jpg">
+                <input type="file" id="whh_site_file" accept="image/*" style="margin-top:8px">
+                <p class="whh_admin_tip" style="margin:6px 0 0">可直接选择本地图片上传，上传后自动替换图片路径</p>
+            </div>
+            <div class="whh_field">
+                <label>图片预览</label>
+                <img id="whh_site_preview" alt="预览" style="width:120px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #eee">
+            </div>
+            <div class="whh_modal_actions">
+                <button class="whh_btn whh_btn--ghost" id="whh_site_cancel">取消</button>
+                <button class="whh_btn" id="whh_site_save">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/whh_admin.js"></script>
+</body>
+</html>
