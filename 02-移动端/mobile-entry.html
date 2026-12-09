@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<!--
+  作者：王欢欢
+  学号：24002120413
+  建立时间：2026-11-18
+  使用大模型：Trae（DeepSeek-V4.1-Flash）
+  功能名称：移动端课堂实践 4 关导航入口 + 效果展示视频区
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>移动端课堂实践 · 任务入口</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0e1116;
+    color: #fff;
+    min-height: 100vh;
+  }
+  .whh_wrap { max-width: 480px; margin: 0 auto; padding: 26px 16px 40px; }
+  .whh_title { font-size: 21px; font-weight: 600; letter-spacing: 1px; }
+  .whh_sub { font-size: 12px; color: #8b95a5; margin-top: 8px; line-height: 1.7; }
+  .whh_list { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .whh_item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #161b22;
+    border: 1px solid #232b36;
+    border-radius: 14px;
+    padding: 16px 16px 15px;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .whh_item:active { transform: scale(.985); border-color: #ff7a45; }
+  .whh_item .whh_star { font-size: 11px; color: #ffb37a; letter-spacing: 1px; }
+  .whh_item h2 { font-size: 16px; margin-top: 6px; }
+  .whh_item p { font-size: 12.5px; color: #95a3b5; margin-top: 6px; line-height: 1.7; }
+  .whh_item .whh_file { font-size: 11.5px; color: #6f7d8f; margin-top: 8px; font-family: Consolas, monospace; }
+
+  /* 效果展示视频区 */
+  .whh_video { margin-top: 30px; }
+  .whh_video h2 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .whh_video h2::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ff9a6b, #ff5c33);
+  }
+  .whh_video-sub { font-size: 12px; color: #8b95a5; margin-top: 8px; line-height: 1.7; }
+
+  .whh_player {
+    position: relative;
+    margin-top: 12px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #05070a;
+    border: 1px solid #232b36;
+    box-shadow: 0 12px 36px rgba(0,0,0,.5);
+  }
+  .whh_player video,
+  .whh_player iframe { width: 100%; height: 100%; display: block; border: 0; background: #000; }
+
+  .whh_placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #6f7d8f;
+    font-size: 12.5px;
+    text-align: center;
+    padding: 18px;
+    line-height: 1.7;
+  }
+  .whh_placeholder span { font-size: 30px; }
+
+  .whh_input-row { display: flex; gap: 8px; margin-top: 10px; }
+  .whh_input-row input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    background: #10151c;
+    border: 1px solid #263140;
+    border-radius: 10px;
+    color: #e6edf5;
+    font-size: 12.5px;
+    padding: 0 12px;
+  }
+  .whh_input-row input:focus { outline: none; border-color: #ff7a45; }
+  .whh_input-row button {
+    width: 74px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff7a45, #ff5c33);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .whh_input-row button:active { filter: brightness(.94); }
+
+  .whh_video-note { font-size: 11.5px; color: #5d6b7d; margin-top: 10px; line-height: 1.8; }
+  .whh_video-note b { color: #8b95a5; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="whh_wrap">
+  <h1 class="whh_title">移动端课堂实践 · 4 关递进</h1>
+  <p class="whh_sub">王欢欢 · 24002120413<br>建议用手机打开，手势与传感器功能需要真机才能体验完整效果。</p>
+
+  <div class="whh_list">
+    <a class="whh_item" href="./mobile-probe.html">
+      <div class="whh_star">★ 任务一</div>
+      <h2>事件探针</h2>
+      <p>记录一次拖动里 touchstart / touchmove / touchend / click 的顺序，实时统计与轨迹草图。</p>
+      <div class="whh_file">mobile-probe.html</div>
+    </a>
+
+    <a class="whh_item" href="./mobile-gesture.html">
+      <div class="whh_star">★★ 任务二</div>
+      <h2>手势卡片</h2>
+      <p>4 道中华美食卡片，左右滑动切换，阈值 40px、冷却 300ms、边界提示。</p>
+      <div class="whh_file">mobile-gesture.html</div>
+    </a>
+
+    <a class="whh_item" href="./mobile-zoom.html">
+      <div class="whh_star">★★★ 任务三</div>
+      <h2>图片查看器</h2>
+      <p>双指缩放 1x～4x、双击放大、单指拖动，含双指旋转与缩放比例指示器。</p>
+      <div class="whh_file">mobile-zoom.html</div>
+    </a>
+
+    <a class="whh_item" href="./mobile-sensor.html">
+      <div class="whh_star">★★★★ 任务四</div>
+      <h2>摇一摇抽菜谱</h2>
+      <p>devicemotion 合成加速度超阈值抽签，1.5s 冷却，不支持时自动降级为手动抽取。</p>
+      <div class="whh_file">mobile-sensor.html</div>
+    </a>
+  </div>
+
+  <!-- 效果展示：把视频链接粘进来即可播放 -->
+  <section class="whh_video">
+    <h2>效果展示</h2>
+    <p class="whh_video-sub">已内置本机录屏，打开即可播放；也可在下方粘贴 B 站视频或 .mp4 直链进行替换。</p>
+
+    <div class="whh_player" id="whh_player">
+      <div class="whh_placeholder" id="whh_placeholder">
+        <span>🎬</span>
+        <p>还没有视频<br>请在下方粘贴效果展示视频链接</p>
+      </div>
+    </div>
+
+    <div class="whh_input-row">
+      <input id="whh_videoInput" type="url" inputmode="url" placeholder="https://www.bilibili.com/video/BV...">
+      <button id="whh_loadBtn">加载</button>
+    </div>
+    <p class="whh_video-note">
+      <b>说明：</b>默认播放站点内置的录屏文件 <b>资源/mobile-video/demo.mp4</b>（1080p，约 8.4 MB）；
+      在下方粘贴其它视频链接后点「加载」，可在本次浏览中临时替换播放。
+    </p>
+  </section>
+</div>
+
+<script>
+// 功能：默认视频链接——已内置本地录屏；填了则所有人打开都会自动加载
+const WHH_VIDEO_URL = "../资源/mobile-video/demo.mp4";
+
+const whh_player = document.getElementById("whh_player");
+const whh_input = document.getElementById("whh_videoInput");
+
+// 功能：把各种视频链接解析成可播放的类型与地址（本地/直链用 video 标签、B 站转播放器、其他用 iframe）
+function whh_parseVideo(raw) {
+  const url = (raw || "").trim();
+  if (!url) return null;
+
+  // 本地相对路径或 http(s) 视频直链，统一用原生 video 播放
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+    return { type: "video", src: url };
+  }
+
+  if (!/^https?:\/\//i.test(url)) return null;
+
+  // B 站：https://www.bilibili.com/video/BVxxxx 或 b23.tv 短链中的 BV 号
+  const bili = url.match(/(BV[0-9A-Za-z]+)/);
+  if (bili) {
+    return {
+      type: "iframe",
+      src: "https://player.bilibili.com/player.html?bvid=" + bili[1] + "&autoplay=0&high_quality=1"
+    };
+  }
+
+  // 其他平台（腾讯视频、优酷等）直接用 iframe 尝试嵌入
+  return { type: "iframe", src: url };
+}
+
+// 功能：渲染“还没有视频”的占位提示
+function whh_renderPlaceholder() {
+  whh_player.innerHTML = `
+    <div class="whh_placeholder">
+      <span>🎬</span>
+      <p>还没有视频<br>请在下方粘贴效果展示视频链接</p>
+    </div>`;
+}
+
+// 功能：把解析后的视频插入播放区；视频加载失败时提示改用直链
+function whh_renderVideo(info) {
+  if (!info) {
+    whh_renderPlaceholder();
+    return;
+  }
+
+  whh_player.innerHTML = "";
+
+  if (info.type === "video") {
+    const video = document.createElement("video");
+    video.src = info.src;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.addEventListener("error", () => {
+      whh_player.innerHTML = `
+        <div class="whh_placeholder">
+          <span>⚠️</span>
+          <p>视频加载失败<br>请检查链接是否可公开访问，或换成 .mp4 直链</p>
+        </div>`;
+    });
+    whh_player.appendChild(video);
+    return;
+  }
+
+  const frame = document.createElement("iframe");
+  frame.src = info.src;
+  frame.allow = "autoplay; fullscreen; picture-in-picture";
+  frame.allowFullscreen = true;
+  frame.setAttribute("frameborder", "0");
+  frame.setAttribute("scrolling", "no");
+  whh_player.appendChild(frame);
+}
+
+// 功能：加载并保存视频链接（存入 localStorage，下次自动恢复）
+function whh_load(raw, save) {
+  const info = whh_parseVideo(raw);
+  if (!info) {
+    whh_renderPlaceholder();
+    alert("请输入可播放的视频地址：.mp4 / .webm / .ogg 直链，或 B 站视频链接，或 http(s) 页面地址");
+    return;
+  }
+  whh_renderVideo(info);
+  if (save) localStorage.setItem("whh_video_url", raw.trim());
+}
+
+// 功能：初始化视频区——优先用写死的常量，其次读本地保存的链接
+function whh_initVideo() {
+  const saved = localStorage.getItem("whh_video_url") || "";
+  const url = WHH_VIDEO_URL || saved;
+
+  if (url) {
+    whh_load(url, false);
+    whh_input.value = url;
+  }
+
+  document.getElementById("whh_loadBtn").addEventListener("click", () => {
+    whh_load(whh_input.value, true);
+  });
+
+  whh_input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") whh_load(whh_input.value, true);
+  });
+}
+
+whh_initVideo();
+</script>
+</body>
+</html>

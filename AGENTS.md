@@ -4,20 +4,24 @@ Static HTML/CSS/JS course project (24002120413 王欢欢). No package manager, b
 
 ## Layout / entry points
 
-- `index.html` — landing page for the icon demos; links all four `iconfont-*.html` pages.
-- `iconfont-1.html` / `iconfont-2.html` — Font Awesome (font icon) vs Lucide (inline SVG) showcase.
-- `iconfont-3.html` / `iconfont-4.html` — mobile fixed bottom tab bars, font-icon vs SVG-symbol versions.
-- `cdn/` — local Font Awesome + Lucide assets (offline). `font/` — Alibaba iconfont assets. Reference them with the same relative paths the existing pages use.
-- `四级项目/` — separate "腾讯动漫" mobile mock site (max-width 375px) with `css/style.css`, `js/script.js`, `css/iconfont.css`. Page filenames contain spaces/dots (`5. read.html`) — quote paths in shell and URLs.
-- `上课代码/` — in-class copies. `选秀-网页/` — tracked duplicate snapshot (no `index.html`), not the active site. Edit root-level files, not these, unless asked.
+- `index.html` — 课程首页，链接各分类页面与腾讯动漫入口。
+- `01-图标字体/` — `iconfont-1..4.html`：Font Awesome 字体图标 vs Lucide SVG，以及移动端底部导航两种实现。
+- `02-移动端/` — `mobile-entry.html` 为入口，含 probe / gesture / zoom / sensor 四个子页面。
+- `03-Swiper/` — `swiper-task.html`。
+- `04-JS练习/` — JS 函数、JS 对象、事件冒泡、抓小球、script 等练习页。
+- `05-综合演示/` — `campus-books.html`（AI 功能演示）。
+- `资源/` — `cdn/`（Font Awesome、Lucide、Swiper）、`font/`（阿里 iconfont）、`js/tab.js`、`swiper-imgs/`、`mobile-imgs/`、`mobile-video/`、`book-imgs/`、`swiper-library/`（Swiper 完整包，页面未直接引用）。
+- `四级项目/` — "腾讯动漫" mobile mock site (max-width 375px) with `css/style.css`, `js/script.js`, `css/iconfont.css`. Page filenames contain spaces/dots (`5. read.html`) — quote paths in shell and URLs.
+- `上课代码/` — 课堂代码（9.x、flex、tab.html 与独立 index），保持原样，除明确要求外不要改动。
+- `xxnoxx/` — 独立嵌套 git 仓库，内含大量旧页面副本，不参与根目录整理，改动需单独提交。
 - `.trae-html-share-packages/` — exported zips; do not edit.
 
 ## Conventions
 
-- Prefix all CSS class names, IDs, and JS variables with `whh_` (standing rule in `whh_prompt.md`). `四级项目/` already uses `wang_` — keep `wang_` there instead of renaming.
+- Prefix all CSS class names, IDs, and JS variables with `whh_` (standing rule in `四级项目/whh_prompt.md`). `四级项目/` already uses `wang_` — keep `wang_` there instead of renaming.
 - Every new HTML page must be linked from the root `index.html`.
 - UI copy is Chinese; keep new copy Chinese.
-- `whh_prompt.md` is the prompt log: append a record (time, model, prompt) before executing a request; never overwrite older records.
+- `四级项目/whh_prompt.md` is the single prompt log: append a record (time, model, prompt) before executing a request; never overwrite older records.
 - Keep the site framework-free and assets local (`cdn/`, `font/`); do not add external CDN URLs.
 
 ## Comment conventions

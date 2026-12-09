@@ -45,6 +45,7 @@ MySQL 8.0（comic_ai）
 - 后台管理 `8. admin.html`：仪表盘（本地 ECharts 柱状图 + 折线图，数据来自统计接口）
 - 后台三实体管理：漫画 / 用户 / 评论，均支持列表、搜索、分页、新增、编辑、删除；用户可在后台修改头像路径
 - 管理接口鉴权：未登录返回 401，非管理员返回 403，前端统一拦截并跳转登录页
+- 阅读端与后台分离：管理员登录后只能进入 PC 后台，访问首页等阅读端页面会自动跳回后台；阅读端不再显示任何后台入口；普通用户打开后台地址会自动返回首页
 - AI 入口：全站右下角「AI 助手」悬浮球，点击展开 AI 客服 / 智能聊天 / 知识库 / 多模态 / 评论分析
 - 首页轮播图下方 6 个圆形入口由 `whh_quick_entry` 表驱动，PC 后台可修改图片、文字、链接并上传新图
 - 首页轮播图、我的页头像/会员卡/福利卡券、阅读页大图与章节图由 `whh_site_image` 表驱动，后台「图片管理」可修改路径并上传新图，前台刷新即生效
@@ -88,7 +89,7 @@ MySQL 8.0（comic_ai）
 │   ├── css/                  # style.css / iconfont.css / ai.css
 │   ├── js/                   # script.js / ai-common.js / chat.js / kb.js / media.js
 │   ├── data/                 # 页面静态 JSON
-│   └── *.jpg
+│   └── images/               # 漫画封面、我的页/阅读页图片与后台上传图
 ├── backend/
 │   ├── server.js             # Express 入口
 │   ├── db.js                 # MySQL 连接池与建表
@@ -104,8 +105,7 @@ MySQL 8.0（comic_ai）
 ├── .gitignore
 ├── AGENTS.md                 # 开发规范
 ├── README.md
-├── whh_prompt.md             # 个人提示词记录
-└── yuanlei_prompt.md         # 课程要求的提示词记录
+└── whh_prompt.md             # 提示词总记录（含全部对话）
 ```
 
 ## 四、快速开始

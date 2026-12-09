@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<!--
+  作者：王欢欢
+  学号：24002120413
+  建立时间：2026-11-18
+  使用大模型：Trae（DeepSeek-V4.1-Flash）
+  功能名称：移动端图片查看器——双指缩放 + 双击放大 + 单指拖动 + 双指旋转（课堂实践任务三）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>图片查看器 · 双指缩放</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0e1116;
+    color: #fff;
+    min-height: 100vh;
+  }
+  .whh_page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 14px 14px 22px;
+  }
+  .whh_head { padding: 6px 4px 12px; }
+  .whh_head h1 { font-size: 19px; font-weight: 600; letter-spacing: 1px; }
+  .whh_head p { font-size: 12px; color: #8b95a5; margin-top: 4px; }
+
+  .whh_hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #ffd8a8;
+    background: rgba(255,122,69,.12);
+    border: 1px solid rgba(255,122,69,.32);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  /* 查看器容器：横向手势完全接管，禁止选择与系统缩放 */
+  .whh_viewer {
+    position: relative;
+    height: 54vh;
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #05070a;
+    box-shadow: 0 12px 40px rgba(0,0,0,.55);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .whh_img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+    display: block;
+    max-width: none;
+  }
+
+  /* 工具条 */
+  .whh_bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px 0;
+  }
+  .whh_scale {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: #ffb37a;
+    background: rgba(255,122,69,.14);
+    border: 1px solid rgba(255,122,69,.3);
+    border-radius: 999px;
+    padding: 6px 12px;
+    min-width: 64px;
+    text-align: center;
+  }
+  .whh_btn {
+    flex: 1;
+    height: 38px;
+    border: 1px solid #2b3441;
+    background: #161b22;
+    color: #d6dee9;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .whh_btn:active { background: #212a36; }
+
+  .whh_notes { margin-top: 18px; font-size: 12px; line-height: 1.8; color: #8b95a5; }
+  .whh_notes details {
+    margin-top: 8px;
+    background: #161b22;
+    border: 1px solid #232b36;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .whh_notes summary { cursor: pointer; color: #c9d3e0; font-size: 12.5px; }
+  .whh_notes ul { margin: 8px 0 0 16px; }
+  .whh_notes code { color: #ffb37a; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="whh_page">
+  <div class="whh_head">
+    <h1>图片查看器</h1>
+    <p>双指缩放 1x～4x · 双击 1x/2x 切换 · 放大后可拖动</p>
+  </div>
+
+  <div class="whh_hint" id="whh_hint">🔍 双指缩放请用手机打开；电脑上可双击放大，或按住 Ctrl + 滚轮缩放</div>
+
+  <!-- 查看器：overflow:hidden + touch-action:none -->
+  <div class="whh_viewer" id="whh_viewer">
+    <img class="whh_img" id="whh_img" src="../资源/mobile-imgs/zoom-detail.jpg" alt="故宫屋脊细节" draggable="false">
+  </div>
+
+  <div class="whh_bar">
+    <div class="whh_scale" id="whh_scale">100%</div>
+    <button class="whh_btn" id="whh_btnOut">缩小 −</button>
+    <button class="whh_btn" id="whh_btnIn">放大 ＋</button>
+    <button class="whh_btn" id="whh_btnReset">重置</button>
+  </div>
+
+  <div class="whh_notes">
+    <details>
+      <summary>我是怎么保证“缩放不跳”的（准备答辩）</summary>
+      <ul>
+        <li>把图片的变换矩阵固定为 <code>translate(tx,ty) rotate(θ) scale(s)</code>，原点设在图片左上角 <code>transform-origin: 0 0</code>。</li>
+        <li>双指开始时，记录两指中点 <code>M0</code>，并把它反解成“图片内部坐标” <code>q</code>（用缩放/旋转矩阵的逆矩阵）。</li>
+        <li>缩放过程中只改变 s，再用公式 <code>t = M - 变换(q)</code> 反算新的平移量，中点下的那块画面始终停在中点下方，所以不会跳。</li>
+        <li>缩放以两指中点 <code>changedTouches</code> 中点为中心；松手后 <code>clamp()</code> 按内容尺寸限制位移，1x 时强制居中。</li>
+        <li>双指旋转用 <code>Math.atan2</code> 求两指连线的角度差，累加到 <code>θ</code>；缩回 1x 时旋转自动归零。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>提交说明：踩坑记录 + AI 提示词</summary>
+      <ul>
+        <li><b>踩的坑：</b>用 <code>translate + scale</code> 但没做逆矩阵换算，双指缩放时图片会“往左上跑”；另外忘记给容器加 <code>touch-action: none</code>，手机上整页跟着放大。</li>
+        <li><b>解决办法：</b>改用 <code>transform-origin: 0 0</code> + 逆矩阵反解内容坐标，保证缩放锚点固定；容器加 <code>touch-action: none</code> 与 <code>overflow: hidden</code>，双击时 <code>preventDefault</code> 防止页面缩放。</li>
+        <li><b>AI 提示词：</b>“做移动端图片查看器：容器 overflow:hidden、touch-action:none、user-select:none；touchstart 记录单指/双指状态与两指初始距离；touchmove 双指按距离比例缩放 1～4 倍并以两指中点为基准；单指且 scale&gt;1 时拖动、松手限制在边界内；双击在 1x/2x 之间切换带 0.25s 过渡；加双指旋转与缩放比例指示器，变量用 whh_ 前缀。”</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<script>
+const WHH_MIN_SCALE = 1;    // 最小缩放（1x 时刚好看全图）
+const WHH_MAX_SCALE = 4;    // 最大缩放
+const WHH_TAP_MOVE = 8;     // 判定“点击”而非“拖动”的位移上限（px）
+const WHH_TAP_GAP = 300;    // 双击判定时间间隔（ms）
+
+const whh_viewer = document.getElementById("whh_viewer");
+const whh_img = document.getElementById("whh_img");
+const whh_scaleEl = document.getElementById("whh_scale");
+const whh_hintEl = document.getElementById("whh_hint");
+
+let whh_s = 1;              // 当前缩放比例
+let whh_tx = 0;             // 当前横向平移
+let whh_ty = 0;             // 当前纵向平移
+let whh_rot = 0;            // 当前旋转角度
+let whh_baseW = 0;          // 图片在 1x 时的显示宽度
+let whh_baseH = 0;          // 图片在 1x 时的显示高度
+
+// 手势过程状态
+let whh_mode = "";          // "drag" | "pinch" | ""
+let whh_pinch = null;       // 双指开始时的快照
+let whh_lastPoint = { x: 0, y: 0 };
+let whh_tapStart = { x: 0, y: 0, t: 0 };
+let whh_lastTap = 0;
+let whh_lastTapPoint = { x: 0, y: 0 };
+
+// 功能：把屏幕坐标反解为图片内部坐标（逆矩阵：先逆旋转再除缩放）
+function whh_toContent(px, py, s, rot, tx, ty) {
+  const rad = rot * Math.PI / 180;
+  const dx = px - tx;
+  const dy = py - ty;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  return {
+    x: (cos * dx + sin * dy) / s,
+    y: (-sin * dx + cos * dy) / s
+  };
+}
+
+// 功能：把图片内部坐标正向映射为屏幕坐标（用于保证缩放锚点不跳）
+function whh_toScreen(cx, cy, s, rot, tx, ty) {
+  const rad = rot * Math.PI / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  return {
+    x: tx + s * (cos * cx - sin * cy),
+    y: ty + s * (sin * cx + cos * cy)
+  };
+}
+
+// 功能：应用当前变换到图片，并同步缩放比例指示器
+function whh_apply(animate) {
+  whh_img.style.transition = animate ? "transform .25s ease-out" : "none";
+  whh_img.style.transform =
+    `translate3d(${whh_tx}px, ${whh_ty}px, 0) rotate(${whh_rot}deg) scale(${whh_s})`;
+  whh_scaleEl.textContent = Math.round(whh_s * 100) + "%";
+}
+
+// 功能：按容器尺寸与图片比例计算 1x 显示尺寸，并把图片居中
+function whh_layout() {
+  const vw = whh_viewer.clientWidth;
+  const vh = whh_viewer.clientHeight;
+  const nw = whh_img.naturalWidth || 4;
+  const nh = whh_img.naturalHeight || 3;
+  const fit = Math.min(vw / nw, vh / nh);
+
+  whh_baseW = nw * fit;
+  whh_baseH = nh * fit;
+  whh_img.style.width = whh_baseW + "px";
+  whh_img.style.height = whh_baseH + "px";
+
+  whh_s = 1;
+  whh_rot = 0;
+  whh_tx = (vw - whh_baseW) / 2;
+  whh_ty = (vh - whh_baseH) / 2;
+  whh_apply(false);
+}
+
+// 功能：把平移量限制在边界内——内容比容器小就居中，比容器大就不许露白
+function whh_clamp() {
+  const vw = whh_viewer.clientWidth;
+  const vh = whh_viewer.clientHeight;
+  const cw = whh_baseW * whh_s;
+  const ch = whh_baseH * whh_s;
+
+  if (cw <= vw) {
+    whh_tx = (vw - cw) / 2;
+  } else {
+    whh_tx = Math.min(0, Math.max(vw - cw, whh_tx));
+  }
+  if (ch <= vh) {
+    whh_ty = (vh - ch) / 2;
+  } else {
+    whh_ty = Math.min(0, Math.max(vh - ch, whh_ty));
+  }
+}
+
+// 功能：取触摸点相对查看器左上角的坐标
+function whh_pointOf(touch) {
+  const rect = whh_viewer.getBoundingClientRect();
+  return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+}
+
+// 功能：计算两指中点与两指连线角度/距离
+function whh_pinchInfo(t1, t2) {
+  const p1 = whh_pointOf(t1);
+  const p2 = whh_pointOf(t2);
+  return {
+    cx: (p1.x + p2.x) / 2,
+    cy: (p1.y + p2.y) / 2,
+    dist: Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1,
+    angle: Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI
+  };
+}
+
+// 功能：双指手势开始，记录缩放/角度基准并把中点换算成图片内部坐标
+function whh_pinchStart(e) {
+  const info = whh_pinchInfo(e.touches[0], e.touches[1]);
+  const anchor = whh_toContent(info.cx, info.cy, whh_s, whh_rot, whh_tx, whh_ty);
+  whh_pinch = {
+    dist: info.dist,
+    angle: info.angle,
+    scale: whh_s,
+    rot: whh_rot,
+    anchor: anchor
+  };
+  whh_mode = "pinch";
+}
+
+// 功能：双指移动，按距离比例缩放、按角度差旋转，并保持中点画面不动
+function whh_pinchMove(e) {
+  const info = whh_pinchInfo(e.touches[0], e.touches[1]);
+  const ratio = info.dist / whh_pinch.dist;
+
+  whh_s = Math.min(WHH_MAX_SCALE, Math.max(WHH_MIN_SCALE, whh_pinch.scale * ratio));
+  whh_rot = whh_pinch.rot + (info.angle - whh_pinch.angle);
+
+  // 用“锚点固定”反算平移：屏幕点 = t + M·q  →  t = 中点 − M·q
+  const mapped = whh_toScreen(whh_pinch.anchor.x, whh_pinch.anchor.y, whh_s, whh_rot, 0, 0);
+  whh_tx = info.cx - mapped.x;
+  whh_ty = info.cy - mapped.y;
+
+  whh_apply(false);
+}
+
+// 功能：触摸开始，分发到双指缩放或单指拖动
+function whh_onTouchStart(e) {
+  if (e.touches.length === 2) {
+    whh_pinchStart(e);
+    return;
+  }
+  if (e.touches.length === 1) {
+    const p = whh_pointOf(e.touches[0]);
+    whh_mode = whh_s > 1 ? "drag" : "";
+    whh_lastPoint = p;
+    whh_tapStart = { x: p.x, y: p.y, t: Date.now() };
+  }
+}
+
+// 功能：触摸移动，双指缩放或单指拖动
+function whh_onTouchMove(e) {
+  if (e.touches.length === 2) {
+    if (!whh_pinch) whh_pinchStart(e);
+    whh_pinchMove(e);
+    return;
+  }
+  if (e.touches.length === 1 && whh_mode === "drag") {
+    const p = whh_pointOf(e.touches[0]);
+    const dx = p.x - whh_lastPoint.x;
+    const dy = p.y - whh_lastPoint.y;
+    whh_tx += dx;
+    whh_ty += dy;
+    whh_lastPoint = p;
+    whh_apply(false);
+  }
+}
+
+// 功能：触摸结束，收尾手势；判断双击并在 1x/2x 之间切换
+function whh_onTouchEnd(e) {
+  const wasPinch = whh_mode === "pinch";
+
+  if (e.touches.length === 0) {
+    whh_pinch = null;
+
+    if (wasPinch) {
+      // 双指结束后：缩回 1x 时把旋转归零
+      if (whh_s <= 1.02) {
+        whh_s = 1;
+        whh_rot = 0;
+      }
+      whh_clamp();
+      whh_apply(true);
+      whh_mode = "";
+      return;
+    }
+
+    if (whh_mode === "drag") {
+      whh_clamp();
+      whh_apply(true);
+      whh_mode = "";
+      return;
+    }
+
+    // 单指轻点：判断是否是双击
+    const touch = e.changedTouches[0];
+    const p = whh_pointOf(touch);
+    const moved = Math.hypot(p.x - whh_tapStart.x, p.y - whh_tapStart.y);
+    const isTap = moved < WHH_TAP_MOVE && Date.now() - whh_tapStart.t < 260;
+
+    if (isTap) {
+      const now = Date.now();
+      if (now - whh_lastTap < WHH_TAP_GAP) {
+        whh_toggleZoom(p);
+        whh_lastTap = 0;
+      } else {
+        whh_lastTap = now;
+        whh_lastTapPoint = p;
+      }
+    }
+  }
+}
+
+// 功能：双击在 1x 与 2x 之间切换，并以双击点为中心放大
+function whh_toggleZoom(point) {
+  const target = whh_s > 1.05 ? 1 : 2;
+
+  if (target === 1) {
+    whh_s = 1;
+    whh_rot = 0;
+    whh_tx = (whh_viewer.clientWidth - whh_baseW) / 2;
+    whh_ty = (whh_viewer.clientHeight - whh_baseH) / 2;
+    whh_apply(true);
+    return;
+  }
+
+  const anchor = whh_toContent(point.x, point.y, whh_s, whh_rot, whh_tx, whh_ty);
+  whh_s = target;
+  const mapped = whh_toScreen(anchor.x, anchor.y, whh_s, whh_rot, 0, 0);
+  whh_tx = point.x - mapped.x;
+  whh_ty = point.y - mapped.y;
+
+  whh_clamp();
+  whh_apply(true);
+}
+
+// 功能：点击按钮按固定步长缩放，以容器中心为锚点
+function whh_zoomBy(step) {
+  const vw = whh_viewer.clientWidth;
+  const vh = whh_viewer.clientHeight;
+  const center = { x: vw / 2, y: vh / 2 };
+  const anchor = whh_toContent(center.x, center.y, whh_s, whh_rot, whh_tx, whh_ty);
+
+  whh_s = Math.min(WHH_MAX_SCALE, Math.max(WHH_MIN_SCALE, whh_s + step));
+  if (whh_s <= 1) whh_rot = 0;
+
+  const mapped = whh_toScreen(anchor.x, anchor.y, whh_s, whh_rot, 0, 0);
+  whh_tx = center.x - mapped.x;
+  whh_ty = center.y - mapped.y;
+
+  whh_clamp();
+  whh_apply(true);
+}
+
+// 功能：电脑端按住 Ctrl + 滚轮缩放，方便没有触屏时测试
+function whh_onWheel(e) {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  whh_zoomBy(e.deltaY < 0 ? 0.25 : -0.25);
+}
+
+// 功能：检测当前设备是否支持触摸，不支持时给出提示
+function whh_checkTouch() {
+  const touchable = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+  if (!touchable) {
+    whh_hintEl.textContent = "💻 当前是电脑环境：双击放大 / Ctrl + 滚轮缩放；真机双指缩放请用手机打开";
+    whh_img.style.cursor = "zoom-in";
+  }
+}
+
+// 功能：初始化，绑定事件并首次布局
+function whh_init() {
+  if (whh_img.complete && whh_img.naturalWidth) {
+    whh_layout();
+  } else {
+    whh_img.addEventListener("load", whh_layout);
+  }
+
+  whh_viewer.addEventListener("touchstart", whh_onTouchStart, { passive: true });
+  whh_viewer.addEventListener("touchmove", whh_onTouchMove, { passive: true });
+  whh_viewer.addEventListener("touchend", whh_onTouchEnd, { passive: true });
+  whh_viewer.addEventListener("touchcancel", whh_onTouchEnd, { passive: true });
+  whh_viewer.addEventListener("wheel", whh_onWheel, { passive: false });
+  whh_viewer.addEventListener("dblclick", (e) => {
+    e.preventDefault();
+    const p = whh_pointOf(e);
+    whh_toggleZoom(p);
+  });
+
+  document.getElementById("whh_btnIn").addEventListener("click", () => whh_zoomBy(0.5));
+  document.getElementById("whh_btnOut").addEventListener("click", () => whh_zoomBy(-0.5));
+  document.getElementById("whh_btnReset").addEventListener("click", whh_layout);
+  window.addEventListener("resize", whh_layout);
+
+  whh_checkTouch();
+}
+
+whh_init();
+</script>
+</body>
+</html>

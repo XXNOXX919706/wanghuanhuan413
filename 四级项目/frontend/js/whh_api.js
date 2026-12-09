@@ -65,14 +65,23 @@ function whhSetAuth(token, user) {
   localStorage.setItem(whhUserKey, JSON.stringify(user));
 }
 
+// 功能：把旧登录态里根目录图片路径（./xxx.jpg）兼容为新目录（./images/xxx.jpg）
+function whhNormalizeImage(src) {
+  return typeof src === 'string' && /^\.\/[^/]+\.(jpg|jpeg|png|gif|webp)$/i.test(src) ? './images/' + src.slice(2) : src;
+}
+
+// 功能：从本地存储读取当前登录用户并修正头像路径
 function whhGetUser() {
   try {
-    return JSON.parse(localStorage.getItem(whhUserKey) || 'null');
+    const whhUser = JSON.parse(localStorage.getItem(whhUserKey) || 'null');
+    if (whhUser && whhUser.avatar) whhUser.avatar = whhNormalizeImage(whhUser.avatar);
+    return whhUser;
   } catch (err) {
     return null;
   }
 }
 
+// 功能：清除本地保存的 token 与用户信息，退出登录态
 function whhClearAuth() {
   localStorage.removeItem(whhTokenKey);
   localStorage.removeItem(whhUserKey);
@@ -87,6 +96,18 @@ function whhRequireLogin() {
   }
   return true;
 }
+
+// 功能：管理员账号访问阅读端页面时自动跳转后台，避免前台与后台混用
+function whhGuardReaderPage() {
+  const whhPage = decodeURIComponent(location.pathname.split('/').pop() || '');
+  const whhReaderPages = ['index.html', '2.category.html', '3.rank.html', '4.comic_detail.html', '4.mine.html', '5. read.html', '6. search.html'];
+  if (!whhReaderPages.includes(whhPage)) return;
+  const whhUser = whhGetUser();
+  if (whhUser && whhUser.role === 'admin' && localStorage.getItem(whhTokenKey)) {
+    location.replace('./8.%20admin.html');
+  }
+}
+whhGuardReaderPage();
 
 // HTML 转义，避免渲染脏数据
 function whhEscape(text) {

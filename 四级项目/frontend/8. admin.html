@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>腾讯动漫-后台管理</title>
     <link rel="stylesheet" href="./css/whh_admin.css">
-    <!-- 姓名：王欢欢 学号：24002120413 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：PC 后台管理
+    -->
 </head>
 <body class="whh_admin_body">
     <!-- PC 端左侧导航 -->
@@ -35,7 +40,6 @@
             </button>
         </nav>
         <div class="whh_admin_sidebar_foot">
-            <a href="./index.html" class="whh_admin_side_link">← 返回前台</a>
             <button type="button" class="whh_admin_side_link" id="whh_admin_logout">退出登录</button>
         </div>
     </aside>
@@ -168,7 +172,7 @@
             <input type="hidden" id="whh_comic_id">
             <div class="whh_field"><label>漫画名称</label><input id="whh_comic_title"></div>
             <div class="whh_field"><label>作者</label><input id="whh_comic_author"></div>
-            <div class="whh_field"><label>封面文件名</label><input id="whh_comic_cover" placeholder="./1.lp翅膀.jpg"></div>
+            <div class="whh_field"><label>封面文件名</label><input id="whh_comic_cover" placeholder="./images/1.lp翅膀.jpg"></div>
             <div class="whh_field"><label>分类</label><select id="whh_comic_category"></select></div>
             <div class="whh_field"><label>标签（用 / 分隔）</label><input id="whh_comic_tags"></div>
             <div class="whh_field"><label>状态</label>
@@ -194,7 +198,7 @@
             <h3>编辑用户</h3>
             <input type="hidden" id="whh_user_id">
             <div class="whh_field"><label>昵称</label><input id="whh_user_nickname"></div>
-            <div class="whh_field"><label>头像路径</label><input id="whh_user_avatar" placeholder="./1.lp翅膀.jpg"></div>
+            <div class="whh_field"><label>头像路径</label><input id="whh_user_avatar" placeholder="./images/1.lp翅膀.jpg"></div>
             <div class="whh_field"><label>角色</label>
                 <select id="whh_user_role">
                     <option value="user">普通用户</option>
@@ -222,7 +226,7 @@
             <div class="whh_field"><label>名称</label><input id="whh_quick_label"></div>
             <div class="whh_field">
                 <label>图片路径</label>
-                <input id="whh_quick_image" placeholder="./1.lp翅膀.jpg">
+                <input id="whh_quick_image" placeholder="./images/1.lp翅膀.jpg">
                 <input type="file" id="whh_quick_file" accept="image/*" style="margin-top:8px">
                 <p class="whh_admin_tip" style="margin:6px 0 0">可直接选择本地图片上传，上传后自动替换图片路径</p>
             </div>
@@ -252,7 +256,7 @@
             <div class="whh_field"><label>名称</label><input id="whh_site_label"></div>
             <div class="whh_field">
                 <label>图片路径</label>
-                <input id="whh_site_image" placeholder="./1.lp翅膀.jpg">
+                <input id="whh_site_image" placeholder="./images/1.lp翅膀.jpg">
                 <input type="file" id="whh_site_file" accept="image/*" style="margin-top:8px">
                 <p class="whh_admin_tip" style="margin:6px 0 0">可直接选择本地图片上传，上传后自动替换图片路径</p>
             </div>

@@ -13,10 +13,12 @@
   let whhChartCategory = null;
   let whhChartWeek = null;
 
+  // 功能：转义 HTML 特殊字符，防止表格内容被当作标签解析
   function whhEsc(text) {
     return whhEscape(text);
   }
 
+  // 功能：把接口返回的时间字符串裁剪为年月日时分显示
   function whhDate(value) {
     return value ? String(value).replace('T', ' ').slice(0, 16) : '';
   }
@@ -109,6 +111,7 @@
     });
   }
 
+  // 功能：按关键词和页码请求漫画列表，渲染表格与分页条
   async function whhLoadComics(page) {
     const kw = document.getElementById('whh_comic_kw').value.trim();
     const data = await whhRequest(`/admin/comics?page=${page || 1}&size=8&kw=${encodeURIComponent(kw)}`);
@@ -116,12 +119,14 @@
     whhRenderPager(document.getElementById('whh_comic_pager'), data.page, data.total, data.size, whhLoadComics);
   }
 
+  // 功能：把分类数据填充到漫画表单的分类下拉框
   function whhFillCategorySelect() {
     document.getElementById('whh_comic_category').innerHTML = whhCategories.map(item =>
       `<option value="${item.id}">${whhEsc(item.name)}</option>`
     ).join('');
   }
 
+  // 功能：打开漫画新增或编辑弹窗并回填该漫画的字段
   function whhOpenComicModal(id) {
     const modal = document.getElementById('whh_comic_modal');
     const isEdit = !!id;
@@ -130,7 +135,7 @@
     document.getElementById('whh_comic_id').value = isEdit ? id : '';
     document.getElementById('whh_comic_title').value = whhItem.title || '';
     document.getElementById('whh_comic_author').value = whhItem.author || '';
-    document.getElementById('whh_comic_cover').value = whhItem.cover || './1.lp翅膀.jpg';
+    document.getElementById('whh_comic_cover').value = whhItem.cover || './images/1.lp翅膀.jpg';
     document.getElementById('whh_comic_category').value = whhItem.categoryId || (whhCategories[0] && whhCategories[0].id) || '';
     document.getElementById('whh_comic_tags').value = whhItem.tags || '';
     document.getElementById('whh_comic_status').value = whhItem.status || 'ongoing';
@@ -141,6 +146,7 @@
     modal.style.display = 'flex';
   }
 
+  // 功能：读取漫画表单校验后新增或更新，并刷新列表与统计
   async function whhSaveComic() {
     const id = document.getElementById('whh_comic_id').value;
     const body = {
@@ -217,6 +223,7 @@
     whhRenderPager(document.getElementById('whh_user_pager'), data.page, data.total, data.size, whhLoadUsers);
   }
 
+  // 功能：校验用户弹窗表单的昵称后提交更新并刷新列表
   async function whhSaveUser() {
     const id = document.getElementById('whh_user_id').value;
     const body = {
@@ -269,6 +276,7 @@
   // ========= 首页入口管理 =========
   let whhQuickCache = [];
 
+  // 功能：请求首页快捷入口列表并渲染到管理表格
   async function whhLoadQuick() {
     const data = await whhRequest('/admin/quick-entries');
     whhQuickCache = data || [];
@@ -290,6 +298,7 @@
     });
   }
 
+  // 功能：打开首页入口编辑弹窗并回填名称、图片与链接
   function whhOpenQuickModal(id) {
     const item = whhQuickCache.find(row => row.id === id);
     if (!item) return;
@@ -303,6 +312,7 @@
     document.getElementById('whh_quick_modal').style.display = 'flex';
   }
 
+  // 功能：校验首页入口表单后提交保存并重新加载列表
   async function whhSaveQuick() {
     const id = document.getElementById('whh_quick_id').value;
     const body = {
@@ -325,6 +335,7 @@
     }
   }
 
+  // 功能：上传选中的入口图片并回填图片地址与预览
   async function whhUploadQuickImage(file) {
     const whhForm = new FormData();
     whhForm.append('file', file);
@@ -341,6 +352,7 @@
   // ========= 站点图片管理 =========
   let whhSiteCache = [];
 
+  // 功能：获取站点图片配置列表并渲染到管理表格
   async function whhLoadSiteImages() {
     const data = await whhRequest('/admin/site-images');
     whhSiteCache = data || [];
@@ -361,6 +373,7 @@
     });
   }
 
+  // 功能：打开站点图片编辑弹窗并回填键名、名称与路径
   function whhOpenSiteModal(key) {
     const item = whhSiteCache.find(row => row.imgKey === key);
     if (!item) return;
@@ -372,6 +385,7 @@
     document.getElementById('whh_site_modal').style.display = 'flex';
   }
 
+  // 功能：校验站点图片名称与路径后提交保存并刷新列表
   async function whhSaveSiteImage() {
     const key = document.getElementById('whh_site_key').value;
     const body = {
@@ -395,6 +409,7 @@
     }
   }
 
+  // 功能：上传站点图片文件并更新路径输入框与预览图
   async function whhUploadSiteImage(file) {
     const whhForm = new FormData();
     whhForm.append('file', file);
@@ -492,7 +507,8 @@
     try {
       const whhMe = await whhRequest('/auth/me');
       if (whhMe.role !== 'admin') {
-        whhLoading.innerText = '当前账号无后台权限，请使用管理员账号 admin / admin123 登录';
+        whhLoading.innerText = '当前账号无后台权限，正在返回阅读端...';
+        setTimeout(() => location.replace('./index.html'), 800);
         return;
       }
       whhLoading.style.display = 'none';

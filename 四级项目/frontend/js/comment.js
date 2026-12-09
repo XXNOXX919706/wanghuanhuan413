@@ -1,3 +1,9 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-11-27 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 评论情感分析页面逻辑：结果渲染、JSON 展开与低置信度提示
+ */
 // 评论情感分析页（Harness Engineering）
 (function () {
   const { requestJson, escapeHtml, log } = window.whhAi;
@@ -23,24 +29,29 @@
   const SENTIMENT_TEXT = { positive: '正面', neutral: '中性', negative: '负面' };
   const POLARITY_TEXT = { positive: '正面', neutral: '中性', negative: '负面' };
 
+  // 功能：同步评论输入框的字数统计显示
   function updateCount() {
     countLabel.textContent = `${commentInput.value.length} / 2000`;
   }
 
+  // 功能：更新评论分析页的状态提示文字
   function setStatus(text) {
     statusLabel.textContent = text || '';
   }
 
+  // 功能：切换分析按钮的禁用状态与按钮文案
   function setLoading(loading) {
     runButton.disabled = loading;
     runButton.textContent = loading ? '分析中...' : '开始分析';
   }
 
+  // 功能：生成单个评价维度的极性彩色标签 HTML
   function polarityTag(polarity) {
     const key = POLARITY_TEXT[polarity] ? polarity : 'neutral';
     return `<span class="whh_polarity whh_polarity_${key}">${POLARITY_TEXT[key]}</span>`;
   }
 
+  // 功能：把分析结果渲染到情感、维度、实体等区域
   function render(data) {
     const sentiment = SENTIMENT_TEXT[data.sentiment] ? data.sentiment : 'neutral';
     const score = Math.max(0, Math.min(100, Number(data.score) || 0));
@@ -90,6 +101,7 @@
     rawBox.textContent = JSON.stringify(data, null, 2);
   }
 
+  // 功能：提交评论到情感分析接口并展示返回结果
   async function analyze() {
     const comment = commentInput.value.trim();
     if (!comment) {

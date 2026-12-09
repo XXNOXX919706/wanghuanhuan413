@@ -1,3 +1,9 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-11-27 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * RAG 知识库页面逻辑：文档上传、列表与引用问答
+ */
 (function () {
   const { log, escapeHtml, renderMarkdown, requestJson, formatSize } = window.whhAi;
 
@@ -26,10 +32,12 @@
     failed: 'whh_tag_fail'
   };
 
+  // 功能：更新知识库上传区域的状态提示文字
   function setStatus(text) {
     whh_el.status.textContent = text;
   }
 
+  // 功能：拉取知识库文档列表并按解析状态渲染每一项
   async function loadList() {
     try {
       const list = await requestJson('/api/kb/list');
@@ -59,6 +67,7 @@
     }
   }
 
+  // 功能：校验文件后用 XHR 上传到知识库并显示解析进度
   function uploadFile() {
     const file = whh_el.file.files[0];
     if (!file) {
@@ -119,6 +128,7 @@
     xhr.send(form);
   }
 
+  // 功能：把问题提交给 RAG 接口并渲染回答与引用来源
   async function askQuestion() {
     const question = whh_el.question.value.trim();
     if (!question) {

@@ -1,3 +1,9 @@
+/**
+ * 姓名：王欢欢 | 学号：24002120413 |
+ * 时间：2026-11-27 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 多模态识别页面逻辑：OCR、图像识别与语音识别
+ */
 (function () {
   const { log, escapeHtml, requestJson } = window.whhAi;
 
@@ -12,6 +18,7 @@
     });
   });
 
+  // 功能：为文件框绑定选择后即时预览图片或音频
   function bindPreview(inputId, previewId, mediaId, type) {
     const input = document.getElementById(inputId);
     const preview = document.getElementById(previewId);
@@ -32,6 +39,7 @@
   bindPreview('whh_vision_file', 'whh_vision_preview', 'whh_vision_img', 'image');
   bindPreview('whh_asr_file', 'whh_asr_preview', 'whh_asr_audio', 'audio');
 
+  // 功能：把所选文件以表单形式提交到指定识别接口
   async function uploadTo(url, inputId, statusEl) {
     const input = document.getElementById(inputId);
     const file = input.files[0];

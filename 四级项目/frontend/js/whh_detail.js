@@ -12,6 +12,7 @@
 
   const whhFavKey = 'whh_favorites';
 
+  // 功能：判断当前漫画是否已被本地收藏
   function whhIsFav() {
     try {
       return JSON.parse(localStorage.getItem(whhFavKey) || '[]').includes(whhId);
@@ -20,6 +21,7 @@
     }
   }
 
+  // 功能：切换当前漫画收藏状态并写回本地存储
   function whhToggleFav() {
     let list;
     try {
@@ -36,11 +38,13 @@
     return list.includes(whhId);
   }
 
+  // 功能：把接口时间字符串裁剪为年月日时分格式
   function whhFormatDate(value) {
     if (!value) return '';
     return String(value).replace('T', ' ').slice(0, 16);
   }
 
+  // 功能：根据详情数据拼装页面结构并绑定交互事件
   function whhRender(data) {
     const whhComic = data.comic;
     const whhLogged = !!localStorage.getItem('whh_token');
@@ -248,6 +252,7 @@
     }
   }
 
+  // 功能：请求漫画详情接口并把结果交给渲染函数
   function whhLoad() {
     whhRequest(`/comics/${whhId}`)
       .then(data => whhRender(data))

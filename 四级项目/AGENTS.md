@@ -20,7 +20,7 @@
 │   ├── css/
 │   ├── js/
 │   ├── data/                 # 页面静态 JSON 数据
-│   └── *.jpg
+│   └── images/               # 漫画封面、我的页/阅读页图片与后台上传图
 ├── backend/                  # 后端：Node.js + Express
 │   ├── server.js             # 入口，端口与静态托管
 │   ├── db.js                 # MySQL 连接池与建表
@@ -34,8 +34,7 @@
 ├── .gitignore
 ├── AGENTS.md
 ├── README.md
-├── whh_prompt.md             # 个人提示词记录
-└── yuanlei_prompt.md         # 课程要求的提示词记录
+└── whh_prompt.md             # 提示词总记录（含全部对话）
 ```
 
 ## 3. 编码约定
@@ -86,5 +85,5 @@ npm start
 
 - 新增或修改接口后，必须更新 `backend/yuan_interface.md`。
 - 修改表结构或测试数据后，必须同步 `backend/yuan_database.md` 与 `backend/sql/*.sql`。
-- 每次向 AI 发出开发指令后，向 `yuanlei_prompt.md` 追加：时间 | 提示词全文 | 大模型名称。
+- 每次向 AI 发出开发指令后，向 `whh_prompt.md` 追加：时间 | 提示词全文 | 大模型名称。
 - 功能、启动方式、配置项发生变化时，更新 `README.md`。

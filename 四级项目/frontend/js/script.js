@@ -12,12 +12,14 @@ window.onload = function () {
   const totalBanner = 3;
   let bannerTimer;
 
+  // 功能：切换到指定索引的轮播图并同步圆点高亮
   function setBanner(idx) {
     bannerIndex = idx;
     if (bannerList) bannerList.style.transform = `translateX(-${bannerIndex * 100}%)`;
     dots.forEach(d => d.classList.remove('active'));
     if (dots[bannerIndex]) dots[bannerIndex].classList.add('active');
   }
+  // 功能：启动定时器让首页轮播图每三秒自动切换
   function autoBanner() {
     bannerTimer = setInterval(() => {
       bannerIndex = (bannerIndex + 1) % totalBanner;
@@ -89,6 +91,7 @@ window.onload = function () {
     let currentTag = '';
     let allComics = [];
 
+    // 功能：按当前选中标签筛选并渲染分类页漫画网格
     function renderComics() {
       const list = currentTag
         ? allComics.filter(item => String(item.tags || '').indexOf(currentTag) > -1)
@@ -103,6 +106,7 @@ window.onload = function () {
         : '<p class="whh_empty">该分类下暂无漫画</p>';
     }
 
+    // 功能：汇总全部漫画标签并渲染可点击的筛选标签
     function renderTags() {
       const tags = [];
       allComics.forEach(item => {
@@ -125,6 +129,7 @@ window.onload = function () {
       });
     }
 
+    // 功能：按分类与排序请求接口并刷新分类页列表
     function loadComics() {
       const query = `/comics?page=1&size=30&sort=${currentSort}${currentCategory ? '&categoryId=' + currentCategory : ''}`;
       whhRequest(query)
@@ -202,10 +207,12 @@ window.onload = function () {
     function buildRankList() {
       const base = rankComics.slice().sort((a, b) => (b.views || 0) - (a.views || 0));
       if (!base.length) return [];
+      // 功能：按分类与榜单周期计算排名起始偏移量
       const offset = (rankCategory + rankPeriod * 3) % base.length;
       return base.slice(offset).concat(base.slice(0, offset));
     }
 
+    // 功能：渲染排行榜左侧分类列表并绑定切换事件
     function renderRankSide() {
       rankSide.innerHTML = rankNames.map((name, index) =>
         `<div class="whh_rank_side_item${index === rankCategory ? ' active' : ''}" data-index="${index}">${name}</div>`
@@ -219,6 +226,7 @@ window.onload = function () {
       });
     }
 
+    // 功能：渲染当前榜单的榜一背景与完整排名列表
     function renderRankList() {
       const list = buildRankList();
       const first = list[0];
@@ -302,6 +310,7 @@ window.onload = function () {
 
     // 搜索记录
     const historyKey = 'whh_search_history';
+    // 功能：从本地存储读取搜索历史关键词数组
     function readHistory() {
       try {
         return JSON.parse(localStorage.getItem(historyKey) || '[]');
@@ -309,6 +318,7 @@ window.onload = function () {
         return [];
       }
     }
+    // 功能：把搜索关键词去重后存入历史并限制十条
     function saveHistory(kw) {
       let list = readHistory().filter(item => item !== kw);
       list.unshift(kw);
@@ -316,6 +326,7 @@ window.onload = function () {
       localStorage.setItem(historyKey, JSON.stringify(list));
       renderHistory();
     }
+    // 功能：渲染搜索历史标签并绑定点击再次搜索
     function renderHistory() {
       if (!historyBlock || !historyBox) return;
       const list = readHistory();
@@ -339,11 +350,13 @@ window.onload = function () {
 
     // 搜索框下方的半透明联想词条
     let suggestTimer = null;
+    // 功能：关闭搜索联想下拉框并清空其中内容
     function hideSuggest() {
       if (!suggestBox) return;
       suggestBox.classList.remove('open');
       suggestBox.innerHTML = '';
     }
+    // 功能：渲染搜索联想词条列表并绑定选中搜索
     function renderSuggest(list) {
       if (!suggestBox) return;
       if (!list.length) {
@@ -366,6 +379,7 @@ window.onload = function () {
         };
       });
     }
+    // 功能：按关键词请求联想词条数据并渲染下拉框
     function requestSuggest(kw) {
       whhRequest('/comics?page=1&size=8&kw=' + encodeURIComponent(kw))
         .then(data => renderSuggest(data.list || []))
@@ -391,10 +405,12 @@ window.onload = function () {
       if (inputWrap && !inputWrap.contains(e.target)) hideSuggest();
     });
 
+    // 功能：截取漫画前两个标签拼接成展示文字
     function whhSearchTags(tags) {
       return String(tags || '').split('/').map(t => t.trim()).filter(Boolean).slice(0, 2).join(' ');
     }
 
+    // 功能：渲染搜索页榜单条目并标注前三名序号
     function renderRank(box, list) {
       box.innerHTML = list.map((item, index) => {
         const no = index + 1;
@@ -420,6 +436,7 @@ window.onload = function () {
       return list;
     }
 
+    // 功能：请求搜索榜与热度榜数据并填充两栏榜单
     function loadBoards() {
       Promise.all([
         whhRequest('/comics?page=1&size=12&sort=hot'),
@@ -436,6 +453,7 @@ window.onload = function () {
       });
     }
 
+    // 功能：加载分类名称作为搜索发现的快捷词条
     function loadChips() {
       whhRequest('/categories').then(list => {
         chipsBox.innerHTML = (list || []).slice(0, 6).map(item =>
@@ -450,6 +468,7 @@ window.onload = function () {
       }).catch(err => console.error('[搜索发现加载失败]', err));
     }
 
+    // 功能：切换搜索页的发现态与结果态显示
     function showSearchMode(on) {
       discoverBox.style.display = on ? 'none' : '';
       historyBlock.style.display = on ? 'none' : (readHistory().length ? '' : 'none');
@@ -464,6 +483,7 @@ window.onload = function () {
     let whhDragStartX = 0;
     let whhDragStartLeft = 0;
 
+    // 功能：根据横向滚动位置刷新自定义滚动条滑块
     function updateScrollThumb() {
       if (!boardsBox || !scrollbar || !scrollThumb) return;
       const max = boardsBox.scrollWidth - boardsBox.clientWidth;
@@ -475,6 +495,7 @@ window.onload = function () {
       const trackW = scrollbar.clientWidth;
       const thumbW = Math.max(38, trackW * boardsBox.clientWidth / boardsBox.scrollWidth);
       scrollThumb.style.width = thumbW + 'px';
+      // 功能：按滚动比例计算滑块的水平偏移距离
       const left = (boardsBox.scrollLeft / max) * (trackW - thumbW);
       scrollThumb.style.transform = 'translateX(' + left + 'px)';
     }
@@ -513,6 +534,7 @@ window.onload = function () {
       });
     }
 
+    // 功能：按关键词与页码请求搜索并渲染结果与分页
     function doSearch(kw, page) {
       if (!kw) return;
       if (!page || page === 1) saveHistory(kw);
@@ -594,7 +616,6 @@ window.onload = function () {
 
       mineAuth.innerHTML = `
         <div class="whh_mine_actions">
-          ${user.role === 'admin' ? '<a class="whh_btn" href="./8.%20admin.html">进入后台管理</a>' : ''}
           <button class="whh_btn whh_btn--ghost" id="whh_logout_btn">退出登录</button>
         </div>
       `;

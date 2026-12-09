@@ -8,6 +8,13 @@
   const whhUserPattern = /^[A-Za-z0-9_]{4,20}$/;
   const whhEmailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
+  // 管理员已登录时直接进入后台，不再停留在登录页
+  const whhCurrentUser = whhGetUser();
+  if (whhCurrentUser && whhCurrentUser.role === 'admin' && localStorage.getItem(whhTokenKey)) {
+    location.replace('./8.%20admin.html');
+  }
+
+  // 功能：把校验提示写入指定元素并返回是否通过
   function whhTip(id, text) {
     const el = document.getElementById(id);
     if (el) el.innerText = text || '';
@@ -45,10 +52,12 @@
         msgBox.innerText = '登录成功，正在跳转...';
 
         const whhRedirect = new URLSearchParams(location.search).get('redirect');
-        if (whhRedirect) {
+        if (whhData.user.role === 'admin') {
+          location.href = './8.%20admin.html';
+        } else if (whhRedirect && !/admin/i.test(decodeURIComponent(whhRedirect))) {
           location.href = decodeURIComponent(whhRedirect);
         } else {
-          location.href = whhData.user.role === 'admin' ? './8.%20admin.html' : './index.html';
+          location.href = './index.html';
         }
       } catch (err) {
         msgBox.style.color = '#e8436a';
