@@ -118,7 +118,7 @@ GitHub Pages 静态演示版（内置数据库导出的漫画数据，不含后�
 - 登录、注册、发表评论、后台管理需要本地启动后端（见下方快速开始）
 - 演示版源码位于仓库 `main` 分支，开发代码位于 `master` 分支
 
-## 四、快速开始
+## 五、快速开始
 
 ### 1. 配置环境变量
 
@@ -177,7 +177,7 @@ npm start
 
 在启动终端按 `Ctrl + C`。
 
-## 五、接口概览
+## 六、接口概览
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
@@ -220,7 +220,7 @@ npm start
 { "code": 0, "msg": "ok", "data": {} }
 ```
 
-## 六、数据库
+## 七、数据库
 
 - 库名：`comic_ai`
 - 表：`session`、`message`、`kb_document`、`kb_chunk`、`media_record`
@@ -229,7 +229,7 @@ npm start
 - 测试数据：[backend/sql/seed.sql](backend/sql/seed.sql)（15 条）、`whh_init.sql`（40 条）
 - 详细说明：[backend/yuan_database.md](backend/yuan_database.md)
 
-## 七、上下文管理与提示词
+## 八、上下文管理与提示词
 
 - 系统提示词位于 `backend/routes/ai.js` 的 `CHAT_SYSTEM_PROMPT`，明确角色、任务、约束与输出格式。
 - 每次聊天先落库用户消息，再读取历史；当估算 Token 超过 `CHAT_TOKEN_BUDGET` 时，把较早消息压缩为摘要写入 `session.summary`，只保留最近 `CHAT_KEEP_ROUNDS` 轮。
@@ -238,14 +238,14 @@ npm start
 - 图像识别要求模型只返回 JSON，后端执行解析、字段与类型校验，低置信度标记人工复核。
 - 终端会打印「发送给 LLM 的提示词」与「LLM 返回内容」，便于实验取证。
 
-## 八、安全与提交要求
+## 九、安全与提交要求
 
 - API Key 与数据库密码只保存在 `backend/.env`，该文件已被 `.gitignore` 排除。
 - 前端与静态资源中不包含任何密钥。
 - 提交前删除 `node_modules` 与 `backend/uploads` 中的临时文件。
 - 源码压缩包与实验报告按「学号-姓名」命名。
 
-## 九、注意事项
+## 十、注意事项
 
 1. **端口**：指导书示例为 8325（学号后三位），按你的学号 24002120413 推导为 **8413**；若教师另有规定，请修改 `.env` 中的 `PORT`。
 2. **模型可用性**：视觉与语音模型需要在硅基流动控制台确认已开通；如名称变化，仅需修改 `.env`，无需改代码。
