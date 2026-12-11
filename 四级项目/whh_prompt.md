@@ -993,3 +993,11 @@ Trae 打开文件夹，进入用户根目录
 - 提示词：所有漫画信息是后端统一管理吗现在？这是你说的在漫画管理里面改，我没看到在哪改啊
 - 处理：漫画数据（标题、作者、封面、分类、标签、状态、阅读量、点赞量、推荐、简介）与章节均存于 MySQL，全部由 `/api` 提供；后台「漫画管理」编辑弹窗原本只能手填封面路径，现新增封面文件选择与预览，后端增加 `POST /api/admin/comics/upload`（multer，保存到 `frontend/images/whh_comic/`），上传后自动回填路径与预览。
 - 验证：上传返回 `./images/whh_comic/comic_xxx.jpg` 且可访问；临时把 12 号漫画封面替换为该图，`/api/comics/12` 立即返回新封面，随后恢复原图；后台弹窗封面选择框与预览显示正常，控制台无 error。
+
+### 63. 发布 GitHub Pages 在线演示并给出可访问链接
+
+- 时间：2026-12-11
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词：帮我上传到github，并且给我一个可以访问的链接
+- 处理：代码已同步至 master；将 frontend 复制为静态演示站点，导出 `whh_comic`、`whh_chapter`、`whh_category`、`whh_quick_entry`、`whh_site_image`、`whh_comment` 数据为 `whh_demo_data.js`，新增 `whh_demo.js` 在页面加载前拦截 `/api` 请求并返回内置数据，保证无后端也能展示漫画内容；发布到 GitHub Pages（main 分支），旧 main 已备份为 `main-backup` 分支。
+- 验证：本地 8420 预览与线上 https://xxnoxx919706.github.io/wanghuanhuan413/ 均实测通过——轮播图、6 个快捷入口、6 张漫画卡片、详情页标题正常，控制台无 Failed to fetch 与 Mixed Content 错误。
