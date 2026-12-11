@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="./js/whh_demo_data.js"></script>
+<script src="./js/whh_demo.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>腾讯动漫-知识库问答</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/ai.css">
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：知识库问答页
+    -->
+</head>
+<body class="whh_wide">
+    <header class="wang_header">
+        <div class="wang_header_box">
+            <a href="./index.html" class="wang_back_icon">←</a>
+            <h1 class="wang_header_title">知识库问答</h1>
+            <span class="whh_header_btn"></span>
+        </div>
+    </header>
+
+    <main class="whh_ai_main">
+        <section class="whh_ai_card">
+            <h2>上传知识库文件</h2>
+            <p class="whh_muted">支持 PDF / TXT / MD，单文件不超过 10MB。上传后会自动解析、切分并向量化。</p>
+            <div class="whh_row" style="margin-top:10px">
+                <input id="whh_kb_file" type="file" accept=".pdf,.txt,.md" class="whh_input" style="flex:1">
+                <button id="whh_kb_upload" class="whh_btn whh_btn_primary" type="button">上传并解析</button>
+            </div>
+            <div class="whh_progress"><div id="whh_kb_progress_bar" class="whh_progress_bar"></div></div>
+            <div id="whh_kb_status" class="whh_muted">尚未选择文件</div>
+        </section>
+
+        <section class="whh_ai_card">
+            <h2>我的知识库</h2>
+            <div id="whh_kb_list" class="whh_kb_list">加载中...</div>
+        </section>
+
+        <section class="whh_ai_card">
+            <h2>基于知识库提问</h2>
+            <textarea id="whh_kb_question" class="whh_textarea" placeholder="例如：这部漫画的主要角色有哪些？"></textarea>
+            <div class="whh_row" style="margin-top:8px">
+                <button id="whh_kb_ask" class="whh_btn whh_btn_primary" type="button">提问</button>
+                <span id="whh_kb_ask_status" class="whh_muted"></span>
+            </div>
+            <div id="whh_kb_answer" class="whh_result" style="display:none"></div>
+            <div id="whh_kb_sources"></div>
+        </section>
+    </main>
+
+    <script src="./js/ai-common.js"></script>
+    <script src="./js/kb.js"></script>
+</body>
+</html>

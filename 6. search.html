@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="./js/whh_demo_data.js"></script>
+<script src="./js/whh_demo.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>搜索漫画</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/whh_pages.css">
+    <link rel="stylesheet" href="./css/whh_search.css">
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：搜索页
+    -->
+</head>
+<body class="whh_search_page">
+    <!-- 搜索页顶部：返回 + 搜索框 + 搜索 -->
+    <header class="whh_search_header">
+        <button type="button" class="whh_search_back" id="wang_back_search" aria-label="返回">‹</button>
+        <div class="whh_search_input_wrap">
+            <label class="whh_search_bar">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input id="wang_search_input" type="text" placeholder="搜索漫画" autocomplete="off">
+            </label>
+            <div class="whh_search_suggest" id="whh_search_suggest"></div>
+        </div>
+        <button type="button" class="whh_search_submit" id="wang_search_submit">搜索</button>
+    </header>
+
+    <main class="whh_search_main">
+        <!-- 搜索记录 -->
+        <section class="whh_search_history" id="whh_search_history_block" style="display:none">
+            <div class="whh_search_history_head">
+                <h2 class="whh_search_heading">搜索记录</h2>
+                <button type="button" class="whh_search_history_clear" id="whh_search_history_clear">清除</button>
+            </div>
+            <div class="whh_search_history_list" id="whh_search_history"></div>
+        </section>
+
+        <!-- 搜索发现：分类词条 -->
+        <section class="whh_search_discover" id="whh_search_discover">
+            <h2 class="whh_search_heading">搜索发现</h2>
+            <div class="whh_search_chips" id="whh_search_chips"></div>
+        </section>
+
+        <!-- 榜单横向滑动条 -->
+        <div class="whh_search_scrollbar" id="whh_search_scrollbar">
+            <div class="whh_search_scrollthumb" id="whh_search_scrollthumb"></div>
+        </div>
+
+        <!-- 搜索榜 / 热度榜（数据来自数据库，可重复） -->
+        <section class="whh_search_boards" id="whh_search_boards">
+            <div class="whh_search_board">
+                <div class="whh_search_board_head">
+                    <h3 class="whh_search_board_title">搜索榜</h3>
+                    <a class="whh_search_board_more" href="./3.rank.html">排行榜 ›</a>
+                </div>
+                <div class="whh_search_rank_list" id="whh_search_rank"></div>
+            </div>
+            <div class="whh_search_board">
+                <div class="whh_search_board_head">
+                    <h3 class="whh_search_board_title">热度榜</h3>
+                    <a class="whh_search_board_more" href="./3.rank.html">更多 ›</a>
+                </div>
+                <div class="whh_search_rank_list" id="whh_search_hot"></div>
+            </div>
+        </section>
+
+        <!-- 搜索结果（输入关键词后显示） -->
+        <section class="whh_search_result" id="whh_search_result" style="display:none">
+            <h2 class="whh_search_heading">搜索结果</h2>
+            <div class="comic_card_list" id="wang_search_results"></div>
+            <div id="wang_search_pager" class="whh_pager"></div>
+        </section>
+    </main>
+
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

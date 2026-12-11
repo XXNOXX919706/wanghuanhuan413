@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="./js/whh_demo_data.js"></script>
+<script src="./js/whh_demo.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>漫画详情阅读页</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：漫画阅读页
+    -->
+</head>
+<body>
+    <!-- 顶部大图封面区域 -->
+    <div class="read_banner_box">
+        <button id="wang_back_read" class="read_back_btn" type="button" aria-label="返回上一页">←</button>
+        <img class="read_banner_img" id="whh_read_cover" alt="漫画封面大图">
+        <div class="read_title_box">
+            <h2 class="read_comic_title" id="whh_read_title"></h2>
+            <button class="read_follow_btn">+关注</button>
+        </div>
+        <div class="read_data_info">
+            <span id="whh_read_stats"></span>
+        </div>
+    </div>
+
+    <!-- 会员折扣栏 -->
+    <div class="read_vip_bar">
+        <span class="vip_tag">会员85折</span>
+        <span class="vip_text">会员享解锁漫画8.5折</span>
+        <span class="vip_link">开会员 ></span>
+    </div>
+
+    <!-- 标签与简介区域 -->
+    <div class="read_intro_wrap">
+        <div class="read_tag_group" id="whh_read_tags"></div>
+        <p class="read_desc"><span id="whh_read_desc_text"></span><span class="expand_btn" id="whh_read_expand">展开∨</span></p>
+        <div class="read_author_line" id="whh_read_author"></div>
+    </div>
+
+    <!-- 评分模块 -->
+    <div class="read_score_box">
+        <div class="score_left">
+            <span class="score_num">--</span>
+            <span class="score_text">评分</span>
+        </div>
+        <div class="score_right">
+            <span>暂无评分</span>
+        </div>
+    </div>
+
+    <!-- 等免阅读提示栏 -->
+    <div class="read_free_tip">
+        <div class="free_left">
+            <span class="free_tag green">等免</span>
+            <span class="free_price">¥0</span>
+        </div>
+        <div class="free_mid">
+            <p id="whh_read_free_text">可免费阅读本漫画章节</p>
+            <p class="free_sub">付费章节更1话，可等免章节加1话</p>
+        </div>
+        <div class="free_right">可免费读</div>
+    </div>
+
+    <!-- 选集区域 -->
+    <div class="read_select_wrap">
+        <div class="select_head">
+            <h3>选集</h3>
+            <div class="select_head_right">
+                <span>会员8.5折</span>
+                <button class="buy_all_btn">一键购买</button>
+            </div>
+        </div>
+        <p class="select_tip" id="whh_read_select_tip"></p>
+        <div class="chapter_list" id="whh_read_chapters"></div>
+    </div>
+
+    <!-- 底部继续阅读按钮 -->
+    <div class="read_bottom_btn_box">
+        <span class="current_chapter" id="whh_read_current"></span>
+        <button class="continue_read_btn">继续阅读</button>
+    </div>
+
+    <!-- 底部Tab导航 -->
+    <nav class="wang_tabbar">
+        <a href="./index.html" class="wang_tab_item">
+            <i class="iconfont icon-shouye wang_tab_icon"></i>
+            <span class="wang_tab_text">首页</span>
+        </a>
+        <a href="./2.category.html" class="wang_tab_item">
+            <i class="iconfont icon-fenlei wang_tab_icon"></i>
+            <span class="wang_tab_text">分类</span>
+        </a>
+        <a href="./3.rank.html" class="wang_tab_item">
+            <i class="iconfont icon-paihang wang_tab_icon"></i>
+            <span class="wang_tab_text">排行</span>
+        </a>
+        <a href="./4.mine.html" class="wang_tab_item">
+            <i class="iconfont icon-wode wang_tab_icon"></i>
+            <span class="wang_tab_text">我的</span>
+        </a>
+    </nav>
+
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/whh_read.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

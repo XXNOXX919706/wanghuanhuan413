@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="./js/whh_demo_data.js"></script>
+<script src="./js/whh_demo.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>我的</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/iconfont.css">
+    <link rel="stylesheet" href="./css/whh_pages.css">
+    <!--
+      作者：王欢欢
+      建立时间：2026-12-04
+      使用大模型：DeepSeek-V4.1-Flash
+      功能名称：个人中心页
+    -->
+</head>
+<body>
+    <!-- 个人信息区 -->
+    <section class="wang_mine_top">
+        <div class="wang_mine_profile">
+            <div class="wang_mine_avatar" id="whh_mine_avatar" data-whh-bg="mine_avatar" style="background-image:url('./images/1.lp翅膀.jpg')"></div>
+            <div class="wang_mine_info">
+                <div class="wang_mine_name"><span id="whh_mine_name">未登录</span> <span class="wang_mine_edit">✎</span></div>
+                <div class="wang_mine_tags">
+                    <span class="wang_mine_tag" id="whh_mine_role">游客</span>
+                    <span class="wang_mine_tag wang_mine_tag--blue" id="whh_mine_account">登录后同步数据</span>
+                </div>
+            </div>
+            <a href="./4.mine.html" class="wang_mine_dress">装扮</a>
+        </div>
+        <div class="wang_mine_vipcard">
+            <div>
+                <p class="wang_mine_vipcard-title">漫画畅读卡</p>
+                <p class="wang_mine_vipcard-sub">畅享 7 天免广告</p>
+            </div>
+            <div class="wang_mine_vipcard-thumb" data-whh-bg="mine_vip" style="background-image:url('./images/3.放学等我.jpg')"></div>
+        </div>
+    </section>
+
+    <!-- 登录态 / 登录注册入口（接口驱动） -->
+    <section class="whh_mine_auth" id="whh_mine_auth">
+        <!-- JS 根据 localStorage 登录态渲染 -->
+    </section>
+
+    <!-- 数据统计 -->
+    <section class="wang_mine_stats">
+        <div class="wang_mine_stat"><b>0</b><span>点券</span></div>
+        <div class="wang_mine_stat"><b>5</b><span>关注</span></div>
+        <div class="wang_mine_stat"><b>0</b><span>阅读券</span></div>
+        <div class="wang_mine_stat"><b>3</b><span>我的账户</span></div>
+    </section>
+
+    <!-- 会员条 -->
+    <section class="wang_mine_member">
+        <span class="wang_mine_member-badge">V</span>
+        <div class="wang_mine_member-text">
+            <b>会员 · 新客礼包限时特惠</b>
+            <span>开通即享专属折扣</span>
+        </div>
+        <a href="./4.mine.html" class="wang_mine_member-btn">开卡立减 10 元</a>
+    </section>
+
+    <!-- 福利中心 / 我的卡券 -->
+    <section class="wang_mine_duo">
+        <div class="wang_mine_panel">
+            <div class="wang_mine_panel-head"><b>福利中心</b><span>更多 ›</span></div>
+            <div class="wang_mine_thumbs">
+                <div class="wang_mine_thumb" data-whh-bg="mine_gift_1" style="background-image:url('./images/5.暗河长明.jpg')"></div>
+                <div class="wang_mine_thumb" data-whh-bg="mine_gift_2" style="background-image:url('./images/2.欲言难止.jpg')"></div>
+            </div>
+        </div>
+        <div class="wang_mine_panel">
+            <div class="wang_mine_panel-head"><b>我的卡券</b><span>更多 ›</span></div>
+            <div class="wang_mine_thumbs">
+                <div class="wang_mine_thumb" data-whh-bg="mine_coupon_1" style="background-image:url('./images/10.一屋暗灯.jpg')"></div>
+                <div class="wang_mine_thumb" data-whh-bg="mine_coupon_2" style="background-image:url('./images/11.囚于永夜.jpg')"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能宫格 -->
+    <section class="wang_mine_grid">
+        <a href="./2.category.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">🎮</span>
+            <span>游戏中心</span>
+        </a>
+        <a href="./2.category.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">👑</span>
+            <span>名牌屋</span>
+        </a>
+        <a href="./2.category.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">🎁</span>
+            <span>幸运商城</span>
+        </a>
+        <a href="./2.category.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">🛍️</span>
+            <span>周边商城</span>
+        </a>
+        <a href="./2.category.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">💎</span>
+            <span>超值好礼</span>
+        </a>
+        <a href="./2.category.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">🪙</span>
+            <span>数字藏品</span>
+        </a>
+        <a href="./2.category.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">🎟️</span>
+            <span>天天领券</span>
+        </a>
+        <a href="./3.rank.html" class="wang_mine_grid-item">
+            <span class="wang_mine_grid-ico">⭐</span>
+            <span>我的收藏</span>
+        </a>
+    </section>
+
+    <!-- 设置项 -->
+    <section class="wang_mine_list">
+        <div class="wang_mine_row">
+            <span>夜间 / 日间</span>
+            <span class="wang_mine_switch"></span>
+        </div>
+        <div class="wang_mine_row">
+            <span>选择性别</span>
+            <span class="wang_mine_switch"></span>
+        </div>
+    </section>
+
+    <!-- 底部Tab导航（与首页保持一致） -->
+    <nav class="wang_tabbar">
+        <a href="./index.html" class="wang_tab_item">
+            <i class="iconfont icon-shouye wang_tab_icon"></i>
+            <span class="wang_tab_text">首页</span>
+        </a>
+        <a href="./2.category.html" class="wang_tab_item">
+            <i class="iconfont icon-fenlei wang_tab_icon"></i>
+            <span class="wang_tab_text">分类</span>
+        </a>
+        <a href="./3.rank.html" class="wang_tab_item">
+            <i class="iconfont icon-paihang wang_tab_icon"></i>
+            <span class="wang_tab_text">排行</span>
+        </a>
+        <a href="./4.mine.html" class="wang_tab_item wang_tab_active">
+            <i class="iconfont icon-wode wang_tab_icon"></i>
+            <span class="wang_tab_text">我的</span>
+        </a>
+    </nav>
+
+    <script src="./js/whh_api.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>
